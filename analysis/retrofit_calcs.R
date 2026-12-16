@@ -433,3 +433,48 @@ sbs <- do.call(rbind, lapply(names(side), function(k) {
 num <- sapply(sbs, is.numeric); sbs[num] <- round(sbs[num], 2); print(sbs)
 cat(sprintf("Installer Q2: $/W DC %.2f; modules $%.0f each ($%.2f/W); Tesla SI $%.0f each\n",
             q2_total / (q_dc2 * 1000), 13569 / 36, 13569 / (q_dc2 * 1000), 5516 / 2))
+
+## ---- v11: module sourcing, including a direct-import pallet ------------------
+# Owner's reference purchase (Sep 2025, Alibaba): LONGi Hi-MO X10 640-670 W bifacial, $72/module,
+# 36 per pallet, shipping ~$2,500 -> $5,092 delivered ($141/module; $0.218/W at 650 W).
+# Only 30 fit the racking (3 x 10), so a pallet leaves 6 spares (valued at $0 here).
+# Tariff regime for entries on or after 2026-12-04 (China-origin modules, HTSUS 8541.43):
+#   Sec 232 polysilicon: minimum import price $0.38/W; without a certified first US sale at or above
+#     the MIP, a specific duty equal to the MIP applies; plus 15% ad valorem on entered value.
+#   Sec 301 (China): 50% on cells, whether or not assembled into modules.
+#   Sec 301 forced-labor (Jul 2026): 12.5% for China; whether it stacks on Sec 232 goods is unclear (0-12.5%).
+#   AD/CVD orders on Chinese CSPV cells/modules: China-wide AD 238.95% unless the exporter has a
+#     separate rate. Reported separately below (not in the M2 draw).
+#   Sec 201 safeguard expired 2026-02-06; IEEPA tariffs struck down 2026-02-20.
+set.seed(27519)
+w30 <- 30 * 650; w36 <- 36 * 650
+mod_scen <- list(
+  "M0 domestic, current assumption ($0.25-0.50/W)" = 30 * 650 * runif(N, 0.25, 0.50),
+  "M1 pallet at Sep-2025 landed price"           = 36 * 72 + runif(N, 2500, 3500),
+  "M2 same pallet imported now (no AD/CVD)"      = {
+       fob <- 36 * runif(N, 69, 75)
+       fob + runif(N, 2500, 3500) + runif(N, 300, 700) +             # freight; broker + single-entry bond
+       0.38 * w36 + 0.15 * fob + 0.50 * fob + runif(N, 0, 0.125) * fob },
+  "M3 US-stock modules at post-MIP prices ($0.40-0.60/W)" = 30 * 650 * runif(N, 0.40, 0.60))
+adcvd_extra <- 2.3895 * 36 * 72                                     # China-wide AD on FOB value
+other_common <- draw(cost_items$common[c("racking_bos", "elec_permit")])
+invA <- draw(cost_items$A); invB <- draw(cost_items$B); invE <- draw(items8$E)
+hw_inv <- list(A = runif(N, 1437, 2300), B = 2 * runif(N, 1437, 2300), E = runif(N, 1326, 1800))
+src <- do.call(rbind, lapply(names(mod_scen), function(s) {
+  m <- mod_scen[[s]]
+  do.call(rbind, lapply(c("A", "B", "E"), function(o) {
+    inv <- switch(o, A = invA, B = invB, E = invE); k <- switch(o, A = optA, B = optB, E = optE)
+    tot <- m + other_common + inv
+    turn <- tot + labour + 0.075 * (m + hw_inv[[o]])
+    data.frame(modules = s, plan = o, modules_med = median(m), modules_per_W = median(m) / w30,
+               total_med = median(tot), total_lo = quantile(tot, .05), total_hi = quantile(tot, .95),
+               turnkey_med = median(turn), turnkey_lo = quantile(turn, .05), turnkey_hi = quantile(turn, .95),
+               usd_per_kwh = median(tot / k), usd_per_kwh_turnkey = median(turn / k), row.names = NULL)
+  }))
+}))
+num <- sapply(src, is.numeric); src[num] <- round(src[num], 2); print(src)
+cat(sprintf("M1 reference: $%.0f for 36 = $%.0f/module, $%.3f/W; per installed module (30) $%.0f, $%.3f/W\n",
+            36 * 72 + 2500, (36 * 72 + 2500) / 36, (36 * 72 + 2500) / w36,
+            (36 * 72 + 2500) / 30, (36 * 72 + 2500) / w30))
+cat(sprintf("M2 duty breakdown at $72 FOB: MIP specific $%.0f; 15%% s232 $%.0f; 50%% s301 $%.0f; AD (China-wide) +$%.0f\n",
+            0.38 * w36, 0.15 * 36 * 72, 0.50 * 36 * 72, adcvd_extra))
