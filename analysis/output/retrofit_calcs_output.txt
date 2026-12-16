@@ -165,3 +165,44 @@ X FlexBOSS21 (1 inv)   23670 21270 26120
 7 12424.22 18134.84        0.63
 8 20042.60 26167.06        0.95
 Installer Q2: $/W DC 2.10; modules $377 each ($0.92/W); Tesla SI $2758 each
+                                                 modules plan modules_med
+1         M0 domestic, current assumption ($0.25-0.50/W)    A     7307.66
+2         M0 domestic, current assumption ($0.25-0.50/W)    B     7307.66
+3         M0 domestic, current assumption ($0.25-0.50/W)    E     7307.66
+4                     M1 pallet at Sep-2025 landed price    A     5592.01
+5                     M1 pallet at Sep-2025 landed price    B     5592.01
+6                     M1 pallet at Sep-2025 landed price    E     5592.01
+7                M2 same pallet imported now (no AD/CVD)    A    16829.44
+8                M2 same pallet imported now (no AD/CVD)    B    16829.44
+9                M2 same pallet imported now (no AD/CVD)    E    16829.44
+10 M3 US-stock modules at post-MIP prices ($0.40-0.60/W)    A     9748.82
+11 M3 US-stock modules at post-MIP prices ($0.40-0.60/W)    B     9748.82
+12 M3 US-stock modules at post-MIP prices ($0.40-0.60/W)    E     9748.82
+   modules_per_W total_med total_lo total_hi turnkey_med turnkey_lo turnkey_hi
+1           0.37  16219.47 13292.18 19139.43    24065.29   20808.63   27308.00
+2           0.37  17535.44 14540.74 20538.98    25526.08   22205.13   28837.86
+3           0.37  15268.00 12409.47 18125.74    23087.73   19891.09   26280.12
+4           0.29  14505.98 12629.30 16382.00    22214.08   20048.61   24411.12
+5           0.29  15823.20 13826.04 17822.46    23673.40   21405.10   25964.04
+6           0.29  13549.69 11759.77 15351.02    21241.42   19148.81   23351.92
+7           0.86  25745.58 23837.40 27655.34    34300.55   32101.52   36508.80
+8           0.86  27064.58 25048.42 29085.66    35755.96   33455.19   38067.85
+9           0.86  24788.30 22975.60 26615.50    33323.60   31197.42   35450.97
+10          0.50  18662.21 16074.69 21247.62    26686.59   23779.47   29578.77
+11          0.50  19979.27 17310.72 22654.30    28144.30   25162.58   31131.64
+12          0.50  17711.16 15172.53 20240.51    25713.37   22857.42   28563.91
+   usd_per_kwh usd_per_kwh_turnkey
+1         0.66                0.98
+2         0.72                1.04
+3         0.63                0.95
+4         0.59                0.91
+5         0.65                0.97
+6         0.56                0.88
+7         1.05                1.40
+8         1.11                1.46
+9         1.02                1.38
+10        0.76                1.09
+11        0.82                1.15
+12        0.73                1.06
+M1 reference: $5092 for 36 = $141/module, $0.218/W; per installed module (30) $170, $0.261/W
+M2 duty breakdown at $72 FOB: MIP specific $8892; 15% s232 $389; 50% s301 $1296; AD (China-wide) +$6194
