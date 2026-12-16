@@ -40,6 +40,8 @@
   code { font: 13px ui-monospace, Menlo, monospace; background: #f1f2f4; padding: 1px 4px; }
   footer { margin-top: 56px; padding-top: 16px; padding-bottom: 48px; border-top: 1px solid var(--rule); }
   a { color: var(--budget); }
+  table.cmp th, table.cmp td { white-space: normal; font-size: 12.5px; padding: 7px 7px; }
+  table.cmp td.num { white-space: normal; }
   @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 1.9rem; } table { font-size: 13px; } }
 </style>
 </head>
@@ -59,6 +61,7 @@
   <tr><td>Array</td><td>42 &times; LG285N1C-G3 (285&nbsp;W), 11.97&nbsp;kW DC, installed 2016. 3 rows &times; 14 in landscape on a pipe-frame ground mount (confirmed from the photo below)</td></tr>
   <tr><td>PV inverters</td><td>2 &times; SMA SB5000TL-US-22 (10.0&nbsp;kW AC total)</td></tr>
   <tr><td>Storage</td><td>1 &times; Tesla Powerwall&nbsp;2 (13.5&nbsp;kWh, 5&nbsp;kW continuous), Backup Gateway, added 2021</td></tr>
+  <tr><td>How they connect</td><td>The two Sunny Boys are <em>AC-coupled</em>: their AC outputs land in panels that the Tesla Backup Gateway meters and switches. They do not connect into the Powerwall's own inverter, because a Powerwall&nbsp;2 has no solar (DC) input. The 2021 work order covers only the Powerwall, Gateway and monitoring, with no change to the solar inverters. Which side of the Gateway each Sunny Boy is on is not documented. Tesla's 7.68&nbsp;kW cap means both (10&nbsp;kW AC) should not be on the backup side. Quick check: if solar keeps producing during a grid outage, at least one is on the backup side.</td></tr>
   <tr><td>Goal</td><td>Replace all modules with LONGi Hi-MO X10 Scientist 650&nbsp;W on the existing racking, keep the Powerwall and, where possible, the Sunny Boys, and avoid inverter clipping</td></tr>
 </table>
 
@@ -334,6 +337,34 @@
 </ul>
 <p class="small">Notes: EG4 18kPV batteryless grid-tie operation is based on EG4's FAQ and user reports, so confirm it with EG4. For any third-party inverter on the backup side, confirm with Tesla that the Gateway's solar metering covers it.</p>
 
+<h3 id="fewer-inverters">Can it be done with fewer inverters?</h3>
+<p>Today's array runs on two inverters. Option A finishes the 30-module array with three (two Sunny Boys plus a Tesla Solar Inverter). These are the realistic ways to get back to two inverters or down to one while keeping the Powerwall&nbsp;2. Inverter counts exclude the Powerwall.</p>
+<table>
+  <tr><th>Option</th><th class="num">Inverters</th><th>Setup</th><th>Solar during a grid outage</th></tr>
+  <tr><td>A (reference)</td><td class="num">3</td><td>2 Sunny Boys (grid side) + Tesla Solar Inverter 7.6 (backup side)</td><td>7.6&nbsp;kW (14 modules)</td></tr>
+  <tr><td><strong>B. 2 &times; Tesla Solar Inverter 7.6</strong></td><td class="num">2</td><td>Sunny Boys retired. 4 strings (8, 8, 7, 7), each on a jumpered MPPT pair. Tesla's own inverters do not count toward the 7.68&nbsp;kW cap, so both go on the backup side</td><td><strong>15.2&nbsp;kW: all 30 modules</strong></td></tr>
+  <tr><td>K. Keep the 2 Sunny Boys only</td><td class="num">2</td><td>16 modules (2 &times; 8); the rest of the racking stays empty</td><td>None (grid side)</td></tr>
+  <tr><td>S. Sol-Ark 15K-2P-N</td><td class="num">1</td><td>UL&nbsp;1741 SB hybrid; 3 MPPTs at 26&nbsp;A, 500&nbsp;V maximum (strings of at most 8). MPPT1 takes 2 &times; 8 in parallel (29&nbsp;A, self-limited to 26&nbsp;A); MPPT2 and MPPT3 take 1 &times; 7 each. 15&nbsp;kW AC</td><td>None: it is a grid-forming hybrid larger than 7.68&nbsp;kW, so it must go on the grid side</td></tr>
+  <tr><td>X. EG4 FlexBOSS21</td><td class="num">1</td><td>Hybrid; 26/26/15&nbsp;A, full-power MPPT 250&ndash;440&nbsp;V; same stringing as S. 16&nbsp;kW AC with PV. Running without a battery needs confirmation</td><td>None (grid side)</td></tr>
+</table>
+<table>
+  <tr><th>Option</th><th class="num">kWh/yr (90%)</th><th class="num">Inverter system $</th><th class="num">Total project $</th><th class="num">$ per first-year kWh</th></tr>
+  <tr><td>A</td><td class="num">24,480 (21,990&ndash;26,980)</td><td class="num">3,420 (2,740&ndash;4,100)</td><td class="num">16,230 (13,280&ndash;19,160)</td><td class="num">0.66</td></tr>
+  <tr><td>E (Solis, 3 inverters)</td><td class="num">24,190 (21,730&ndash;26,670)</td><td class="num">2,460 (2,100&ndash;2,820)</td><td class="num">15,280 (12,420&ndash;18,130)</td><td class="num">0.63</td></tr>
+  <tr><td><strong>B</strong></td><td class="num">24,450 (21,970&ndash;26,950)</td><td class="num">4,740 (3,790&ndash;5,680)</td><td class="num">17,550 (14,560&ndash;20,540)</td><td class="num">0.72</td></tr>
+  <tr><td>K</td><td class="num">12,980 (11,660&ndash;14,300)</td><td class="num">250 (25&ndash;470)</td><td class="num">7,800 (6,020&ndash;9,580)</td><td class="num">0.60</td></tr>
+  <tr><td>S</td><td class="num">23,460 (21,050&ndash;25,870)</td><td class="num">6,810 (6,380&ndash;7,240)</td><td class="num">19,620 (16,750&ndash;22,490)</td><td class="num">0.84</td></tr>
+  <tr><td>X</td><td class="num">23,670 (21,270&ndash;26,120)</td><td class="num">4,250 (3,930&ndash;4,570)</td><td class="num">17,070 (14,210&ndash;19,910)</td><td class="num">0.72</td></tr>
+</table>
+<p><strong>What this shows:</strong></p>
+<ul>
+  <li><strong>B is the best fewer-inverter design.</strong> It uses two inverters, both Tesla-native, and is the only option in which all 30 modules keep producing during an outage. It also retires the out-of-warranty Sunny Boys and puts everything in one app. It costs about $1,300 more than A for the same energy.</li>
+  <li><strong>Keeping only the two Sunny Boys (K) is cheap but gains nothing.</strong> 16 new modules produce about what the 42 old LG modules do today (13,160&nbsp;kWh/yr), so K is only worth it as a like-for-like refresh.</li>
+  <li><strong>Single hybrid inverters (S, X) are a step backwards with a Powerwall&nbsp;2.</strong> They must sit on the grid side, so during an outage the Powerwall gets no solar at all. They also lose 3&ndash;4% to current limiting, and the Sol-Ark costs about $3,400 more than A. They make sense only if you plan to replace the Powerwall with their own batteries.</li>
+  <li><strong>Replacing the Powerwall altogether:</strong> a Powerwall&nbsp;3 has a built-in solar inverter, so in principle it could run the array with no separate inverter. But it cannot be combined with a Powerwall&nbsp;2, so it means retiring a 2021 battery. That is outside this plan.</li>
+</ul>
+<p class="small">Check for options A and B: the Tesla Solar Inverter talks to the Gateway, so confirm the 2021 Gateway is a Backup Gateway&nbsp;2 (label part number 1232100 or 1152100) before buying.</p>
+
 <p><strong>Why the Tesla Solar Inverter is the "controller that fits the Powerwall."</strong> Tesla does not count its own Solar Inverter toward the 7.68&nbsp;kW third-party cap, so all 7.6&nbsp;kW can sit on the backup side. The Gateway controls it directly instead of curtailing it by frequency shift, and it appears in the Tesla app. Because the array is a freestanding ground mount, rapid-shutdown devices should not be required. Commissioning normally goes through Tesla's installer app (Tesla One), so plan for a certified installer to do that step.</p>
 
 <p><strong>Can a Victron 5&nbsp;kW unit cover some modules and feed the Powerwall? Not in a useful way.</strong></p>
@@ -342,6 +373,62 @@
   <li><strong>Tesla accepts no third-party controller.</strong> Only Tesla devices can serve as the Powerwall's gateway. A Victron system would sit beside the Powerwall as a separate source, either on the grid side or as an island running its own critical loads.</li>
   <li><strong>It loses energy.</strong> The PV&ndash;battery bus&ndash;AC conversion chain runs about 92&ndash;94% efficient, against 97&ndash;98% for a string inverter.</li>
   <li><strong>It is unlikely to get interconnection approval.</strong> The US MultiPlus-II carries UL&nbsp;1741 without Supplement SB, which is a likely obstacle with Duke.</li>
+</ul>
+
+<h2 id="installer-vs-plan">Side by side: installer re-panel proposal vs this plan</h2>
+<p>In August 2026 the original installer proposed a re-panel on the existing racking. Below, its two variants sit alongside plan options A, B and E. Energy for every column comes from the same Monte Carlo model (<code>analysis/retrofit_calcs.R</code>, section v10; medians with 90% intervals).</p>
+<p>Two ways of counting this plan's cost are shown, because the installer's price includes labor and tax. <em>Self-managed</em> means you do or arrange the module swap yourself (as in the cost sections above), with an electrician for the electrical tie-in and permit. <em>Turnkey-equivalent</em> adds $6,000&ndash;8,309 of contractor labor (the installer's own labor line is the upper bound) and 7.5% sales tax on hardware.</p>
+<div style="overflow-x:auto">
+<table class="cmp">
+  <tr><th></th><th>Installer Q1</th><th>Installer Q2 (quoted)</th><th>Plan A</th><th>Plan B</th><th>Plan E</th></tr>
+  <tr><td><strong>Modules</strong></td><td>36 &times; Q.CELLS 410&nbsp;W (TOPCon)</td><td>36 &times; Q.CELLS 410&nbsp;W (TOPCon)</td><td>30 &times; LONGi Hi-MO X10 650&nbsp;W (bifacial)</td><td>30 &times; LONGi 650&nbsp;W</td><td>30 &times; LONGi 650&nbsp;W</td></tr>
+  <tr><td><strong>DC size</strong></td><td class="num">14.76&nbsp;kW</td><td class="num">14.76&nbsp;kW</td><td class="num">19.5&nbsp;kW</td><td class="num">19.5&nbsp;kW</td><td class="num">19.5&nbsp;kW</td></tr>
+  <tr><td><strong>Inverters</strong></td><td>2 existing SMA SB5000TL-US-22 (10&frac12; years old, out of warranty)</td><td>2 &times; Tesla Solar Inverter 7.6, derated to 5.7&nbsp;kW</td><td>2 existing SMA + 1 Tesla Solar Inverter 7.6</td><td>2 &times; Tesla Solar Inverter 7.6</td><td>2 existing SMA + 1 Solis 7.6K</td></tr>
+  <tr><td><strong>AC size</strong></td><td class="num">10.0&nbsp;kW</td><td class="num">11.4&nbsp;kW</td><td class="num">17.6&nbsp;kW</td><td class="num">15.2&nbsp;kW</td><td class="num">17.6&nbsp;kW</td></tr>
+  <tr><td><strong>DC/AC ratio</strong></td><td class="num">1.48 per SMA</td><td class="num">1.29</td><td class="num">1.04 (SMA), 1.20 (Tesla)</td><td class="num">1.37 / 1.20</td><td class="num">1.04 / 1.20</td></tr>
+  <tr><td><strong>Clipping, modeled</strong></td><td>2&ndash;5% of annual output (SMA input limit 5.3&nbsp;kW each)</td><td>0&ndash;1%</td><td>0&ndash;1%</td><td>1&ndash;3% on one inverter</td><td>1&ndash;4% (14&nbsp;A inputs)</td></tr>
+  <tr><td><strong>Solar during an outage</strong></td><td>Depends on current wiring (undocumented)</td><td class="num">11.4&nbsp;kW</td><td class="num">7.6&nbsp;kW</td><td class="num"><strong>15.2&nbsp;kW</strong></td><td class="num">7.6&nbsp;kW</td></tr>
+  <tr><td><strong>Racking</strong></td><td colspan="2">Three rows of 1,134&nbsp;mm modules stack to 3.44&nbsp;m against about 3.04&nbsp;m today, but no rails are listed. Ask the installer.</td><td colspan="3">Longer north&ndash;south rails and re-spacing, included in the balance-of-system range</td></tr>
+  <tr><td><strong>Energy, kWh/yr</strong></td><td class="num">16,640 (14,990&ndash;18,300)</td><td class="num">17,380 (15,670&ndash;19,100)</td><td class="num">24,480 (21,990&ndash;26,980)</td><td class="num">24,450 (21,970&ndash;26,950)</td><td class="num">24,190 (21,730&ndash;26,670)</td></tr>
+  <tr><td><strong>Change vs today</strong> (13,160)</td><td class="num">+26%</td><td class="num">+32%</td><td class="num">+86%</td><td class="num">+86%</td><td class="num">+84%</td></tr>
+  <tr><td><strong>Price, self-managed</strong></td><td rowspan="2" class="num">&asymp;$25,080<br><span class="small">derived from Q2, not quoted</span></td><td rowspan="2" class="num"><strong>$31,007</strong><br><span class="small">including tax</span></td><td class="num">$16,240 (13,310&ndash;19,150)</td><td class="num">$17,560 (14,560&ndash;20,540)</td><td class="num">$15,280 (12,420&ndash;18,130)</td></tr>
+  <tr><td><strong>Price, turnkey-equivalent</strong></td><td class="num">$24,090 (20,960&ndash;27,200)</td><td class="num">$25,540 (22,340&ndash;28,730)</td><td class="num">$23,100 (20,040&ndash;26,170)</td></tr>
+  <tr><td><strong>$ per watt (DC)</strong></td><td class="num">1.70</td><td class="num">2.10</td><td class="num">0.83 / 1.24</td><td class="num">0.90 / 1.31</td><td class="num">0.78 / 1.18</td></tr>
+  <tr><td><strong>$ per first-year kWh</strong></td><td class="num">1.51</td><td class="num">1.78</td><td class="num">0.66 / 0.98</td><td class="num">0.72 / 1.04</td><td class="num">0.63 / 0.95</td></tr>
+  <tr><td><strong>Workmanship warranty</strong></td><td colspan="2">5 years from the installer</td><td colspan="3">None if self-installed (manufacturer warranties only); the contractor's terms if hired</td></tr>
+</table>
+</div>
+<p class="small">For plans A, B and E, the two figures in the per-watt and per-kWh rows are self-managed / turnkey-equivalent. The Q1 price is an upper bound: the quote states no price for keeping the SMAs, so it is Q2 minus the two Tesla inverters and their tax. The plan prices depend on LONGi module pricing ($0.25&ndash;0.50/W assumed, no US quote yet) and on rack-fit and structural checks, and the turnkey labor is an estimate. The installer's figures are as quoted.</p>
+<p><strong>What this shows:</strong> even after adding contractor labor and tax, plans A, B and E come in about $5,500&ndash;8,000 below the installer's $31,007 and produce about 40% more energy (about 7,000&nbsp;kWh/yr). Per first-year kWh, they cost roughly 45% less. The difference comes from the larger modules (19.5 against 14.76&nbsp;kW) and lower hardware prices, not from cheaper labor. The installer's offer does include a single point of responsibility and a 5-year workmanship warranty.</p>
+
+<h3>Line items in installer quote Q2</h3>
+<table>
+  <tr><th>Item</th><th class="num">Quoted</th><th>Reference</th><th>Note</th></tr>
+  <tr><td>36 Q.CELLS 410&nbsp;W modules</td><td class="num">$13,569</td><td>US-made Q.CELLS retail roughly $0.66&ndash;0.98/W</td><td>$377 each ($0.92/W): top of the range</td></tr>
+  <tr><td>2 Tesla Solar Inverters 7.6&nbsp;kW</td><td class="num">$5,516</td><td>Retail listings $1,437&ndash;2,300 each</td><td>$2,758 each, 20&ndash;92% above retail. The reason for the derate to 5.7&nbsp;kW isn't stated</td></tr>
+  <tr><td>Labor (remove 42, install 36, inverters, testing)</td><td class="num">$8,309</td><td>&mdash;</td><td>Includes inverter installation</td></tr>
+  <tr><td>96 module clamps, 24 end sleeves</td><td class="num">$475</td><td>About $4.80 per clamp</td><td>IronRidge-type parts, which confirms the racking family</td></tr>
+  <tr><td>Balance of system</td><td class="num">$200</td><td>&mdash;</td><td>No rails listed (see the racking row above)</td></tr>
+  <tr><td>Plans &amp; permitting</td><td class="num">$650</td><td>&mdash;</td><td>Typical</td></tr>
+  <tr><td>LG claim administration</td><td class="num">$125</td><td>&mdash;</td><td>The installer separately offered to waive admin fees for the LG claim</td></tr>
+  <tr><td>Sales tax, 7.5% on the full subtotal</td><td class="num">$2,163</td><td>Orange County rate</td><td>Confirm whether labor is taxable</td></tr>
+</table>
+
+<h2 id="warranty">Warranty status (December 2026)</h2>
+<table>
+  <tr><th>Warranty</th><th>Term</th><th>Status</th></tr>
+  <tr><td>LG module power output</td><td>25 years</td><td><strong>Active, to about 2041.</strong> After about 11 years the guaranteed floor is roughly 90&ndash;92% of 285&nbsp;W (about 257&ndash;262&nbsp;W per module, measured at standard test conditions). That is why each panel has to be tested. Since leaving the solar business in 2022, LG has generally settled such claims in cash or with compatible replacement modules.</td></tr>
+  <tr><td>LG module product (defects)</td><td>10 or 12 years</td><td><strong>Depends on the model.</strong> The manual lists both "LG 285 S1C-G4" and a LG285N1C-G3 datasheet. LG gave N1C-G3 modules sold through late 2015 a 10-year warranty, which ended in early 2026; later terms give 12 years, which would run to about 2028. The serial-number labels settle it.</td></tr>
+  <tr><td>SMA inverters</td><td>10 years</td><td>Expired in early 2026</td></tr>
+  <tr><td>Installer workmanship</td><td>5 years</td><td>The 2016 installation's coverage lapsed in 2021. The 2021 Powerwall installation's coverage ends around the end of 2026, so raise any fault linked to that work in writing now.</td></tr>
+</table>
+
+<h2 id="diagnose">Diagnose before replacing</h2>
+<ul>
+  <li><strong>Use the data you already have.</strong> The Tesla app shows yearly solar production since 2021; compare it with the original projection of 14,171&nbsp;kWh/yr. Each SMA display shows daily yield and DC voltage and current for each input. One low inverter or input means a string or home-run problem; uniformly low output means the modules or the irradiance.</li>
+  <li><strong>Rule out shading and soiling.</strong> Low current with normal voltage is exactly what they produce, and the trees around the array have grown for 10 years.</li>
+  <li><strong>Check the wiring.</strong> A damaged underground run usually shows as a voltage drop under load, or as a ground-fault or insulation alarm on the SMA, rather than as low current.</li>
+  <li><strong>Test strings first.</strong> An I-V curve trace of each string finds the weak strings in an hour or two. Per-panel current testing can then focus on those panels, and the LG claim only needs documentation for the modules that fail.</li>
 </ul>
 
 <h2>Open items to verify</h2>
@@ -353,6 +440,7 @@
   <li>The site design low temperature (&minus;14&nbsp;&deg;C is assumed) used in the string-voltage check.</li>
   <li>The actual dimensions and rail spacing of the existing racking, which decide 16&ndash;20 versus 27&ndash;30 LONGi modules, and a structural check for the higher weight and wind area.</li>
   <li>The north&ndash;south rail length and LONGi clamp-zone limits, which decide 30 versus 27 modules; the rail pitch from the photo (~0.8&nbsp;m) is an estimate.</li>
+  <li>Which side of the Gateway each Sunny Boy is wired to today, and that the Gateway is a Backup Gateway&nbsp;2.</li>
   <li>US availability and pricing of the LR7-72HVD-650M, and whether a Tesla Solar Inverter can be bought and commissioned without a Tesla-certified installer.</li>
 </ol>
 
@@ -367,6 +455,9 @@
   <li><a href="https://nastechsolar.com/solar-panels/longi-650-watt-hi-mo-x10-scientist-bifacial-solar-panel/">LONGi Hi-MO X10 Scientist LR7-72HVD-650M specifications</a></li>
   <li><a href="https://energylibrary.tesla.com/docs/Public/Solar/Inverter/InstallManual/en-us/GUID-B09576E6-B7A7-4884-9EEB-884792F4B47C.html">Tesla Solar Inverter specifications (MPPT current, jumpers)</a></li>
   <li><a href="https://help.gosolarapp.org/article/319-tesla-resources">Tesla Solar Inverter excluded from the Powerwall PV ratio</a></li>
+  <li><a href="https://runonsun.solar/sources/LG%20Solar%20Module%20Limited%20Warranty-A5-050417.pdf">LG Solar Module Limited Warranty (12-year product term)</a></li>
+  <li><a href="https://krannich-solar.com/fileadmin/user_upload/AU/Warranty_Contacts/LG-Electronics-Solar-warranty-process-for-dealers.pdf">LG warranty periods by model and sale date</a></li>
+  <li><a href="https://solartechonline.com/blog/lg-solar-panel-warranty-guide/">LG warranty status after LG's 2022 exit from solar</a></li>
   <li><a href="https://cdn.shopify.com/s/files/1/0782/2077/files/EG4-18KPV-12LV-Spec-Sheet.pdf">EG4 18kPV specification sheet</a></li>
   <li><a href="https://store.solarcellzusa.com/Item%20Documents/Solis-1P10K-4G-US-APST_Specification%20Sheet.pdf">Solis 1P(6&ndash;10)K-4G-US datasheet (14&nbsp;A per MPPT, UL&nbsp;1741 SB)</a></li>
   <li><a href="https://www.fronius.com/en-us/usa/solar-energy/installers-partners/technical-data/all-products/inverters/fronius-primo-ul/fronius-primo-5-0-1-208-240">Fronius Primo UL 5.0-1 technical data</a></li>
