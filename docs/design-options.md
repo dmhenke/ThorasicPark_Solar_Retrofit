@@ -95,3 +95,50 @@ All conductor and breaker sizes are indicative.
 - **E** is the cheapest way to finish 30 modules, but the Gateway can't control it or show it in the Tesla app.
 - **F** has the lowest cost but gives up about 5,000 kWh/yr.
 - **EG4 hybrids** duplicate the Powerwall's battery-inverter role and are poor value here. G's 22 kW nameplate also exceeds Duke's 20 kW simplified-review limit unless its output is capped.
+
+## Original build and fewer-inverter options
+
+**The original build.** The 2016 system used two SMA SB5000TL-US-22 inverters. The manual's datasheet and its "inverter(s)" shut-off steps are consistent with two, and one 5.3 kW-input unit couldn't take 11.97 kW of DC. They are **AC-coupled**: their outputs land in panels that the 2021 Tesla Backup Gateway meters and switches. They don't feed the Powerwall's own inverter (a Powerwall 2 has no DC input). Which Gateway side each is on is not documented.
+
+| Option | Inverters | Solar during an outage | kWh/yr (90%) | Total project $ (90%) |
+|---|---:|---|---:|---:|
+| A: 2 SMA + Tesla SI 7.6 | 3 | 7.6 kW | 24,480 (21,990–26,980) | 16,230 (13,280–19,160) |
+| **B: 2 × Tesla SI 7.6** | **2** | **15.2 kW (all modules)** | 24,450 (21,970–26,950) | 17,550 (14,560–20,540) |
+| K: 2 SMA only, 16 modules | 2 | none | 12,980 (11,660–14,300) | 7,800 (6,020–9,580) |
+| S: Sol-Ark 15K-2P-N | 1 | none (grid side) | 23,460 (21,050–25,870) | 19,620 (16,750–22,490) |
+| X: EG4 FlexBOSS21 | 1 | none (grid side) | 23,670 (21,270–26,120) | 17,070 (14,210–19,910) |
+
+- **B** is the best fewer-inverter design. It costs about $1,300 more than A.
+- **K** produces about what the array makes today.
+- **Single hybrids (S, X)** must sit on the grid side, so the Powerwall gets no solar during an outage.
+
+## Side by side: installer re-panel proposal (Aug 2026) vs this plan
+
+Model: `analysis/retrofit_calcs.R`, section v10. "Turnkey" adds $6,000–8,309 of contractor labor and 7.5% sales tax on hardware to this plan's self-managed cost.
+
+| | Installer Q1 | Installer Q2 (quoted) | Plan A | Plan B | Plan E |
+|---|---|---|---|---|---|
+| Modules | 36 × Q.CELLS 410 W | 36 × Q.CELLS 410 W | 30 × LONGi 650 W | 30 × LONGi 650 W | 30 × LONGi 650 W |
+| DC / AC | 14.76 / 10.0 kW | 14.76 / 11.4 kW | 19.5 / 17.6 kW | 19.5 / 15.2 kW | 19.5 / 17.6 kW |
+| Inverters | 2 existing SMA | 2 Tesla SI 7.6 derated to 5.7 | 2 SMA + Tesla SI 7.6 | 2 Tesla SI 7.6 | 2 SMA + Solis 7.6K |
+| Solar during an outage | undocumented | 11.4 kW | 7.6 kW | 15.2 kW | 7.6 kW |
+| kWh/yr (90%) | 16,640 (14,990–18,300) | 17,380 (15,670–19,100) | 24,480 (21,990–26,980) | 24,450 (21,970–26,950) | 24,190 (21,730–26,670) |
+| Price | ≈ $25,080 (derived) | $31,007 incl. tax | $16,240 self / $24,090 turnkey | $17,560 / $25,540 | $15,280 / $23,100 |
+| $ per first-year kWh | 1.51 | 1.78 | 0.66 / 0.98 | 0.72 / 1.04 | 0.63 / 0.95 |
+| Workmanship warranty | 5 yr | 5 yr | none if self-installed | none if self-installed | none if self-installed |
+
+Questions for the installer:
+1. How much would the 1.48 DC/AC ratio on the existing SMAs clip each year?
+2. Why derate the Tesla inverters from 7.6 to 5.7 kW?
+3. The Tesla inverters are quoted at $2,758 each against $1,437–2,300 retail. Is that their best price?
+4. Three rows of 1,134 mm modules stack to 3.44 m against about 3.04 m today, and no rails are listed. How will they fit?
+5. Can the $125 LG claim admin fee be waived, as offered for the testing visit?
+6. Is the 7.5% tax applied to labor as well as materials?
+
+**Warranty status:**
+- LG power output: active to about 2041.
+- LG product: 10 or 12 years, depending on the model (S1C-G4 vs N1C-G3).
+- SMA inverters: expired in 2026.
+- Installer workmanship: 5 years; the 2021 Powerwall work's coverage ends around the end of 2026.
+
+**Before paying for per-panel testing:** check the Tesla production history and the SMA per-input readings, rule out shading and soiling, and run string-level I-V traces.
