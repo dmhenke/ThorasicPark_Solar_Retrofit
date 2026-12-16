@@ -358,3 +358,78 @@ cost8 <- do.call(rbind, lapply(names(items8), function(o) {
              usd_per_kwh_med = median(tot / kwh8[[o]]), row.names = NULL)
 }))
 num <- sapply(cost8, is.numeric); cost8[num] <- round(cost8[num], 2); print(cost8)
+
+## ---- v9: fewer inverters ---------------------------------------------------
+# Inverter count excludes the Powerwall (its own battery inverter is not a PV input).
+#   B (2): 2 x Tesla SI 7.6, all on the backup side (Tesla SI is exempt from the 7.68 kW cap)
+#   K (2): keep the 2 SMAs only, 16 modules (2 x 8); no third inverter
+#   S (1): Sol-Ark 15K-2P-N (UL 1741 SB): 3 MPPT x 26 A, 500 V max -> strings <= 8;
+#          MPPT1 2 x 8 in parallel (29 A, self-limited to 26 A), MPPT2 1 x 7, MPPT3 1 x 7;
+#          15 kW AC vs 19.5 kW DC. Grid side only (grid-forming hybrid, > 7.68 kW).
+#   X (1): EG4 FlexBOSS21: 26/26/15 A, full-power MPPT 250-440 V; same stringing as S;
+#          16 kW AC with PV. Grid side only.
+set.seed(27517)
+optK <- 16 * 0.65 * e_sma * (1 - runif(N, 0, 0.01)) * base_lx
+optS <- (16 * 0.65 * (1 - runif(N, 0.02, 0.05)) + 14 * 0.65) * eff(0.965) *
+        (1 - runif(N, 0.01, 0.03)) * base_lx
+optX <- (16 * 0.65 * (1 - runif(N, 0.02, 0.05)) + 7 * 0.65 + 7 * 0.65 * (1 - runif(N, 0, 0.02))) *
+        eff(0.969) * (1 - runif(N, 0.005, 0.02)) * base_lx
+res9 <- list("A (3 inv)" = optA, "E (3 inv)" = optE, "B (2 inv)" = optB, "K (2 inv, 16 mod)" = optK,
+             "S Sol-Ark 15K (1 inv)" = optS, "X FlexBOSS21 (1 inv)" = optX)
+print(round(t(sapply(res9, function(x) c(median = median(x), lo90 = unname(quantile(x, .05)),
+                                         hi90 = unname(quantile(x, .95))))), -1))
+common16 <- list(modules = c(16 * 650 * 0.25, 16 * 650 * 0.50), racking_bos = c(800, 2500),
+                 elec_permit = c(1000, 3000))
+items9 <- list(B = cost_items$B,
+               K = list(sma_rewire = c(0, 500)),
+               S = list(solark_15k = c(6016, 6900), misc = c(200, 500)),
+               X = list(flexboss21 = c(3600, 4199), misc = c(200, 500)))
+kwh9 <- list(B = optB, K = optK, S = optS, X = optX)
+cost9 <- do.call(rbind, lapply(names(items9), function(o) {
+  inv <- draw(items9[[o]]); tot <- inv + if (o == "K") draw(common16) else com30
+  data.frame(option = o, inverter_med = median(inv), inverter_lo = quantile(inv, .05),
+             inverter_hi = quantile(inv, .95), total_med = median(tot),
+             total_lo = quantile(tot, .05), total_hi = quantile(tot, .95),
+             usd_per_kwh_med = median(tot / kwh9[[o]]), row.names = NULL)
+}))
+num <- sapply(cost9, is.numeric); cost9[num] <- round(cost9[num], 2); print(cost9)
+
+## ---- v10: installer re-panel quote (Aug 2026) vs this plan ------------------
+# Installer proposal: remove 42 LG; install 36 x Q.CELLS 410 W (14.76 kW DC) on the existing racking.
+#   Q1: keep the 2 SMA SB5000TL-US-22 (installer: "small amount of clipping"); price not stated.
+#   Q2: 2 x Tesla Solar Inverter 7.6 derated to 5.7 kW (11.4 kW AC): $28,844 + 7.5 % tax = $31,007.30.
+#   Line items (Q2): labor $8,309; modules $13,569; 2 Tesla SI $5,516; 96 clamps $459; 24 sleeves $16;
+#   BOS $200; plans & permitting $650; LG claim admin $125.
+set.seed(27518)
+q_dc2 <- 36 * 0.410
+q_base <- sy * (1 + temp_gain) * (1 - 0.015)                       # monofacial TOPCon, 1.5 % yr-1 loss
+optQ1 <- q_dc2 * q_base * e_sma * (1 - runif(N, 0.02, 0.05))       # 7.38 kW DC per 5 kW SMA (DC/AC 1.48)
+optQ2 <- q_dc2 * q_base * (1 - runif(N, 0.00, 0.01))               # DC/AC 1.29 on 11.4 kW AC
+q2_total <- 31007.30
+q1_total_derived <- q2_total - 5516 * 1.075                         # upper bound: removes inverters + their tax only
+# Turnkey-equivalent for this plan: add contractor labour for module swap (installer's own $8,309
+# includes 2 inverters; use $6,000-8,309) plus 7.5 % sales tax on hardware (ASSUMPTION).
+labour <- runif(N, 6000, 8309)
+tax_hw <- function(hw) 0.075 * hw
+hwA <- 30 * 650 * runif(N, 0.25, 0.50) + runif(N, 1437, 2300)       # modules + Tesla SI
+hwB <- 30 * 650 * runif(N, 0.25, 0.50) + 2 * runif(N, 1437, 2300)
+hwE <- 30 * 650 * runif(N, 0.25, 0.50) + runif(N, 1326, 1800)
+totA <- draw(cost_items$A) + com30; totB <- draw(cost_items$B) + com30; totE <- draw(items8$E) + com30
+side <- list(
+  "Installer Q1 (36 Q.CELLS, 2 SMA)"      = list(kwh = optQ1, cost = rep(q1_total_derived, N)),
+  "Installer Q2 (36 Q.CELLS, 2 Tesla 5.7)" = list(kwh = optQ2, cost = rep(q2_total, N)),
+  "A self-managed"                        = list(kwh = optA, cost = totA),
+  "A turnkey-equivalent"                  = list(kwh = optA, cost = totA + labour + tax_hw(hwA)),
+  "B self-managed"                        = list(kwh = optB, cost = totB),
+  "B turnkey-equivalent"                  = list(kwh = optB, cost = totB + labour + tax_hw(hwB)),
+  "E self-managed"                        = list(kwh = optE, cost = totE),
+  "E turnkey-equivalent"                  = list(kwh = optE, cost = totE + labour + tax_hw(hwE)))
+sbs <- do.call(rbind, lapply(names(side), function(k) {
+  x <- side[[k]]
+  data.frame(scenario = k, kwh_med = median(x$kwh), kwh_lo = quantile(x$kwh, .05), kwh_hi = quantile(x$kwh, .95),
+             cost_med = median(x$cost), cost_lo = quantile(x$cost, .05), cost_hi = quantile(x$cost, .95),
+             usd_per_kwh = median(x$cost / x$kwh), row.names = NULL)
+}))
+num <- sapply(sbs, is.numeric); sbs[num] <- round(sbs[num], 2); print(sbs)
+cat(sprintf("Installer Q2: $/W DC %.2f; modules $%.0f each ($%.2f/W); Tesla SI $%.0f each\n",
+            q2_total / (q_dc2 * 1000), 13569 / 36, 13569 / (q_dc2 * 1000), 5516 / 2))
