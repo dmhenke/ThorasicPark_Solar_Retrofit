@@ -14,6 +14,7 @@ Planning analysis for re-panelling a 2016 grid-tied ground-mount PV array (42 ×
 │   ├── retrofit_calcs.R            # string sizing, DC/AC ratios, Monte Carlo energy (base R)
 │   └── output/
 │       └── retrofit_calcs_output.txt
+├── figures/                        # photo overlays (existing + proposed) and the scripts that draw them
 ├── docs/
 │   └── design-options.md           # written summary of the options
 └── private/                        # git-ignored: permits, manuals, contracts

@@ -263,3 +263,98 @@ for (n_tot in c(27, 30)) {
   cat(sprintf("N=%d: SMA 2 x 8 (10.40 kW DC, 10.0 kW AC) + Tesla SI strings %d + %d (%.2f kW DC, DC/AC %.2f); Vmp hot of shorter string %.0f V\n",
               n_tot, s1, s2, rest * 0.65, rest * 0.65 / 7.6, s2 * lx$vmp_hot))
 }
+
+## ---- v7: cost estimates per inverter option (30 LONGi modules) ------------
+# Each item is a uniform(low, high) planning range in USD, drawn independently.
+# Sources (Dec 2026 retail listings): Tesla SI 7.6 $1,437-2,300; MultiPlus-II 48/5000 120V UL
+# $1,307-1,540; SmartSolar MPPT RS 450/200 ~$2,133; APsystems DS3 $197-245.
+# ASSUMPTIONS (no quote found): LONGi 650 W US landed $0.25-0.50/W; 48 V 10 kWh LFP $1.6-3.0k;
+# Tesla commissioning by certified installer $0.5-1.5k; ECU-R gateway $150-250.
+set.seed(27515)
+cost_items <- list(
+  common = list(modules     = c(30 * 650 * 0.25, 30 * 650 * 0.50),
+                racking_bos = c(1500, 4000),   # rail changes, clamps, DC wire, MC4, breakers
+                elec_permit = c(1500, 4000)),  # electrician tie-in, permit, inspection
+  A = list(tesla_si      = c(1437, 2300),
+           commissioning = c(500, 1500),
+           sma_rewire    = c(300, 800)),       # move SMA output to grid side, AC parts
+  B = list(tesla_si_x2   = c(2 * 1437, 2 * 2300),
+           commissioning = c(500, 1500)),
+  C = list(mppt_rs_450_200 = c(2000, 2400),
+           multiplus_x2    = c(2 * 1307, 2 * 1540),
+           battery_10kWh   = c(1600, 3000),
+           cerbo_gx        = c(250, 400),
+           dc_dist_fusing  = c(400, 800),
+           sma_rewire      = c(300, 800)),
+  D = list(ds3_x15       = c(15 * 197, 15 * 245),
+           ecu_r         = c(150, 250),
+           trunk_access  = c(300, 600)))
+draw <- function(items) Reduce(`+`, lapply(items, function(r) runif(N, r[1], r[2])))
+common <- draw(cost_items$common)
+kwh <- list(A = optA, B = optB, C = optC, D = optD)
+cost_tab <- do.call(rbind, lapply(c("A", "B", "C", "D"), function(o) {
+  inv <- draw(cost_items[[o]]); tot <- inv + common
+  usd_per_kwh <- tot / kwh[[o]]            # upfront $ per first-year kWh
+  data.frame(option = o,
+             inverter_med = median(inv), inverter_lo = quantile(inv, .05), inverter_hi = quantile(inv, .95),
+             total_med = median(tot), total_lo = quantile(tot, .05), total_hi = quantile(tot, .95),
+             usd_per_kwh_med = median(usd_per_kwh), row.names = NULL)
+}))
+num <- sapply(cost_tab, is.numeric); cost_tab[num] <- round(cost_tab[num], 2); print(cost_tab)
+cat(sprintf("Common items (modules + racking/BOS + electrician/permit): median $%.0f (90%% %.0f-%.0f)\n",
+            median(common), quantile(common, .05), quantile(common, .95)))
+
+## ---- v8: layout confirmed from the owner's-manual photo; more inverter options --
+# Photo (manual cover) traced with a perspective transform: 3 rows x 14 LG modules,
+# landscape, on N-S rails over horizontal pipes. About 28 rail end caps (~2 per LG module,
+# mean pitch ~0.8 m). Fit therefore uses hypothesis H1 (23.22 x 3.04 m):
+#   3 x 10 landscape = 30 modules (24.0 x 3.44 m: +0.39 m each end, +0.40 m up-slope; needs
+#   longer N-S rails and rail re-spacing to LONGi clamp zones)  -> maximum
+#   3 x 9  = 27 modules (21.6 x 3.44 m; inside the existing E-W extent)
+#   3 x 8  = 24 modules (19.2 x 3.44 m; compact variant for a ~5 kW third inverter)
+set.seed(27516)
+lay <- data.frame(layout = c("3x10", "3x9", "3x8"), n = c(30, 27, 24))
+lay$w_m <- c(10, 9, 8) * 2.382 + (c(10, 9, 8) - 1) * 0.02
+lay$h_m <- 3 * 1.134 + 2 * 0.02
+lay$kWdc <- lay$n * 0.65
+lay$ext_each_end_m <- pmax(0, (lay$w_m - 23.22) / 2)
+print(lay, digits = 3)
+
+# Options for the modules NOT on the two SMAs (SMAs keep 2 x 8 in every case).
+#   E: Solis-1P7.6K-4G-US (UL 1741 SB; 3 MPPT x 14 A) -> current-limited vs Imp 14.49 A (+ rear gain)
+#   F: 24-module variant: SMA 2 x 8 + Fronius Primo GEN24 5.0 (MPPT1 22 A) with 1 x 8
+#   G: SMA 2 x 8 + EG4 18kPV hybrid (25/15/15 A) taking 2 x 7, no battery (grid-tie mode)
+#   H: EG4 18kPV alone, 3 x 10 (12 kW AC limit -> heavy clipping), SMAs retired
+eff <- function(cec) cec / 0.98
+optE <- (16 * 0.65 * e_sma * (1 - runif(N, 0, 0.01)) +
+         14 * 0.65 * eff(0.975) * (1 - runif(N, 0.01, 0.04))) * base_lx      # 14 A current limit
+optF <- (16 * 0.65 * e_sma * (1 - runif(N, 0, 0.01)) +
+          8 * 0.65 * eff(0.965) * (1 - runif(N, 0, 0.01))) * base_lx      # 5.2 kW DC on 5.0 kW AC
+optG <- (16 * 0.65 * e_sma * (1 - runif(N, 0, 0.01)) +
+         14 * 0.65 * eff(0.969) * (1 - runif(N, 0, 0.01))) * base_lx
+optH <- (30 * 0.65 * eff(0.969) * (1 - runif(N, 0.08, 0.13))) * base_lx        # 19.5 kW DC on 12 kW AC
+res8 <- list("A: 2 SMA + Tesla SI 7.6" = optA, "E: 2 SMA + Solis 7.6K" = optE,
+             "F: 24 mod, 2 SMA + Fronius GEN24 5.0" = optF, "G: 2 SMA + EG4 18kPV" = optG,
+             "H: EG4 18kPV only (30 mod)" = optH)
+print(round(t(sapply(res8, function(x) c(median = median(x), lo90 = unname(quantile(x, .05)),
+                                         hi90 = unname(quantile(x, .95))))), -1))
+
+# Costs (uniform ranges, USD). Prices: Solis 1P7.6K-4G-US $1,326-1,800; Fronius GEN24 5.0
+# $1,617-1,884; EG4 18kPV $3,600-4,898; Solis 1P5K-4G-US $1,173-1,451 (14 A, not modelled).
+common24 <- list(modules = c(24 * 650 * 0.25, 24 * 650 * 0.50), racking_bos = c(1200, 3500),
+                 elec_permit = c(1500, 4000))
+items8 <- list(
+  E = list(solis_7k6 = c(1326, 1800), sma_rewire = c(300, 800), misc = c(200, 500)),
+  F = list(gen24_5k = c(1617, 1884), sma_rewire = c(300, 800), misc = c(200, 500)),
+  G = list(eg4_18kpv = c(3600, 4898), sma_rewire = c(300, 800), misc = c(200, 500)),
+  H = list(eg4_18kpv = c(3600, 4898), misc = c(200, 500)))
+com30 <- draw(cost_items$common); com24 <- draw(common24)
+kwh8 <- list(E = optE, F = optF, G = optG, H = optH)
+cost8 <- do.call(rbind, lapply(names(items8), function(o) {
+  inv <- draw(items8[[o]]); tot <- inv + if (o == "F") com24 else com30
+  data.frame(option = o, inverter_med = median(inv), inverter_lo = quantile(inv, .05),
+             inverter_hi = quantile(inv, .95), total_med = median(tot),
+             total_lo = quantile(tot, .05), total_hi = quantile(tot, .95),
+             usd_per_kwh_med = median(tot / kwh8[[o]]), row.names = NULL)
+}))
+num <- sapply(cost8, is.numeric); cost8[num] <- round(cost8[num], 2); print(cost8)

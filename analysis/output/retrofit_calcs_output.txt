@@ -98,3 +98,34 @@ Per-module scaling: A at 27 modules ~ 22031 kWh/yr median
 Imp with 3-8% rear gain: 14.92-15.65 A (SMA limit 15 A)
 N=27: SMA 2 x 8 (10.40 kW DC, 10.0 kW AC) + Tesla SI strings 6 + 5 (7.15 kW DC, DC/AC 0.94); Vmp hot of shorter string 193 V
 N=30: SMA 2 x 8 (10.40 kW DC, 10.0 kW AC) + Tesla SI strings 7 + 7 (9.10 kW DC, DC/AC 1.20); Vmp hot of shorter string 270 V
+  option inverter_med inverter_lo inverter_hi total_med total_lo total_hi
+1      A      3419.31     2743.04     4095.14  16228.83 13282.66 19158.12
+2      B      4735.45     3789.98     5683.96  17550.45 14535.96 20547.05
+3      C      8821.84     8045.79     9596.08  21641.59 18666.10 24584.68
+4      D      3966.29     3597.55     4329.68  16781.84 13893.60 19648.98
+  usd_per_kwh_med
+1            0.66
+2            0.72
+3            0.90
+4            0.74
+Common items (modules + racking/BOS + electrician/permit): median $12813 (90% 9955-15662)
+  layout  n  w_m  h_m kWdc ext_each_end_m
+1   3x10 30 24.0 3.44 19.5           0.39
+2    3x9 27 21.6 3.44 17.6           0.00
+3    3x8 24 19.2 3.44 15.6           0.00
+                                     median  lo90  hi90
+A: 2 SMA + Tesla SI 7.6               24480 21990 26980
+E: 2 SMA + Solis 7.6K                 24190 21730 26670
+F: 24 mod, 2 SMA + Fronius GEN24 5.0  19450 17480 21430
+G: 2 SMA + EG4 18kPV                  24350 21880 26840
+H: EG4 18kPV only (30 mod)            21910 19640 24240
+  option inverter_med inverter_lo inverter_hi total_med total_lo total_hi
+1      E      2463.91     2104.84     2822.72  15283.01 12420.26 18128.98
+2      F      2651.03     2345.49     2957.50  13602.35 11119.67 16085.52
+3      G      5148.59     4490.18     5808.78  17963.09 15040.68 20879.02
+4      H      4600.47     3999.50     5202.58  17417.53 14514.36 20319.13
+  usd_per_kwh_med
+1            0.63
+2            0.70
+3            0.74
+4            0.79

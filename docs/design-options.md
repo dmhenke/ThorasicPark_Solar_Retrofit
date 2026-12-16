@@ -46,3 +46,52 @@ Both inverters are the SB 5000TL-US-22. The original system was interconnected a
 - **Both inverters go on the grid side of the Gateway.** They trip when the Powerwall shifts frequency in an outage. Neither manual shows how they connect to the Gateway today, so confirm on site.
 - **Tesla Solar Inverter 7.6 on the backup side takes the rest:** 2 strings of 7 if 30 modules fit (DC/AC 1.20), or 6 + 5 if 27 fit (DC/AC 0.94).
 - **Interconnection:** ask Duke whether the existing UL 1741 inverters (no SB) can stay on a modified application.
+
+## Cost estimates (30 modules, hardware plus install)
+
+Monte Carlo over uniform line-item ranges (`analysis/retrofit_calcs.R`, section v7). Values are medians with 90% intervals, in USD.
+
+| Option | Inverter system | Total project | Upfront $ per first-year kWh |
+|---|---:|---:|---:|
+| A. 2 SMA + Tesla SI 7.6 | 3,420 (2,740–4,100) | 16,230 (13,280–19,160) | 0.66 |
+| B. 2 × Tesla SI 7.6 | 4,740 (3,790–5,680) | 17,550 (14,540–20,550) | 0.72 |
+| C. 2 SMA + Victron (MPPT RS 450/200, 2 × MultiPlus-II, 10 kWh LFP, Cerbo GX) | 8,820 (8,050–9,600) | 21,640 (18,670–24,580) | 0.90 |
+| D. 15 × DS3 | 3,970 (3,600–4,330) | 16,780 (13,890–19,650) | 0.74 |
+
+Every total includes 30 LONGi modules at $0.25–0.50/W, racking changes and balance of system ($1.5–4k), and an electrician, permit and inspection ($1.5–4k): a median of $12,810 (90%: 9,960–15,660). The module price is an assumption, since no US retail quote was found. The Tesla commissioning, battery and ECU-R prices are also assumptions. No federal tax credit applies.
+
+## Existing layout, confirmed from the owner's-manual photo
+
+A perspective transform fitted to the manual's cover photo (residual ≤2 px) matches every module joint: **3 rows × 14 LG modules in landscape, 23.2 m × 3.04 m**, on a pipe-frame ground mount with north–south rails. About 28 rail end caps show along the front edge, roughly two per LG module at about 0.8 m average pitch (an estimate). Figures: `figures/fig1_existing_overlay.jpg` and `figures/fig2_proposed_overlay.jpg`.
+
+| LONGi layout (landscape) | Modules | DC | Footprint | Racking work |
+|---|---:|---:|---|---|
+| **3 × 10 (maximum)** | **30** | **19.5 kW** | 24.0 × 3.44 m | Longer N–S rails, rails re-spaced to LONGi clamp zones, +0.39 m past each end |
+| 3 × 9 | 27 | 17.6 kW | 21.6 × 3.44 m | Longer rails and re-spacing; within today's E–W extent |
+| 3 × 8 (compact) | 24 | 15.6 kW | 19.2 × 3.44 m | As 3 × 9; suits a ~5 kW third inverter |
+| 2 × 10 | 20 | 13.0 kW | 24.0 × 2.29 m | Existing rail length; +0.39 m past each end |
+
+## Proposed wiring (option A, 30 modules)
+
+- **S1:** top row, columns 1–8, to SMA #1, MPPT A.
+- **S2:** middle row, columns 1–8, to SMA #2, MPPT A.
+- **S3:** bottom row, columns 1–7, to Tesla Solar Inverter 7.6, MPPT 1+2 (jumpered).
+- **S4:** the near-end block (bottom 8–10, middle 9–10, top 9–10), to Tesla Solar Inverter 7.6, MPPT 3+4 (jumpered).
+- **AC side:** each SMA feeds a 30 A 2-pole breaker (10 AWG) in a grid-side PV combiner, which connects to the Gateway's grid side. The Tesla inverter feeds a 40 A 2-pole breaker (8 AWG) on the Gateway's backup side.
+- **DC home runs:** 10 AWG PV wire (sizing current 23.7 A per string).
+
+All conductor and breaker sizes are indicative.
+
+## More inverter options (section v8 of the R model)
+
+| Option | Third inverter | kWh/yr (90%) | Total project $ (90%) | $ per first-year kWh |
+|---|---|---:|---:|---:|
+| A | Tesla Solar Inverter 7.6 | 24,480 (21,990–26,980) | 16,230 (13,280–19,160) | 0.66 |
+| **E** | Solis-1P7.6K-4G-US (14 A MPPTs, slight clipping) | 24,190 (21,730–26,670) | **15,280** (12,420–18,130) | **0.63** |
+| F | 24 modules + Fronius Primo GEN24 5.0 (~5 kW) | 19,450 (17,480–21,430) | 13,600 (11,120–16,090) | 0.70 |
+| G | EG4 18kPV beside the SMAs (grid side, no battery) | 24,350 (21,880–26,840) | 17,960 (15,040–20,880) | 0.74 |
+| H | EG4 18kPV alone, SMAs retired (12 kW AC cap) | 21,910 (19,640–24,240) | 17,420 (14,510–20,320) | 0.79 |
+
+- **E** is the cheapest way to finish 30 modules, but the Gateway can't control it or show it in the Tesla app.
+- **F** has the lowest cost but gives up about 5,000 kWh/yr.
+- **EG4 hybrids** duplicate the Powerwall's battery-inverter role and are poor value here. G's 22 kW nameplate also exceeds Duke's 20 kW simplified-review limit unless its output is capped.
