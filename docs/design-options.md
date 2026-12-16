@@ -142,3 +142,31 @@ Questions for the installer:
 - Installer workmanship: 5 years; the 2021 Powerwall work's coverage ends around the end of 2026.
 
 **Before paying for per-panel testing:** check the Tesla production history and the SMA per-input readings, rule out shading and soiling, and run string-level I-V traces.
+
+## Module sourcing: direct-import pallet vs buying in the US
+
+The owner's September 2025 Alibaba purchase was 36 LONGi Hi-MO X10 bifacial modules (640–670 W) at $72 each plus about $2,500 shipping: $5,092, or $141 per module ($0.22/W). Only 30 fit the racking, which leaves 6 spares and works out to $0.26 per installed watt. Model: `analysis/retrofit_calcs.R`, section v11.
+
+| Module source | 30 modules | $/installed W | Plan A self / turnkey | Plan B | Plan E |
+|---|---:|---:|---:|---:|---:|
+| M0 US distributor, assumed $0.25–0.50/W | $7,310 | 0.37 | $16,220 / $24,070 | $17,540 / $25,530 | $15,270 / $23,090 |
+| **M1 pallet at Sep-2025 price** | **$5,590** | 0.29 | **$14,510 / $22,210** | **$15,820 / $23,670** | **$13,550 / $21,240** |
+| M2 same pallet imported now from China (no AD/CVD) | $16,830 | 0.86 | $25,750 / $34,300 | $27,060 / $35,760 | $24,790 / $33,320 |
+| M3 US stock at post-Dec 2026 prices ($0.40–0.60/W) | $9,750 | 0.50 | $18,660 / $26,690 | $19,980 / $28,140 | $17,710 / $25,710 |
+
+**Duties on a China-origin pallet entering after Dec 4, 2026** (36 × 650 W at $72 each):
+- Section 232 minimum import price of $0.38/W, charged as a specific duty when no qualifying US sale is certified: $8,892.
+- Section 232 15% ad valorem: $389.
+- Section 301 on Chinese cells and modules, 50%: $1,296.
+- Section 301 forced-labor duty: 0–12.5%; whether it stacks on Section 232 goods is unclear.
+- China-wide antidumping rate of 238.95% if it applies: about $6,190 more.
+
+The Section 201 safeguard expired on Feb 6, 2026, and the IEEPA tariffs were struck down on Feb 20, 2026. If the 2025 entry paid IEEPA duties, ask the customs broker about a refund.
+
+**Checks before buying a pallet:**
+- A UL 61730 listing on the nameplate (export versions may carry IEC only).
+- A usable LONGi warranty (grey-market modules may not have one).
+- The power bin and part number against the string design (at most 8 in series, so 600 V is not at risk).
+- Liftgate or forklift delivery for a pallet of about 1.3 t.
+
+**What this shows:** the 2025 pallet price takes about $1,700 off each plan. It is only realistic for modules already inside the US before Dec 4, 2026. A new import costs more than the installer's entire quote.
