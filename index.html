@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ThorasicPark Solar Retrofit: Powerwall 2 Design Options</title>
-<meta name="description" content="Design options for re-panelling a 2016 grid-tied ground-mount PV system paired with a Tesla Powerwall 2: budget and optimal configurations, Victron assessment, and energy estimates.">
+<meta name="description" content="Re-panelling a 2016 grid-tied ground-mount PV system with LONGi Hi-MO X10 650 W modules around a Tesla Powerwall 2: racking fit, string-inverter options including the existing Sunny Boys, Victron assessment, and energy estimates.">
 <style>
   :root {
     --ink: #1d2330; --muted: #5b6472; --rule: #dde1e7; --bg: #fbfaf7; --card: #ffffff;
@@ -46,8 +46,8 @@
 <body>
 <header>
   <div class="kicker">ThorasicPark Solar Retrofit</div>
-  <h1>Re-panelling a 2016 PV array around an existing Tesla Powerwall&nbsp;2</h1>
-  <p class="dek">A budget and an optimal configuration, an assessment of Victron inverters, and Monte Carlo energy estimates with 90% intervals.</p>
+  <h1>Re-panelling a 2016 PV array with LONGi 650&nbsp;W modules around an existing Tesla Powerwall&nbsp;2</h1>
+  <p class="dek">How many LONGi Hi-MO X10 modules fit on the existing racking, which string inverters (including the existing Sunny Boys) can run them, why Victron does not fit, and Monte Carlo energy estimates with 90% intervals.</p>
   <div class="meta">Chapel Hill, NC &middot; Duke Energy service territory &middot; Analysis as of December 15, 2026 &middot; Planning document, not a stamped design</div>
 </header>
 
@@ -59,7 +59,7 @@
   <tr><td>Array</td><td>42 &times; LG285N1C-G3 (285&nbsp;W), 11.97&nbsp;kW DC, fixed-tilt ground mount, installed 2016</td></tr>
   <tr><td>PV inverters</td><td>2 &times; SMA SB5000TL-US-22 (10.0&nbsp;kW AC total)</td></tr>
   <tr><td>Storage</td><td>1 &times; Tesla Powerwall&nbsp;2 (13.5&nbsp;kWh, 5&nbsp;kW continuous), Backup Gateway, added 2021</td></tr>
-  <tr><td>Goal</td><td>Replace all modules on the existing racking, keep the Powerwall, and avoid any inverter clipping</td></tr>
+  <tr><td>Goal</td><td>Replace all modules with LONGi Hi-MO X10 Scientist 650&nbsp;W on the existing racking, keep the Powerwall and, where possible, the Sunny Boys, and avoid inverter clipping</td></tr>
 </table>
 
 <h2>Binding constraints</h2>
@@ -74,87 +74,8 @@
   <strong>Time-sensitive:</strong> Duke Energy moves legacy net-metering customers to the Net Metering Bridge rider (Rider NMB) in January 2027, and Rider NMB closes to new applications on December 31, 2026. If raising capacity requires a new interconnection application, file a complete one before that date. Ask Duke to confirm in writing that an upgrade keeps the existing rider.
 </div>
 
-<h2>The two configurations (435&nbsp;W modules)</h2>
-<p class="small">These configurations assume 42 modules of 435&nbsp;W. For the current plan, 650&nbsp;W LONGi modules on string inverters, see <a href="#himo-x10">Plan update</a> below.</p>
-<div class="grid">
-  <div class="card">
-    <h3>Budget: keep the SMAs and add microinverters</h3>
-    <ul>
-      <li>42 &times; 435&nbsp;W TOPCon modules (Qcells Q.TRON BLK M-G2+ or similar), 18.27&nbsp;kW DC</li>
-      <li>Each SMA takes one string of 12 modules: Voc at &minus;14&nbsp;&deg;C is 520&nbsp;V (limit 600&nbsp;V), Vmp is 337&nbsp;V hot, and DC input is 5.22&nbsp;kW (limit 5.30)</li>
-      <li>9 &times; APsystems DS3 (880&nbsp;VA) on the remaining 18 modules, DC/AC ratio 0.99</li>
-      <li><strong>Backup side:</strong> 8 DS3 = 7.04&nbsp;kW. <strong>Grid side:</strong> 2 SMA + 1 DS3 = 10.88&nbsp;kW</li>
-      <li>17.92&nbsp;kW AC total, no clipping</li>
-    </ul>
-  </div>
-  <div class="card optimal">
-    <h3>Optimal: one microinverter per module</h3>
-    <ul>
-      <li>Same 42 modules; retire both SMAs (10 years old, out of warranty)</li>
-      <li>42 &times; Enphase IQ8P (475&nbsp;VA), DC/AC ratio about 0.92, 25-year warranty</li>
-      <li><strong>Backup side:</strong> 16 units = 7.60&nbsp;kW. <strong>Grid side:</strong> 26 units = 12.35&nbsp;kW</li>
-      <li>19.95&nbsp;kW AC total, at the edge of North Carolina's 20&nbsp;kW simplified-review limit</li>
-      <li>Lower-cost variant: 21 &times; DS3, 18.48&nbsp;kW AC</li>
-    </ul>
-  </div>
-</div>
-
-<h3>Planning cost ranges (hardware only, not quotes)</h3>
-<table>
-  <tr><th>Line item</th><th class="num">Budget</th><th class="num">Optimal (IQ8P)</th></tr>
-  <tr><td>Modules, imported 435&nbsp;W TOPCon</td><td class="num">$5.5k&ndash;8k</td><td class="num">$5.5k&ndash;8k</td></tr>
-  <tr><td>Modules, US-made Qcells (alternative)</td><td class="num">$12k&ndash;18k</td><td class="num">$12k&ndash;18k</td></tr>
-  <tr><td>Microinverters, gateway or combiner, cabling</td><td class="num">$2k&ndash;3k</td><td class="num">$10k&ndash;13k</td></tr>
-  <tr><td>Existing SMA inverters</td><td class="num">reused</td><td class="num">retired or resold</td></tr>
-</table>
-<p class="small">Prices are drawn from 2026 retail listings and vary widely. Get current distributor quotes before committing.</p>
-
-<h2>Estimated annual energy</h2>
-<figure>
-  <svg viewBox="0 0 840 250" width="100%" role="img" aria-label="Median annual energy with 90 percent intervals for four scenarios">
-    <g stroke="#dde1e7">
-      <line x1="200" y1="20" x2="200" y2="210"/><line x1="320" y1="20" x2="320" y2="210"/>
-      <line x1="440" y1="20" x2="440" y2="210"/><line x1="560" y1="20" x2="560" y2="210"/>
-      <line x1="680" y1="20" x2="680" y2="210"/><line x1="800" y1="20" x2="800" y2="210"/>
-    </g>
-    <g font-size="11" fill="#5b6472" text-anchor="middle">
-      <text x="200" y="228">0</text><text x="320" y="228">5,000</text><text x="440" y="228">10,000</text>
-      <text x="560" y="228">15,000</text><text x="680" y="228">20,000</text><text x="800" y="228">25,000</text>
-      <text x="500" y="246">kWh per year (median; whiskers = 90% interval)</text>
-    </g>
-    <g font-size="13" fill="#1d2330" text-anchor="end">
-      <text x="190" y="49">Current LG array</text>
-      <text x="190" y="94">Budget: 2 SMA + 9 DS3</text>
-      <text x="190" y="139">Optimal: 42 &times; IQ8P</text>
-      <text x="190" y="184">Variant: 21 &times; DS3</text>
-    </g>
-    <rect x="200" y="32" width="315.8" height="26" fill="#9ca3af"/>
-    <rect x="200" y="77" width="510.5" height="26" fill="#2563eb"/>
-    <rect x="200" y="122" width="512.4" height="26" fill="#059669"/>
-    <rect x="200" y="167" width="509.8" height="26" fill="#059669" opacity=".55"/>
-    <g stroke="#1d2330" stroke-width="1.5">
-      <line x1="484.2" y1="45" x2="547.8" y2="45"/><line x1="484.2" y1="38" x2="484.2" y2="52"/><line x1="547.8" y1="38" x2="547.8" y2="52"/>
-      <line x1="660.1" y1="90" x2="761.1" y2="90"/><line x1="660.1" y1="83" x2="660.1" y2="97"/><line x1="761.1" y1="83" x2="761.1" y2="97"/>
-      <line x1="662.0" y1="135" x2="763.3" y2="135"/><line x1="662.0" y1="128" x2="662.0" y2="142"/><line x1="763.3" y1="128" x2="763.3" y2="142"/>
-      <line x1="659.6" y1="180" x2="760.4" y2="180"/><line x1="659.6" y1="173" x2="659.6" y2="187"/><line x1="760.4" y1="173" x2="760.4" y2="187"/>
-    </g>
-  </svg>
-  <figcaption>Monte Carlo estimates (N = 100,000, seed 27514) from <code>analysis/retrofit_calcs.R</code>. The model includes uncertainty in specific yield, LG degradation, temperature gain from the new modules, and clipping.</figcaption>
-</figure>
-
-<table>
-  <tr><th>Scenario</th><th class="num">Median kWh/yr</th><th class="num">90% interval</th></tr>
-  <tr><td>Current LG array (estimated)</td><td class="num">13,160</td><td class="num">11,840&ndash;14,490</td></tr>
-  <tr><td>Budget: 2 SMA + 9 DS3</td><td class="num">21,270</td><td class="num">19,170&ndash;23,380</td></tr>
-  <tr><td>Optimal: 42 &times; IQ8P</td><td class="num">21,350</td><td class="num">19,250&ndash;23,470</td></tr>
-  <tr><td>Variant: 21 &times; DS3</td><td class="num">21,240</td><td class="num">19,150&ndash;23,350</td></tr>
-  <tr><td><em>Optimal minus budget</em></td><td class="num">+79</td><td class="num">&minus;26 to +184</td></tr>
-  <tr><td><em>Budget minus current array</em></td><td class="num">+8,110</td><td class="num">+7,272 to +8,959</td></tr>
-</table>
-<p>Both configurations produce essentially the same energy. The optimal configuration buys warranty life, per-module monitoring and the removal of aging string inverters, not more kilowatt-hours. When cost governs, the budget configuration is the rational choice: replace the SMAs with additional DS3 units when they fail.</p>
-
-<h2 id="himo-x10">Plan update: LONGi Hi-MO X10 Scientist 650&nbsp;W with string inverters</h2>
-<p>The plan is now to replace every module with the LONGi Hi-MO X10 Scientist LR7-72HVD-650M: 2382&nbsp;&times;&nbsp;1134&nbsp;mm, 33.5&nbsp;kg, bifacial glass-glass, Voc 54.22&nbsp;V, Imp 14.49&nbsp;A. At this module size, microinverters stop making sense. A DS3 carries two 650&nbsp;W modules on 880&nbsp;VA (DC/AC ratio 1.48), and an IQ8P carries one on 475&nbsp;VA (1.37), so both clip heavily. The configurations below use string inverters instead.</p>
+<h2 id="himo-x10">Design: LONGi Hi-MO X10 Scientist 650&nbsp;W on string inverters</h2>
+<p>Every module will be replaced with the LONGi Hi-MO X10 Scientist LR7-72HVD-650M: 2382&nbsp;&times;&nbsp;1134&nbsp;mm, 33.5&nbsp;kg, bifacial glass-glass, Voc 54.22&nbsp;V, Imp 14.49&nbsp;A. At this module size, microinverters stop making sense. A DS3 carries two 650&nbsp;W modules on 880&nbsp;VA (DC/AC ratio 1.48), and an IQ8P carries one on 475&nbsp;VA (1.37), so both clip heavily. The configurations below use string inverters instead. An earlier plan using 435&nbsp;W TOPCon modules has been dropped.</p>
 
 <h3>How many modules fit on the existing racking</h3>
 <p>The 42-module LG layout has not been measured. The table tests two possible layouts. "Overhang" is how far modules may extend past the old array edge on each side.</p>
@@ -205,6 +126,29 @@
 </table>
 <p class="small">Compared with option A: B is &minus;31&nbsp;kWh/yr (&minus;194 to +132), C is &minus;465 (&minus;617 to &minus;322), and D is &minus;1,788 (&minus;2,299 to &minus;1,321). The model assumes 3&ndash;8% bifacial rear gain. With 27 modules, option A gives about 22,030&nbsp;kWh/yr.</p>
 
+<figure>
+  <svg viewBox="0 0 840 300" width="100%" role="img" aria-label="Median annual energy with 90 percent intervals for the LONGi options">
+    <g stroke="#dde1e7"><line x1="200" y1="20" x2="200" y2="255"/><line x1="300" y1="20" x2="300" y2="255"/><line x1="400" y1="20" x2="400" y2="255"/><line x1="500" y1="20" x2="500" y2="255"/><line x1="600" y1="20" x2="600" y2="255"/><line x1="700" y1="20" x2="700" y2="255"/><line x1="800" y1="20" x2="800" y2="255"/></g>
+    <g font-size="11" fill="#5b6472" text-anchor="middle"><text x="200" y="273">0</text><text x="300" y="273">5,000</text><text x="400" y="273">10,000</text><text x="500" y="273">15,000</text><text x="600" y="273">20,000</text><text x="700" y="273">25,000</text><text x="800" y="273">30,000</text><text x="500" y="292">kWh per year, 30 modules (median; whiskers = 90% interval)</text></g>
+    <text x="190" y="49" font-size="13" fill="#1d2330" text-anchor="end">Current LG array</text>
+    <rect x="200" y="32" width="263.2" height="26" fill="#9ca3af" opacity="1"/>
+    <g stroke="#1d2330" stroke-width="1.5"><line x1="436.8" y1="45" x2="489.8" y2="45"/><line x1="436.8" y1="38" x2="436.8" y2="52"/><line x1="489.8" y1="38" x2="489.8" y2="52"/></g>
+    <text x="190" y="94" font-size="13" fill="#1d2330" text-anchor="end">A. 2 SMA + Tesla SI 7.6</text>
+    <rect x="200" y="77" width="489.6" height="26" fill="#059669" opacity="1"/>
+    <g stroke="#1d2330" stroke-width="1.5"><line x1="639.8" y1="90" x2="739.6" y2="90"/><line x1="639.8" y1="83" x2="639.8" y2="97"/><line x1="739.6" y1="83" x2="739.6" y2="97"/></g>
+    <text x="190" y="139" font-size="13" fill="#1d2330" text-anchor="end">B. 2 &times; Tesla SI 7.6</text>
+    <rect x="200" y="122" width="489.0" height="26" fill="#2563eb" opacity="1"/>
+    <g stroke="#1d2330" stroke-width="1.5"><line x1="639.4" y1="135" x2="739.0" y2="135"/><line x1="639.4" y1="128" x2="639.4" y2="142"/><line x1="739.0" y1="128" x2="739.0" y2="142"/></g>
+    <text x="190" y="184" font-size="13" fill="#1d2330" text-anchor="end">C. 2 SMA + Victron</text>
+    <rect x="200" y="167" width="480.2" height="26" fill="#c2410c" opacity="0.55"/>
+    <g stroke="#1d2330" stroke-width="1.5"><line x1="631.6" y1="180" x2="729.4" y2="180"/><line x1="631.6" y1="173" x2="631.6" y2="187"/><line x1="729.4" y1="173" x2="729.4" y2="187"/></g>
+    <text x="190" y="229" font-size="13" fill="#1d2330" text-anchor="end">D. 15 &times; DS3 (micro)</text>
+    <rect x="200" y="212" width="453.6" height="26" fill="#9ca3af" opacity="0.55"/>
+    <g stroke="#1d2330" stroke-width="1.5"><line x1="606.8" y1="225" x2="701.2" y2="225"/><line x1="606.8" y1="218" x2="606.8" y2="232"/><line x1="701.2" y1="218" x2="701.2" y2="232"/></g>
+  </svg>
+  <figcaption>Monte Carlo estimates (N = 100,000, seed 27514) from <code>analysis/retrofit_calcs.R</code>, section v5. The model includes uncertainty in specific yield, LG degradation, bifacial rear gain, temperature gain and clipping.</figcaption>
+</figure>
+
 <p><strong>Why the Tesla Solar Inverter is the "controller that fits the Powerwall."</strong> Tesla does not count its own Solar Inverter toward the 7.68&nbsp;kW third-party cap, so all 7.6&nbsp;kW can sit on the backup side. The Gateway controls it directly instead of curtailing it by frequency shift, and it appears in the Tesla app. Because the array is a freestanding ground mount, rapid-shutdown devices should not be required. Commissioning normally goes through Tesla's installer app (Tesla One), so plan for a certified installer to do that step.</p>
 
 <p><strong>Can a Victron 5&nbsp;kW unit cover some modules and feed the Powerwall? Not in a useful way.</strong></p>
@@ -219,7 +163,6 @@
 <ol>
   <li>Whether the SMAs currently land on the backup side of the Gateway; if so, the existing system may already exceed the 7.68&nbsp;kW cap.</li>
   <li>Whether Duke counts the Powerwall's 5&nbsp;kW toward the 20&nbsp;kW inverter-process limit.</li>
-  <li>Clamp zones of the new 1722&nbsp;&times;&nbsp;1134&nbsp;mm modules against the existing rail spacing (the LG modules are 1640&nbsp;&times;&nbsp;1000&nbsp;mm).</li>
   <li>Whether the Tesla app needs a separate solar meter to report production correctly with solar on both sides of the Gateway.</li>
   <li>That the local inspector treats the freestanding ground mount as exempt from rapid shutdown (NEC 690.12).</li>
   <li>The site design low temperature (&minus;14&nbsp;&deg;C is assumed) used in the string-voltage check.</li>
