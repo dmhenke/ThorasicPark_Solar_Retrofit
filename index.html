@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThorasicPark Solar Retrofit: Powerwall 2 Design Options</title>
+<meta name="description" content="Design options for re-panelling a 2016 grid-tied ground-mount PV system paired with a Tesla Powerwall 2: budget and optimal configurations, Victron assessment, and energy estimates.">
+<style>
+  :root {
+    --ink: #1d2330; --muted: #5b6472; --rule: #dde1e7; --bg: #fbfaf7; --card: #ffffff;
+    --accent: #c2410c; --budget: #2563eb; --optimal: #059669; --base: #9ca3af;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 56px; padding-bottom: 24px; border-bottom: 2px solid var(--ink); }
+  .kicker { font: 600 12px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 12px 0 8px; }
+  .dek { color: var(--muted); font-size: 1.1rem; margin: 0; }
+  .meta { font: 13px/1.4 system-ui, sans-serif; color: var(--muted); margin-top: 16px; }
+  h2 { font-size: 1.5rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--rule); }
+  h3 { font: 600 1rem/1.3 system-ui, sans-serif; margin: 24px 0 8px; }
+  p, li { max-width: 70ch; }
+  table { width: 100%; border-collapse: collapse; font: 14px/1.45 system-ui, sans-serif; margin: 12px 0 8px; background: var(--card); }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; background: #f1f2f4; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .callout { border-left: 4px solid var(--accent); background: #fff4ec; padding: 14px 18px; margin: 20px 0; }
+  .callout strong { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--budget); padding: 16px 18px; }
+  .card.optimal { border-top-color: var(--optimal); }
+  .card h3 { margin-top: 0; }
+  .card ul { padding-left: 18px; margin: 8px 0 0; font: 14px/1.5 system-ui, sans-serif; }
+  figure { margin: 20px 0; background: var(--card); border: 1px solid var(--rule); padding: 16px; }
+  figcaption { font: 13px/1.45 system-ui, sans-serif; color: var(--muted); margin-top: 8px; }
+  svg text { font-family: system-ui, sans-serif; }
+  .small { font: 13px/1.5 system-ui, sans-serif; color: var(--muted); }
+  code { font: 13px ui-monospace, Menlo, monospace; background: #f1f2f4; padding: 1px 4px; }
+  footer { margin-top: 56px; padding-top: 16px; padding-bottom: 48px; border-top: 1px solid var(--rule); }
+  a { color: var(--budget); }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 1.9rem; } table { font-size: 13px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">ThorasicPark Solar Retrofit</div>
+  <h1>Re-panelling a 2016 PV array around an existing Tesla Powerwall&nbsp;2</h1>
+  <p class="dek">A budget and an optimal configuration, an assessment of Victron inverters, and Monte Carlo energy estimates with 90% intervals.</p>
+  <div class="meta">Chapel Hill, NC &middot; Duke Energy service territory &middot; Analysis as of December 15, 2026 &middot; Planning document, not a stamped design</div>
+</header>
+
+<main>
+
+<h2>Existing system</h2>
+<table>
+  <tr><th>Component</th><th>Detail</th></tr>
+  <tr><td>Array</td><td>42 &times; LG285N1C-G3 (285&nbsp;W), 11.97&nbsp;kW DC, fixed-tilt ground mount, installed 2016</td></tr>
+  <tr><td>PV inverters</td><td>2 &times; SMA SB5000TL-US-22 (10.0&nbsp;kW AC total)</td></tr>
+  <tr><td>Storage</td><td>1 &times; Tesla Powerwall&nbsp;2 (13.5&nbsp;kWh, 5&nbsp;kW continuous), Backup Gateway, added 2021</td></tr>
+  <tr><td>Goal</td><td>Replace all modules on the existing racking, keep the Powerwall, and avoid any inverter clipping</td></tr>
+</table>
+
+<h2>Binding constraints</h2>
+<ul>
+  <li><strong>Powerwall backup-circuit cap.</strong> Tesla allows at most 7.68&nbsp;kW AC of third-party PV per Powerwall inside the backup circuit; PV outside it is limited only by the utility.</li>
+  <li><strong>Legacy SMA inverters.</strong> The SB5000TL-US-22 is not on SMA's list of inverters that support frequency-shift power control. In an outage it trips on and off instead of curtailing smoothly, so both SMAs belong on the grid (non-backup) side of the Gateway.</li>
+  <li><strong>Victron.</strong> A MultiPlus-II is a battery inverter/charger. It cannot use the Powerwall&nbsp;2 (which has no DC port) as its battery, it cannot share the backup bus with the Powerwall as a second grid-forming source, and its US models carry UL&nbsp;1741 without Supplement SA/SB. <em>Not recommended for this retrofit.</em></li>
+  <li><strong>Incentives.</strong> The federal 25D credit ended for expenditures after December 31, 2025. Plan with no federal credit.</li>
+</ul>
+
+<div class="callout">
+  <strong>Time-sensitive:</strong> Duke Energy moves legacy net-metering customers to the Net Metering Bridge rider (Rider NMB) in January 2027, and Rider NMB closes to new applications on December 31, 2026. If raising capacity requires a new interconnection application, file a complete one before that date. Ask Duke to confirm in writing that an upgrade keeps the existing rider.
+</div>
+
+<h2>The two configurations</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Budget: keep the SMAs and add microinverters</h3>
+    <ul>
+      <li>42 &times; 435&nbsp;W TOPCon modules (Qcells Q.TRON BLK M-G2+ or similar), 18.27&nbsp;kW DC</li>
+      <li>Each SMA takes one string of 12 modules: Voc at &minus;14&nbsp;&deg;C is 520&nbsp;V (limit 600&nbsp;V), Vmp is 337&nbsp;V hot, and DC input is 5.22&nbsp;kW (limit 5.30)</li>
+      <li>9 &times; APsystems DS3 (880&nbsp;VA) on the remaining 18 modules, DC/AC ratio 0.99</li>
+      <li><strong>Backup side:</strong> 8 DS3 = 7.04&nbsp;kW. <strong>Grid side:</strong> 2 SMA + 1 DS3 = 10.88&nbsp;kW</li>
+      <li>17.92&nbsp;kW AC total, no clipping</li>
+    </ul>
+  </div>
+  <div class="card optimal">
+    <h3>Optimal: one microinverter per module</h3>
+    <ul>
+      <li>Same 42 modules; retire both SMAs (10 years old, out of warranty)</li>
+      <li>42 &times; Enphase IQ8P (475&nbsp;VA), DC/AC ratio about 0.92, 25-year warranty</li>
+      <li><strong>Backup side:</strong> 16 units = 7.60&nbsp;kW. <strong>Grid side:</strong> 26 units = 12.35&nbsp;kW</li>
+      <li>19.95&nbsp;kW AC total, at the edge of North Carolina's 20&nbsp;kW simplified-review limit</li>
+      <li>Lower-cost variant: 21 &times; DS3, 18.48&nbsp;kW AC</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Planning cost ranges (hardware only, not quotes)</h3>
+<table>
+  <tr><th>Line item</th><th class="num">Budget</th><th class="num">Optimal (IQ8P)</th></tr>
+  <tr><td>Modules, imported 435&nbsp;W TOPCon</td><td class="num">$5.5k&ndash;8k</td><td class="num">$5.5k&ndash;8k</td></tr>
+  <tr><td>Modules, US-made Qcells (alternative)</td><td class="num">$12k&ndash;18k</td><td class="num">$12k&ndash;18k</td></tr>
+  <tr><td>Microinverters, gateway or combiner, cabling</td><td class="num">$2k&ndash;3k</td><td class="num">$10k&ndash;13k</td></tr>
+  <tr><td>Existing SMA inverters</td><td class="num">reused</td><td class="num">retired or resold</td></tr>
+</table>
+<p class="small">Prices are drawn from 2026 retail listings and vary widely. Get current distributor quotes before committing.</p>
+
+<h2>Estimated annual energy</h2>
+<figure>
+  <svg viewBox="0 0 840 250" width="100%" role="img" aria-label="Median annual energy with 90 percent intervals for four scenarios">
+    <g stroke="#dde1e7">
+      <line x1="200" y1="20" x2="200" y2="210"/><line x1="320" y1="20" x2="320" y2="210"/>
+      <line x1="440" y1="20" x2="440" y2="210"/><line x1="560" y1="20" x2="560" y2="210"/>
+      <line x1="680" y1="20" x2="680" y2="210"/><line x1="800" y1="20" x2="800" y2="210"/>
+    </g>
+    <g font-size="11" fill="#5b6472" text-anchor="middle">
+      <text x="200" y="228">0</text><text x="320" y="228">5,000</text><text x="440" y="228">10,000</text>
+      <text x="560" y="228">15,000</text><text x="680" y="228">20,000</text><text x="800" y="228">25,000</text>
+      <text x="500" y="246">kWh per year (median; whiskers = 90% interval)</text>
+    </g>
+    <g font-size="13" fill="#1d2330" text-anchor="end">
+      <text x="190" y="49">Current LG array</text>
+      <text x="190" y="94">Budget: 2 SMA + 9 DS3</text>
+      <text x="190" y="139">Optimal: 42 &times; IQ8P</text>
+      <text x="190" y="184">Variant: 21 &times; DS3</text>
+    </g>
+    <rect x="200" y="32" width="315.8" height="26" fill="#9ca3af"/>
+    <rect x="200" y="77" width="510.5" height="26" fill="#2563eb"/>
+    <rect x="200" y="122" width="512.4" height="26" fill="#059669"/>
+    <rect x="200" y="167" width="509.8" height="26" fill="#059669" opacity=".55"/>
+    <g stroke="#1d2330" stroke-width="1.5">
+      <line x1="484.2" y1="45" x2="547.8" y2="45"/><line x1="484.2" y1="38" x2="484.2" y2="52"/><line x1="547.8" y1="38" x2="547.8" y2="52"/>
+      <line x1="660.1" y1="90" x2="761.1" y2="90"/><line x1="660.1" y1="83" x2="660.1" y2="97"/><line x1="761.1" y1="83" x2="761.1" y2="97"/>
+      <line x1="662.0" y1="135" x2="763.3" y2="135"/><line x1="662.0" y1="128" x2="662.0" y2="142"/><line x1="763.3" y1="128" x2="763.3" y2="142"/>
+      <line x1="659.6" y1="180" x2="760.4" y2="180"/><line x1="659.6" y1="173" x2="659.6" y2="187"/><line x1="760.4" y1="173" x2="760.4" y2="187"/>
+    </g>
+  </svg>
+  <figcaption>Monte Carlo estimates (N = 100,000, seed 27514) from <code>analysis/retrofit_calcs.R</code>. The model includes uncertainty in specific yield, LG degradation, temperature gain from the new modules, and clipping.</figcaption>
+</figure>
+
+<table>
+  <tr><th>Scenario</th><th class="num">Median kWh/yr</th><th class="num">90% interval</th></tr>
+  <tr><td>Current LG array (estimated)</td><td class="num">13,160</td><td class="num">11,840&ndash;14,490</td></tr>
+  <tr><td>Budget: 2 SMA + 9 DS3</td><td class="num">21,270</td><td class="num">19,170&ndash;23,380</td></tr>
+  <tr><td>Optimal: 42 &times; IQ8P</td><td class="num">21,350</td><td class="num">19,250&ndash;23,470</td></tr>
+  <tr><td>Variant: 21 &times; DS3</td><td class="num">21,240</td><td class="num">19,150&ndash;23,350</td></tr>
+  <tr><td><em>Optimal minus budget</em></td><td class="num">+79</td><td class="num">&minus;26 to +184</td></tr>
+  <tr><td><em>Budget minus current array</em></td><td class="num">+8,110</td><td class="num">+7,272 to +8,959</td></tr>
+</table>
+<p>Both configurations produce essentially the same energy. The optimal configuration buys warranty life, per-module monitoring and the removal of aging string inverters, not more kilowatt-hours. When cost governs, the budget configuration is the rational choice: replace the SMAs with additional DS3 units when they fail.</p>
+
+<h2>Open items to verify</h2>
+<ol>
+  <li>Whether the SMAs currently land on the backup side of the Gateway; if so, the existing system may already exceed the 7.68&nbsp;kW cap.</li>
+  <li>Whether Duke counts the Powerwall's 5&nbsp;kW toward the 20&nbsp;kW inverter-process limit.</li>
+  <li>Clamp zones of the new 1722&nbsp;&times;&nbsp;1134&nbsp;mm modules against the existing rail spacing (the LG modules are 1640&nbsp;&times;&nbsp;1000&nbsp;mm).</li>
+  <li>Whether the Tesla app needs a separate solar meter to report production correctly with solar on both sides of the Gateway.</li>
+  <li>That the local inspector treats the freestanding ground mount as exempt from rapid shutdown (NEC 690.12).</li>
+  <li>The site design low temperature (&minus;14&nbsp;&deg;C is assumed) used in the string-voltage check.</li>
+</ol>
+
+<h2>Sources</h2>
+<ul class="small">
+  <li><a href="https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/General/Compatibility/en-us/Powerwall-Compatibility-Table-EN.pdf">Tesla, Powerwall Compatibility Table</a> (third-party PV per Powerwall in the backup circuit)</li>
+  <li><a href="https://files.sma.de/downloads/SB-OffGrid-TI-US-en-23.pdf">SMA, Use of PV Inverters in Off-Grid and Backup Systems (Americas)</a></li>
+  <li><a href="https://www.currentconnected.com/product/victron-multiplus-48v-3000va/">Victron MultiPlus-II 48/3000 120V listing (UL 1741 without SA/SB)</a></li>
+  <li><a href="https://help.palmetto.com/en/articles/12684374-north-carolina-utility-guide">North Carolina utility guide: Duke Rider NM / NMB transition</a></li>
+  <li><a href="https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-act-obbb">IRS, FAQs on Section 25D termination</a></li>
+  <li><a href="https://usa.apsystems.com/ds3/">APsystems DS3 product page (US)</a></li>
+</ul>
+
+</main>
+<footer class="small">
+  Planning analysis only. Final design, permitting, and interconnection require a licensed electrician or PE and approval from Duke Energy and the local AHJ. Source: <a href="https://github.com/dmhenke/ThorasicPark_Solar_Retrofit">github.com/dmhenke/ThorasicPark_Solar_Retrofit</a>.
+</footer>
+</body>
+</html>
