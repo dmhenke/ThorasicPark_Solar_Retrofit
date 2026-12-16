@@ -1,6 +1,6 @@
 # ThorasicPark Solar Retrofit
 
-Planning analysis for re-panelling a 2016 grid-tied ground-mount PV array (42 × LG 285 W, 2 × SMA SB5000TL-US-22) around an existing Tesla Powerwall 2. The analysis compares a budget and an optimal configuration, assesses Victron inverters, and gives Monte Carlo energy estimates with 90% intervals.
+Planning analysis for re-panelling a 2016 grid-tied ground-mount PV array (42 × LG 285 W, 2 × SMA SB5000TL-US-22) around an existing Tesla Powerwall 2. All modules will be replaced with LONGi Hi-MO X10 Scientist 650 W (LR7-72HVD-650M); TOPCon modules will not be used. The analysis estimates how many modules fit on the existing racking, compares string-inverter options that reuse the existing Sunny Boys, assesses Victron inverters, and gives Monte Carlo energy estimates with 90% intervals.
 
 **Live site:** https://dmhenke.github.io/ThorasicPark_Solar_Retrofit/
 
