@@ -1,5 +1,7 @@
 # ThorasicPark solar retrofit: string sizing, DC/AC ratios, and energy estimate
 # Base R only. Assumptions are flagged; replace with measured values when known.
+# Current design: LONGi Hi-MO X10 650 W (sections v5-v6). Sections v1-v4 model the dropped
+# 435 W TOPCon / microinverter plans and are kept for reference only.
 
 set.seed(27514)
 
