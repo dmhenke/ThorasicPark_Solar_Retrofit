@@ -1,6 +1,6 @@
-# Powerwall 2 retrofit: design options
+# Powerwall 2 retrofit: design options (LONGi Hi-MO X10 650 W)
 
-As of December 15, 2026. The site (`index.html`) presents the same content with a chart.
+As of December 15, 2026. TOPCon modules (the earlier 435 W plan) will not be used; every module will be replaced with the LONGi Hi-MO X10 Scientist LR7-72HVD-650M. The site (`index.html`) presents the same content with a chart.
 
 ## Constraints
 
@@ -10,30 +10,6 @@ As of December 15, 2026. The site (`index.html`) presents the same content with 
 - **Federal 25D credit:** none for expenditures after December 31, 2025.
 - **Duke Energy:** legacy Rider NM customers move to Rider NMB in January 2027, and Rider NMB closes to new applications on December 31, 2026.
 
-## Budget configuration
-
-- 42 × 435 W TOPCon modules, 18.27 kW DC.
-- 2 × SMA SB5000TL-US-22 (kept), each taking one string of 12 modules: Voc cold 520 V, Vmp hot 337 V, 5.22 kW DC.
-- 9 × APsystems DS3 (880 VA) on the remaining 18 modules.
-- Backup side: 8 DS3 = 7.04 kW. Grid side: 2 SMA + 1 DS3 = 10.88 kW. Total 17.92 kW AC, no clipping.
-
-## Optimal configuration
-
-- The same 42 modules.
-- 42 × Enphase IQ8P (475 VA). Backup side: 16 units = 7.60 kW. Grid side: 26 units = 12.35 kW. Total 19.95 kW AC.
-- Lower-cost variant: 21 × DS3, 18.48 kW AC.
-
-## Energy (median kWh/yr, 90% interval)
-
-| Scenario | Median | 90% interval |
-|---|---:|---:|
-| Current LG array | 13,160 | 11,840–14,490 |
-| Budget | 21,270 | 19,170–23,380 |
-| Optimal (IQ8P) | 21,350 | 19,250–23,470 |
-| Variant (21 DS3) | 21,240 | 19,150–23,350 |
-
-Optimal minus budget: +79 kWh/yr (−26 to +184). Budget minus current array: +8,110 kWh/yr (+7,272 to +8,959).
-
 ## Open items
 
 1. Which side of the Gateway the SMAs land on today.
@@ -42,7 +18,7 @@ Optimal minus budget: +79 kWh/yr (−26 to +184). Budget minus current array: +8
 4. Whether the Tesla app needs a separate solar meter with solar on both sides of the Gateway.
 5. The rapid-shutdown exemption for the ground mount, to be confirmed with the AHJ.
 
-## Plan update: LONGi Hi-MO X10 Scientist 650 W with string inverters
+## Design: LONGi Hi-MO X10 Scientist 650 W on string inverters
 
 Module: LR7-72HVD-650M, 2382 × 1134 mm, 33.5 kg, Voc 54.22 V, Imp 14.49 A. Microinverters clip heavily at this module size (DS3 DC/AC 1.48; IQ8P 1.37), so the options below use string inverters.
 
