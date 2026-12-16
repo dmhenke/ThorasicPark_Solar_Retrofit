@@ -1,0 +1,11 @@
+# Owner documents: names, address, pricing. Never publish.
+private/
+*.pdf
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS
+.DS_Store
