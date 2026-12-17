@@ -34,13 +34,13 @@
   a { color: var(--theme); text-decoration: none; }
   a:hover { color: var(--hover); text-decoration: underline; }
   .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--divider); }
-  .topbar .inner { max-width: 930px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; }
+  .topbar .inner { max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; }
   .topbar .brand { font: 600 1.05rem/1 "Spectral", Georgia, serif; color: var(--text); margin-right: auto; }
   .topbar nav a { color: var(--text); font-size: .9rem; font-weight: 400; margin-left: 16px; }
   .topbar nav a:hover { color: var(--theme); text-decoration: none; }
   .toggle { background: none; border: 1px solid var(--divider); color: var(--text); border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 15px; line-height: 1; }
   .toggle:hover { border-color: var(--theme); color: var(--theme); }
-  header, main, footer { max-width: 930px; margin: 0 auto; padding: 0 24px; }
+  header, main, footer { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
   header { padding-top: 28px; }
   .hero { position: relative; overflow: hidden; isolation: isolate; border-radius: 14px; padding: 3.2rem 1.5rem 3rem;
           background: radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--theme) 16%, transparent), transparent 60%), var(--card);
@@ -94,6 +94,26 @@
   svg [fill="#f59e0b"] { fill: var(--s-amber); } svg [stroke="#f59e0b"] { stroke: var(--s-amber); }
   svg [fill="#c2410c"] { fill: var(--s-orange); }
   svg marker path { fill: var(--text); }
+  /* Section sidebar (matches dmhenke.github.io/multifunction-solar-utah) */
+  .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2.2rem; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .layout > main { max-width: none; margin: 0; padding: 0; min-width: 0; }
+  .toc { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 92px); overflow-y: auto; margin-top: 2.6rem; padding: .25rem .25rem 1rem 0; font-size: .86rem; border-right: 1px solid var(--divider); }
+  .toc__label { font: 400 .66rem/1.4 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 .2rem; }
+  .toc__tab { font-weight: 600; color: var(--theme); margin: 0 0 .7rem; line-height: 1.3; }
+  .toc ul { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0; max-width: none; }
+  .toc a { display: block; padding: .28rem .6rem .28rem .7rem; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; line-height: 1.3; }
+  .toc li.lvl-3 a { padding-left: 1.5rem; font-size: .82rem; }
+  .toc a:hover { color: var(--theme); text-decoration: none; }
+  .toc a.active { color: var(--theme); border-left-color: var(--theme); font-weight: 600; background: color-mix(in srgb, var(--theme) 8%, transparent); }
+  .toc-bar { display: none; }
+  @media (max-width: 1100px) {
+    .layout { display: block; max-width: 980px; }
+    .toc { display: none; }
+    .toc-bar { display: block; position: sticky; top: 54px; z-index: 9; margin: 1rem 0 0; padding: .45rem .8rem; font-size: .85rem; border: 1px solid var(--divider); border-radius: 6px; background-color: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc-bar__tab { color: var(--muted); }
+    .toc-bar__sec { color: var(--theme); font-weight: 600; }
+  }
   @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } table { font-size: 13px; } .topbar nav { display: none; } .hero { padding: 2.2rem 1.1rem; } }
 </style>
 </head>
@@ -117,7 +137,14 @@
   </div>
 </header>
 
+<div class="layout">
+<aside class="toc" id="toc" aria-label="On this page">
+  <p class="toc__label">On this page</p>
+  <p class="toc__tab" id="toc-tab">Overview</p>
+  <nav><ul id="toc-list"></ul></nav>
+</aside>
 <main>
+<div class="toc-bar" id="toc-bar"><span class="toc-bar__tab" id="toc-bar-tab">Overview</span> &rsaquo; <span class="toc-bar__sec" id="toc-bar-sec"></span></div>
 
 <h2>Existing system</h2>
 <table>
@@ -234,6 +261,130 @@
   <tr><td>Certification</td><td>UL&nbsp;1741, IEEE&nbsp;1547 (no SA/SB)</td><td>Ask Duke whether existing listed inverters can stay on a modified interconnection</td></tr>
 </table>
 <p><strong>Reuse plan (option A):</strong> each Sunny Boy runs one string of 8 modules (16 total, 10.4&nbsp;kW DC, 10.0&nbsp;kW AC) on the grid side of the Gateway. A Tesla Solar Inverter 7.6 on the backup side takes the rest: 2 strings of 7 if 30 modules fit (DC/AC 1.20), or strings of 6 and 5 if 27 fit (DC/AC 0.94). Neither manual says how the Sunny Boys connect to the Powerwall Gateway, so confirm on site which side they are on now; they may need to be rewired to the grid side. The Sunny Boys' Secure Power Supply outlet still provides daytime power during outages wherever they are wired. Their standard 10-year warranty ran out in 2026.</p>
+
+<h3 id="existing-wiring">Existing wiring, as installed (reconstructed)</h3>
+<p>The 2016 owner's manual and the 2021 Powerwall work order contain no line diagram. The manual has the module and inverter datasheets, the state registration form and power on/off steps; the work order is a one-page scope. The drawing below is reconstructed from what those documents establish. Anything assumed is dashed. The permit-set line diagram (from the installer, or the town's permit records) would settle the dashed parts.</p>
+<figure>
+  <svg viewBox="0 0 870 612" width="100%" role="img" aria-label="Reconstructed schematic of the existing 2016 PV system: 42 LG modules in four strings, two SMA Sunny Boy inverters, the AC disconnect at the meter, and the 2021 Tesla Backup Gateway and Powerwall 2" font-family="system-ui, sans-serif"><defs><marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2330"/></marker></defs><text x="30" y="26" font-size="15" fill="#1d2330" text-anchor="start" font-weight="600">Existing system as installed (2016 PV + 2021 Powerwall), reconstructed from the owner's manual and work order</text>
+<text x="30" y="46" font-size="12" fill="#5b6472" text-anchor="start">Solid = documented. Dashed = assumed or undocumented; verify on site or in the permit drawings.</text>
+<rect x="196" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="234" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="272" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="310" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="348" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="386" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="424" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="462" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="500" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="538" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="576" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="614" y="70" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="652" y="70" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="690" y="70" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="196" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="234" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="272" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="310" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="348" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="386" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="424" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="462" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="500" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="538" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="576" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="614" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="652" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="690" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="196" y="118" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="234" y="118" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="272" y="118" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="310" y="118" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
+<rect x="348" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<rect x="386" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<rect x="424" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<rect x="462" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<rect x="500" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<rect x="538" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<rect x="576" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<rect x="614" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<rect x="652" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<rect x="690" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
+<text x="30" y="86" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">42 &#215; LG285N1C-G3</text>
+<text x="30" y="102" font-size="12" fill="#1d2330" text-anchor="start">11.97 kW DC</text>
+<text x="30" y="118" font-size="12" fill="#5b6472" text-anchor="start">3 rows &#215; 14,</text>
+<text x="30" y="134" font-size="12" fill="#5b6472" text-anchor="start">landscape</text>
+<text x="738" y="86" font-size="11" fill="#5b6472" text-anchor="start">Voc 39.0 V, Vmp 31.6 V</text>
+<text x="738" y="101" font-size="11" fill="#5b6472" text-anchor="start">Isc 9.68 A each</text>
+<text x="738" y="118" font-size="11" fill="#5b6472" text-anchor="start">Colors = string sizes;</text>
+<text x="738" y="133" font-size="11" fill="#5b6472" text-anchor="start">mapping to modules</text>
+<text x="738" y="148" font-size="11" fill="#5b6472" text-anchor="start">is unknown.</text>
+<polyline points="230,146 230,172 230,238" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
+<polyline points="320,146 320,172 320,238" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
+<polyline points="480,146 480,172 480,238" fill="none" stroke="#10b981" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
+<polyline points="600,146 600,172 600,238" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
+<text x="620" y="192" font-size="11" fill="#5b6472" text-anchor="start">4 DC home-run pairs (assumed: one per string).</text>
+<text x="620" y="207" font-size="11" fill="#5b6472" text-anchor="start">Route, length and wire size undocumented;</text>
+<text x="620" y="222" font-size="11" fill="#5b6472" text-anchor="start">likely buried conduit for a ground mount.</text>
+<rect x="40" y="242" width="300" height="104" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="52" y="262" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">SMA #1: Sunny Boy SB5000TL-US-22 (2016)</text>
+<text x="52" y="280" font-size="11.5" fill="#1d2330" text-anchor="start">Input A: S1, 11 &#215; LG &#183; Input B: S2, 10 &#215; LG</text>
+<text x="52" y="297" font-size="11" fill="#5b6472" text-anchor="start">Voc at &#8722;14 &#176;C: 481 V / 437 V (limit 600 V)</text>
+<text x="52" y="312" font-size="11" fill="#5b6472" text-anchor="start">Vmp: about 300&#8211;350 V / 270&#8211;316 V</text>
+<text x="52" y="331" font-size="10.5" fill="#5b6472" text-anchor="start">Black dial = DC disconnect &#183; 5.0 kW AC, 22 A max</text>
+<rect x="370" y="242" width="300" height="104" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="382" y="262" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">SMA #2: Sunny Boy SB5000TL-US-22 (2016)</text>
+<text x="382" y="280" font-size="11.5" fill="#1d2330" text-anchor="start">Input A: S3, 11 &#215; LG &#183; Input B: S4, 10 &#215; LG</text>
+<text x="382" y="297" font-size="11" fill="#5b6472" text-anchor="start">Same as SMA #1 (assumed)</text>
+<text x="382" y="312" font-size="11" fill="#5b6472" text-anchor="start">15 A per input; 1 string per input</text>
+<text x="382" y="331" font-size="10.5" fill="#5b6472" text-anchor="start">Black dial = DC disconnect &#183; 5.0 kW AC, 22 A max</text>
+<polyline points="190,346 190,384" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
+<polyline points="520,346 520,384" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
+<text x="196" y="370" font-size="10.5" fill="#5b6472" text-anchor="start">30 A 2-pole (assumed)</text>
+<text x="526" y="370" font-size="10.5" fill="#5b6472" text-anchor="start">30 A 2-pole (assumed)</text>
+<rect x="120" y="388" width="470" height="50" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="355" y="408" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">PV AC disconnect "by your utility meter" (documented, manual p. 24)</text>
+<text x="355" y="426" font-size="11" fill="#5b6472" text-anchor="middle">2 &#215; 240 V inverter circuits combined; 10.0 kW AC; interconnected 2016</text>
+<rect x="690" y="242" width="160" height="48" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="770" y="262" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Duke utility meter</text>
+<text x="770" y="279" font-size="10.5" fill="#5b6472" text-anchor="middle">net metering (legacy rider)</text>
+<rect x="690" y="330" width="160" height="108" rx="6" fill="#f1f2f4" stroke="#1d2330" stroke-width="1.3"/>
+<text x="770" y="352" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Tesla Backup Gateway</text>
+<text x="770" y="368" font-size="11" fill="#5b6472" text-anchor="middle">(2021)</text>
+<text x="702" y="392" font-size="11" fill="#1d2330" text-anchor="start">Grid side</text>
+<text x="702" y="428" font-size="11" fill="#1d2330" text-anchor="start">Backup side</text>
+<line x1="700" y1="404" x2="840" y2="404" stroke="#5b6472" stroke-width="1" stroke-dasharray="2 3"/>
+<polyline points="770,290 770,330" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
+<rect x="690" y="486" width="160" height="48" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="770" y="506" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Tesla Powerwall 2</text>
+<text x="770" y="523" font-size="10.5" fill="#5b6472" text-anchor="middle">13.5 kWh, 5 kW (2021)</text>
+<polyline points="770,438 770,486" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
+<rect x="440" y="486" width="200" height="48" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="540" y="506" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Main / backup loads panel</text>
+<text x="540" y="523" font-size="10.5" fill="#5b6472" text-anchor="middle">(configuration undocumented)</text>
+<polyline points="690,424 660,424 660,510 640,510" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
+<polyline points="590,405 640,405 640,388 690,388" fill="none" stroke="#1d2330" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
+<polyline points="590,425 625,425 625,416 690,416" fill="none" stroke="#5b6472" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
+<text x="130" y="458" font-size="10.5" fill="#5b6472" text-anchor="start">Grid side or backup side of the Gateway: undocumented (it decides the 7.68 kW cap).</text>
+<text x="30" y="566" font-size="10.5" fill="#5b6472" text-anchor="start">Documented: 42 &#215; LG285 (11.97 kW DC); 2 &#215; SB5000TL-US-22; AC disconnect at the meter; 2021: 1 Powerwall 2, 1 Backup Gateway, 1 comms device.</text>
+<text x="30" y="582" font-size="10.5" fill="#5b6472" text-anchor="start">Inferred: 4 strings of 11/10. 14 in series would reach about 612 V at &#8722;14 &#176;C, over the SMA&#8217;s 600 V limit, and two strings in parallel exceed its 15 A input.</text>
+<text x="30" y="598" font-size="10.5" fill="#5b6472" text-anchor="start">Check on site: each SMA display shows the voltage of input A and input B. About 32 V per module at the operating point means 11 and 10 modules.</text></svg>
+  <figcaption>Existing system, for comparison with the proposed wiring below. The string sizes are inferred from the LG datasheet (Voc 39.0&nbsp;V, &minus;0.31&nbsp;%/&deg;C) and the SMA limits (600&nbsp;V, 15&nbsp;A per input): 42 modules on two inverters only fit as 11&nbsp;+&nbsp;10 per inverter, one string per input.</figcaption>
+</figure>
+<p><strong>What has to change (option A; option B noted where it differs):</strong></p>
+<div style="overflow-x:auto">
+<table class="cmp">
+  <tr><th>Item</th><th>Today</th><th>After the retrofit (option A)</th><th>Work</th></tr>
+  <tr><td>Modules</td><td>42 &times; LG285, 11.97&nbsp;kW DC</td><td>30 &times; LONGi Hi-MO X10 650&nbsp;W, 19.5&nbsp;kW DC</td><td>Remove and replace. Keep the LG labels and serial numbers for the warranty claim.</td></tr>
+  <tr><td>Rails</td><td>About 3.04&nbsp;m module stack</td><td>3.44&nbsp;m module stack</td><td>New 140-in rails, re-spaced to LONGi's clamp zones (<a href="#rails">Rails</a>).</td></tr>
+  <tr><td>Strings</td><td>4 strings (11, 10, 11, 10), one per SMA input (inferred)</td><td>4 strings: S1 and S2 (8 each) on input A of each SMA; S3 and S4 (7 each) on the Tesla Solar Inverter's jumpered MPPT pairs</td><td>Re-terminate. SMA input B is left unused. Option B: all four strings go to two Tesla Solar Inverters.</td></tr>
+  <tr><td>DC home runs</td><td>4 pairs (assumed), size and route undocumented</td><td>4 pairs: 2 to the SMAs, 2 to the Tesla Solar Inverter</td><td>Reuse if they are 10&nbsp;AWG and land near the new inverter. LONGi strings need about 23.7&nbsp;A of ampacity (15.14&nbsp;A &times; 1.25 &times; 1.25), against about 15.1&nbsp;A for the LG strings, so 12&nbsp;AWG runs would need replacing. Test insulation resistance before reuse.</td></tr>
+  <tr><td>SMA inverters</td><td>2 &times; SB5000TL-US-22, out of warranty since early 2026</td><td>Kept, 8 modules each (5.2&nbsp;kW DC, 468&nbsp;V cold Voc)</td><td>Check the event logs and firmware. Option B removes them.</td></tr>
+  <tr><td>New inverter</td><td>&mdash;</td><td>Tesla Solar Inverter 7.6 (backup side)</td><td>Mount near the Gateway or the array. Option B: two units.</td></tr>
+  <tr><td>AC circuits</td><td>2 inverter circuits to the AC disconnect at the meter</td><td>Same two circuits, plus a new 40&nbsp;A 2-pole breaker on the Gateway backup side</td><td>Confirm the SMAs land on the grid side. If they are on the backup side today, move them (7.68&nbsp;kW cap).</td></tr>
+  <tr><td>Gateway</td><td>Backup Gateway (2021)</td><td>Must be a Backup Gateway&nbsp;2 to work with the Tesla Solar Inverter</td><td>Read the part number on the label (1232100 or 1152100).</td></tr>
+  <tr><td>Paperwork</td><td>9.576&nbsp;kW AC interconnection (2016)</td><td>17.6&nbsp;kW AC nameplate (15.2&nbsp;kW for option B)</td><td>New permit, updated placards and labels, and a Duke interconnection application (see the rider deadline above).</td></tr>
+</table>
+</div>
 
 <h3 id="wiring">Proposed layout and wiring, up to the Tesla Gateway (option A)</h3>
 <figure>
@@ -610,6 +761,7 @@
 </ul>
 
 </main>
+</div>
 <footer class="small">
   Planning analysis only. Final design, permitting, and interconnection require a licensed electrician or PE and approval from Duke Energy and the local AHJ. Source: <a href="https://github.com/dmhenke/ThorasicPark_Solar_Retrofit">github.com/dmhenke/ThorasicPark_Solar_Retrofit</a>.
 </footer>
@@ -618,6 +770,41 @@ document.getElementById("theme-toggle").addEventListener("click",function(){
   var r=document.documentElement, t=r.getAttribute("data-theme")==="dark"?"light":"dark";
   r.setAttribute("data-theme",t); try{localStorage.setItem("tp-theme",t);}catch(e){}
 });
+</script>
+<script>
+(function () {
+  var main = document.querySelector(".layout > main"), list = document.getElementById("toc-list");
+  var tabEl = document.getElementById("toc-tab"), barTab = document.getElementById("toc-bar-tab"), barSec = document.getElementById("toc-bar-sec");
+  if (!main || !list) return;
+  var used = {}; document.querySelectorAll("[id]").forEach(function (n) { used[n.id] = 1; });
+  function label(h) { return h.textContent.replace(/\s+/g, " ").trim(); }
+  function slug(t) { var b = "s-" + t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60), id = b, i = 2; while (used[id]) id = b + "-" + i++; used[id] = 1; return id; }
+  var heads = [], links = [];
+  main.querySelectorAll("h2, h3").forEach(function (h) {
+    if (h.closest("table, figure")) return;
+    if (!h.id) h.id = slug(label(h));
+    var li = document.createElement("li"); li.className = "lvl-" + h.tagName.charAt(1);
+    var a = document.createElement("a"); a.href = "#" + h.id; a.textContent = label(h);
+    li.appendChild(a); list.appendChild(li); heads.push(h); links.push(a);
+  });
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = 110, cur = 0;
+    for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top <= y) cur = i; else break; }
+    var h2 = null; for (var j = cur; j >= 0; j--) { if (heads[j].tagName === "H2") { h2 = heads[j]; break; } }
+    var tab = h2 ? label(h2) : "Overview", sec = heads[cur] ? label(heads[cur]) : "";
+    if (heads[0] && heads[0].getBoundingClientRect().top > y) { tab = "Overview"; sec = ""; cur = -1; }
+    links.forEach(function (a, k) { a.classList.toggle("active", k === cur); });
+    tabEl.textContent = tab; barTab.textContent = tab; barSec.textContent = (sec && sec !== tab) ? sec : "";
+    if (cur >= 0 && links[cur]) {
+      var toc = document.getElementById("toc"), a = links[cur], r = a.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      if (r.top < tr.top || r.bottom > tr.bottom) toc.scrollTop += r.top - tr.top - tr.height / 3;
+    }
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update); update();
+})();
 </script>
 </body>
 </html>
