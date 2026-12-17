@@ -170,3 +170,28 @@ The Section 201 safeguard expired on Feb 6, 2026, and the IEEPA tariffs were str
 - Liftgate or forklift delivery for a pallet of about 1.3 t.
 
 **What this shows:** the 2025 pallet price takes about $1,700 off each plan. It is only realistic for modules already inside the US before Dec 4, 2026. A new import costs more than the installer's entire quote.
+
+## Lengthening the north–south rails
+
+The racking is IronRidge Ground Mount: XR1000 rails on horizontal cross pipes, held by bolted Rail Connectors that can slide along the rail. Three landscape rows of LONGi modules stack to 3.44 m, and modules must sit at least 1 inch from the rail ends, so cut rails to **140 in (3.56 m)**. Twenty rails are needed, two under each module column.
+
+| Option | Parts | Parts cost | Verdict |
+|---|---|---:|---|
+| **1. New rails cut to length** (recommended) | 20 × XR-1000-168A (14 ft) | $1,630–2,390 + $150–300 freight | Simplest; no joints |
+| **2. Splice in the span** | 10 × XR-1000-168A + 20 × BOSS XR1000-BOSS-01-M1 (one joint per rail, between the pipes; re-center the rail afterward) | $990–1,475 + freight | Allowed; saves about $650–900 but adds 20 joints |
+| Splice a stub onto the rail end | — | — | **Not allowed**: the BOSS may go anywhere in the span except the outside cantilever |
+| 3. Keep the existing rails (2 × 10) | none | $0 | 13.0 kW instead of 19.5 kW |
+
+Both rail options fit within the $1,500–4,000 racking and balance-of-system range already in the totals.
+
+**Parts** (prices as of Dec 2026):
+- **XR1000 rail, 14 ft:** [US Solar Supplier $81.70](https://ussolarsupplier.com/products/ironridge-xr-rail-xr-1000-168a-168-14-clear-rail) · [PES Supply $89.55](https://www.portlandiaelectric.supply/products/ironridge-xr-1000-168a) · [Solar Cellz USA (black) $88](https://store.solarcellzusa.com/products/ironridge-xr-1000-168a-14-xr1000-rail) · [PartsSource $119.56](https://www.partssource.com/parts/ironridge/XR1000168A)
+- **BOSS splice:** [US Solar Supplier $8.68](https://ussolarsupplier.com/products/ironridge-xr1000-boss-01-m1-mill-bonded-structural-splice) · [Solartown $10.99](https://solartown.com/solar-products/ironridge-xr1000-boss-01-m1-splice-bar/) · [Northern Arizona Wind & Sun $11.20](https://www.solar-electric.com/ironridge-xr1000-boss-01-m1-bonded-splice.html) · [Platt $13.68](https://www.platt.com/p/1945964/ironridge/solar-bonded-splice/irnxr1000boss01m1)
+- **Rail Connector** (spares only): [2 in GM-BRC-002](https://solartown.com/solar-products/ironridge-ground-mount-bonded-rail-connector-2-priced-as-each/) · [3 in GM-BRC3-01-M1 $20.91](https://ussolarsupplier.com/products/ironridge-ground-mount-bonded-rail-connector-3)
+- **Design check:** [IronRidge Design Assistant](http://ironridge.com/design) · [certification letters and manual](https://base.ironridge.com/ground-based-mounting/resources)
+
+**Check before cutting:**
+- Measure the rail length, cross-pipe spacing, overhang and pipe size. IronRidge's standard north–south pier spacing is 7.5 or 9 ft, which would give about a 0.64 or 0.41 m overhang with 140-in rails.
+- Run the Design Assistant for the overhang and the heavier array, and use its certification letter for the permit.
+- Set the rail spacing from LONGi's clamp zones.
+- Cut with an aluminum (non-ferrous) blade.
