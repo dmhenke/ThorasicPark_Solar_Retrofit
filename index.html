@@ -94,7 +94,7 @@
   <tr><td>3 rows &times; 8 (compact)</td><td class="num">24</td><td class="num">15.6&nbsp;kW</td><td class="num">19.2 &times; 3.44&nbsp;m</td><td>Same as 3&nbsp;&times;&nbsp;9; suits a ~5&nbsp;kW third inverter (option F)</td></tr>
   <tr><td>2 rows &times; 10 (no new rails)</td><td class="num">20</td><td class="num">13.0&nbsp;kW</td><td class="num">24.0 &times; 2.29&nbsp;m</td><td>Fits the existing rail length; still extends 0.39&nbsp;m past each end and needs rail re-spacing</td></tr>
 </table>
-<p><strong>Maximum: 30 modules (19.5&nbsp;kW DC, +63% over today's 11.97&nbsp;kW).</strong> This depends on three things: replacing or extending the north&ndash;south rails to at least about 3.5&nbsp;m, LONGi's clamp-zone rules allowing about 0.4&nbsp;m of module beyond the outermost rail at each end, and a structural check. 27 modules is the safe fallback that stays within today's east&ndash;west extent.</p>
+<p><strong>Maximum: 30 modules (19.5&nbsp;kW DC, +63% over today's 11.97&nbsp;kW).</strong> This depends on three things: replacing or lengthening the north&ndash;south rails to at least about 3.5&nbsp;m (see <a href="#rails">Lengthening the rails</a>), LONGi's clamp-zone rules allowing about 0.4&nbsp;m of module beyond the outermost rail at each end, and a structural check. 27 modules is the safe fallback that stays within today's east&ndash;west extent.</p>
 <ul>
   <li><strong>Clamp zones.</strong> In landscape on north&ndash;south rails, clamps grip each module's long sides. Each 2.382&nbsp;m module needs two rails inside LONGi's clamp zones, so the existing ~0.8&nbsp;m rail pitch will have to be re-spaced. The rails attach to the pipes with clamps, so they can usually slide. Check the LONGi installation manual for the allowed zones and the load ratings that go with them.</li>
   <li><strong>Weight.</strong> 30 &times; 33.5&nbsp;kg = 1,005&nbsp;kg, against 706&nbsp;kg for the LG array (+42%).</li>
@@ -104,6 +104,45 @@
   <img src="figures/fig2_proposed_overlay.jpg" alt="Same photo with the proposed 3 by 10 LONGi layout overlaid, colored by string" style="width:100%;height:auto;display:block">
   <figcaption>Proposed 3&nbsp;&times;&nbsp;10 LONGi layout drawn to scale with the same transform, centered on the existing array and colored by string (option A). The dashed line is the existing LG outline.</figcaption>
 </figure>
+
+<h3 id="rails">Lengthening the north&ndash;south rails</h3>
+<p>The racking is IronRidge's Ground Mount system: XR1000 aluminum rails running north&ndash;south, clamped to horizontal steel cross pipes on concrete piers. The photo is consistent with that, and the installer's parts list names IronRidge clamps (UFO) and Stopper Sleeves. The rails are held to the pipes by bolted Rail Connectors that can slide along the rail, so rails can be replaced or lengthened without touching the piers, pipes or footings.</p>
+<p><strong>Length needed.</strong> Three landscape rows of 1,134&nbsp;mm modules stack to about 3.44&nbsp;m. IronRidge wants modules at least 1&nbsp;inch from the rail ends, so the minimum rail is about 3.50&nbsp;m (138&nbsp;in). Cut to <strong>140&nbsp;in (3.56&nbsp;m)</strong>. Twenty rails are needed: two under each of the 10 module columns, placed in LONGi's clamp zones.</p>
+<div style="overflow-x:auto">
+<table class="cmp">
+  <tr><th>Option</th><th>What you do</th><th>Parts</th><th class="num">Parts cost</th><th>Verdict</th></tr>
+  <tr><td><strong>1. New rails cut to length</strong> (recommended)</td><td>Cut 20 new 14-ft XR1000 rails to 140&nbsp;in, re-space them to LONGi's clamp zones, and reuse the existing Rail Connectors. The old rails become spares.</td><td>20 &times; XR-1000-168A, 14&nbsp;ft (168&nbsp;in)</td><td class="num">$1,630&ndash;2,390<br><span class="small">+ $150&ndash;300 freight</span></td><td>Simplest and cleanest. No joints, and nothing outside IronRidge's standard design.</td></tr>
+  <tr><td><strong>2. Splice in the span</strong> (cheaper)</td><td>Cut each existing rail between the two cross pipes. Keep one piece and join it to a new piece with one BOSS splice, so the rail totals 140&nbsp;in with the joint <em>between</em> the pipes. Then slide the Rail Connectors to re-center the rail. Each 14-ft rail yields two new pieces (up to 84&nbsp;in each).</td><td>10 &times; XR-1000-168A<br>20 &times; BOSS splice XR1000-BOSS-01-M1</td><td class="num">$990&ndash;1,475<br><span class="small">+ $150&ndash;300 freight</span></td><td>Allowed by IronRidge, because the splice sits in the span. Saves about $650&ndash;900, but adds 20 joints and more cutting and alignment.</td></tr>
+  <tr><td>Not allowed: a short piece spliced onto the rail end</td><td>An 18-in stub joined to the end of each rail with a BOSS.</td><td>&mdash;</td><td class="num">&mdash;</td><td><strong>Don't.</strong> IronRidge allows the BOSS anywhere in the span <em>except the outside cantilever</em> (the overhang past the last pipe), which is exactly where this joint would be.</td></tr>
+  <tr><td>3. Keep the existing rails</td><td>2 rows &times; 10 modules on re-spaced existing rails.</td><td>None</td><td class="num">$0</td><td>Gives 20 modules (13.0&nbsp;kW) instead of 30. The third row adds 6.5&nbsp;kW (about 8,000&nbsp;kWh/yr), so options 1 and 2 pay back quickly.</td></tr>
+</table>
+</div>
+<p class="small">Both rail options fall inside the $1,500&ndash;4,000 racking and balance-of-system range already in every cost total, so no plan totals change. Rail prices (Dec 2026): $81.70&ndash;119.56 each; BOSS $8.68&ndash;13.68 each.</p>
+<p><strong>Part links</strong> (prices and stock change; listings checked December 2026):</p>
+<ul>
+  <li><strong>XR1000 rail, 14&nbsp;ft, XR-1000-168A</strong> (or 168B, black):
+    <a href="https://ussolarsupplier.com/products/ironridge-xr-rail-xr-1000-168a-168-14-clear-rail">US Solar Supplier ($81.70)</a> &middot;
+    <a href="https://www.portlandiaelectric.supply/products/ironridge-xr-1000-168a">PES Supply ($89.55)</a> &middot;
+    <a href="https://store.solarcellzusa.com/products/ironridge-xr-1000-168a-14-xr1000-rail">Solar Cellz USA, 168B ($88.00)</a> &middot;
+    <a href="https://www.partssource.com/parts/ironridge/XR1000168A">PartsSource ($119.56)</a></li>
+  <li><strong>BOSS bonded structural splice for XR1000, XR1000-BOSS-01-M1</strong> (option 2 only; bonds the joint electrically, so no jumper is needed):
+    <a href="https://ussolarsupplier.com/products/ironridge-xr1000-boss-01-m1-mill-bonded-structural-splice">US Solar Supplier ($8.68)</a> &middot;
+    <a href="https://solartown.com/solar-products/ironridge-xr1000-boss-01-m1-splice-bar/">Solartown ($10.99)</a> &middot;
+    <a href="https://www.solar-electric.com/ironridge-xr1000-boss-01-m1-bonded-splice.html">Northern Arizona Wind &amp; Sun ($11.20)</a> &middot;
+    <a href="https://www.platt.com/p/1945964/ironridge/solar-bonded-splice/irnxr1000boss01m1">Platt ($13.68)</a> &middot;
+    <a href="https://www.greentechrenewables.com/product/ironridge-xr1000-boss-01-m1-bonded-splice-qty-1">Greentech (placement rule)</a></li>
+  <li><strong>Ground Mount bonded Rail Connector</strong> (only if an existing one is damaged; two per rail; match the pipe size):
+    2&nbsp;in GM-BRC-002 at <a href="https://solartown.com/solar-products/ironridge-ground-mount-bonded-rail-connector-2-priced-as-each/">Solartown</a> or <a href="https://www.solaris-shop.com/ironridge-ground-mount-bonded-rail-connector-2-priced-as-each">Solaris ($20.99)</a> &middot;
+    3&nbsp;in GM-BRC3-01-M1 at <a href="https://ussolarsupplier.com/products/ironridge-ground-mount-bonded-rail-connector-3">US Solar Supplier ($20.91)</a></li>
+  <li><strong>Design check:</strong> <a href="http://ironridge.com/design">IronRidge Design Assistant</a> (free) and the <a href="https://base.ironridge.com/ground-based-mounting/resources">Ground Mount certification letters and installation manual</a></li>
+</ul>
+<p><strong>Check before cutting:</strong></p>
+<ol>
+  <li><strong>Measure the frame:</strong> rail length, north&ndash;south spacing between the two cross pipes, the overhang past each pipe, and the pipe size (2&nbsp;in or 3&nbsp;in). IronRidge's standard designs fix the north&ndash;south pier spacing at 7.5&nbsp;ft or 9&nbsp;ft. With 140-in rails centered on the pipes, each overhang would be about 0.64&nbsp;m at 7.5&nbsp;ft spacing, or about 0.41&nbsp;m at 9&nbsp;ft.</li>
+  <li><strong>Run the Design Assistant</strong> with the existing pier and pipe layout, the LONGi module, and Chapel Hill's wind and snow loads. It confirms whether that overhang and the heavier, larger array (+42% weight, +18% area) are within IronRidge's certified limits. It also produces a parts list and certification letter for the permit.</li>
+  <li><strong>Set the rail spacing</strong> from LONGi's clamp-zone table for landscape mounting before cutting.</li>
+  <li><strong>Cutting:</strong> use a miter saw with a non-ferrous (aluminum) blade, deburr the ends, and fit end caps.</li>
+</ol>
 
 <h3>Stringing</h3>
 <p>At &minus;14&nbsp;&deg;C, Voc is 58.45&nbsp;V per module, so at most 10 modules fit in a 600&nbsp;V string. A hot-cell Vmp of 38.6&nbsp;V means at least 5 modules per string for the SMA's 175&nbsp;V MPP floor. Imp is 14.49&nbsp;A, so per-MPPT current limits decide which inverters work:</p>
@@ -469,7 +508,7 @@
   <li>That the local inspector treats the freestanding ground mount as exempt from rapid shutdown (NEC 690.12).</li>
   <li>The site design low temperature (&minus;14&nbsp;&deg;C is assumed) used in the string-voltage check.</li>
   <li>The actual dimensions and rail spacing of the existing racking, which decide 16&ndash;20 versus 27&ndash;30 LONGi modules, and a structural check for the higher weight and wind area.</li>
-  <li>The north&ndash;south rail length and LONGi clamp-zone limits, which decide 30 versus 27 modules; the rail pitch from the photo (~0.8&nbsp;m) is an estimate.</li>
+  <li>The north&ndash;south rail length, cross-pipe spacing and overhang, and LONGi clamp-zone limits, which decide 30 versus 27 modules and the rail option (see <a href="#rails">Lengthening the rails</a>); the rail pitch from the photo (~0.8&nbsp;m) is an estimate.</li>
   <li>Which side of the Gateway each Sunny Boy is wired to today, and that the Gateway is a Backup Gateway&nbsp;2.</li>
   <li>For pallet-sourced modules: the exact part number, UL&nbsp;61730 listing, and whether the 2025 import paid IEEPA duties that could be refunded.</li>
   <li>US availability and pricing of the LR7-72HVD-650M, and whether a Tesla Solar Inverter can be bought and commissioned without a Tesla-certified installer.</li>
@@ -492,6 +531,9 @@
   <li><a href="https://cdn.shopify.com/s/files/1/0782/2077/files/EG4-18KPV-12LV-Spec-Sheet.pdf">EG4 18kPV specification sheet</a></li>
   <li><a href="https://store.solarcellzusa.com/Item%20Documents/Solis-1P10K-4G-US-APST_Specification%20Sheet.pdf">Solis 1P(6&ndash;10)K-4G-US datasheet (14&nbsp;A per MPPT, UL&nbsp;1741 SB)</a></li>
   <li><a href="https://www.fronius.com/en-us/usa/solar-energy/installers-partners/technical-data/all-products/inverters/fronius-primo-ul/fronius-primo-5-0-1-208-240">Fronius Primo UL 5.0-1 technical data</a></li>
+  <li><a href="https://www.solarelectricsupply.com/media/sparsh/product_attachment/IronRidge_Ground_Mount_Installation_Manual.pdf">IronRidge Ground Mount Installation Manual (v4.4, 2025)</a></li>
+  <li><a href="https://www.ironridge.com/ground-based/">IronRidge Ground Mount system: XR1000 rails, Rail Connectors, BOSS</a></li>
+  <li><a href="https://base.ironridge.com/ground-based-mounting/resources">IronRidge Ground Mount resources (standard 7.5&nbsp;ft or 9&nbsp;ft north&ndash;south pier spacing)</a></li>
   <li><a href="https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/august-12th/us-section-232-polysilicon-import-prices-tariffs.html">Section 232 polysilicon action: minimum import prices ($0.38/W for modules) and 15% duty, effective Dec 4, 2026</a></li>
   <li><a href="https://www.hunton.com/insights/legal/us-imposes-new-tariffs-and-minimum-import-prices-on-polysilicon-and-solar-products">Hunton: Section 232 measures replace the expired Section 201 safeguard</a></li>
   <li><a href="https://www.solarpowerworldonline.com/2026/02/end-of-an-era-sec-201-tariffs-on-imported-solar-panels-expire/">Section 201 solar tariffs expired Feb 6, 2026</a></li>
