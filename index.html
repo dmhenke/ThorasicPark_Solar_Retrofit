@@ -5,52 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ThorasicPark Solar Retrofit: Powerwall 2 Design Options</title>
 <meta name="description" content="Re-panelling a 2016 grid-tied ground-mount PV system with LONGi Hi-MO X10 650 W modules around a Tesla Powerwall 2: racking fit, string-inverter options including the existing Sunny Boys, Victron assessment, and energy estimates.">
+<script>(function(){var t="dark";try{t=localStorage.getItem("tp-theme")||"dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Spectral:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #1d2330; --muted: #5b6472; --rule: #dde1e7; --bg: #fbfaf7; --card: #ffffff;
-    --accent: #c2410c; --budget: #2563eb; --optimal: #059669; --base: #9ca3af;
+  /* Theme: matches dmhenke.github.io/davidhenke.github.io (al-folio, dark default with a light toggle) */
+  :root, html[data-theme=light] {
+    color-scheme: light;
+    --bg: #ffffff; --text: #000000; --muted: #707070; --theme: #0f766e; --hover: #115e59; --on-theme: #ffffff;
+    --card: #ffffff; --th: #f4f6f6; --code: rgba(15,118,110,.07); --divider: rgba(0,0,0,.1);
+    --budget: #2563eb; --optimal: #0f766e; --warn: #b45309; --callout-bg: rgba(15,118,110,.07);
+    --s-blue: #2563eb; --s-red: #dc2626; --s-green: #059669; --s-amber: #d97706; --s-orange: #c2410c;
+  }
+  html[data-theme=dark] {
+    color-scheme: dark;
+    --bg: #1c1c1d; --text: #e8e8e8; --muted: #949494; --theme: #2dd4bf; --hover: #2dd4bf; --on-theme: #1c1c1d;
+    --card: #212529; --th: #2a2f34; --code: #2c3237; --divider: #424246;
+    --budget: #60a5fa; --optimal: #2dd4bf; --warn: #fbbf24; --callout-bg: rgba(45,212,191,.08);
+    --s-blue: #60a5fa; --s-red: #f87171; --s-green: #34d399; --s-amber: #fbbf24; --s-orange: #fb923c;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 16px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
-  header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 24px; }
-  header { padding-top: 56px; padding-bottom: 24px; border-bottom: 2px solid var(--ink); }
-  .kicker { font: 600 12px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-  h1 { font-size: 2.4rem; line-height: 1.15; margin: 12px 0 8px; }
-  .dek { color: var(--muted); font-size: 1.1rem; margin: 0; }
-  .meta { font: 13px/1.4 system-ui, sans-serif; color: var(--muted); margin-top: 16px; }
-  h2 { font-size: 1.5rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--rule); }
-  h3 { font: 600 1rem/1.3 system-ui, sans-serif; margin: 24px 0 8px; }
-  p, li { max-width: 70ch; }
-  table { width: 100%; border-collapse: collapse; font: 14px/1.45 system-ui, sans-serif; margin: 12px 0 8px; background: var(--card); }
-  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
-  th { font-weight: 600; background: #f1f2f4; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 300 16px/1.75 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         letter-spacing: .005em; font-feature-settings: "kern","liga","cv02","cv03","cv04","cv11"; }
+  strong, b, th { font-weight: 600; }
+  a { color: var(--theme); text-decoration: none; }
+  a:hover { color: var(--hover); text-decoration: underline; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--divider); }
+  .topbar .inner { max-width: 930px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; }
+  .topbar .brand { font: 600 1.05rem/1 "Spectral", Georgia, serif; color: var(--text); margin-right: auto; }
+  .topbar nav a { color: var(--text); font-size: .9rem; font-weight: 400; margin-left: 16px; }
+  .topbar nav a:hover { color: var(--theme); text-decoration: none; }
+  .toggle { background: none; border: 1px solid var(--divider); color: var(--text); border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 15px; line-height: 1; }
+  .toggle:hover { border-color: var(--theme); color: var(--theme); }
+  header, main, footer { max-width: 930px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 28px; }
+  .hero { position: relative; overflow: hidden; isolation: isolate; border-radius: 14px; padding: 3.2rem 1.5rem 3rem;
+          background: radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--theme) 16%, transparent), transparent 60%), var(--card);
+          border: 1px solid var(--divider); }
+  .hero .net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .hero .net line { stroke: var(--theme); stroke-opacity: .28; stroke-width: 1; }
+  .hero .net circle { fill: var(--theme); fill-opacity: .7; }
+  .kicker { display: inline-block; font: 400 .7rem/1.4 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--theme); margin-bottom: .6rem; }
+  h1, h2, h3, h4 { font-family: "Spectral", Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.01em; color: var(--text); }
+  h1 { font-size: clamp(2rem, 4.6vw, 2.9rem); line-height: 1.08; margin: 0 0 .6rem; max-width: 46rem; }
+  h1 span { color: var(--muted); font-weight: 400; }
+  .dek { font-size: clamp(1rem, 2vw, 1.15rem); margin: 0 0 1.1rem; max-width: 40rem; }
+  .meta { font: 400 .72rem/1.5 "JetBrains Mono", monospace; color: var(--muted); margin: 0 0 1.1rem; }
+  .cta { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .cta a { font-size: .88rem; font-weight: 500; padding: .42rem .95rem; border-radius: 999px; border: 1px solid var(--theme); color: var(--theme); transition: background .18s, color .18s; }
+  .cta a:hover, .cta a.solid { background: var(--theme); color: var(--on-theme); text-decoration: none; }
+  .cta a.solid:hover { background: transparent; color: var(--theme); }
+  h2 { font-size: 1.75rem; line-height: 1.2; margin: 2.8rem 0 1rem; padding-bottom: .35rem; border-bottom: 1px solid var(--divider); scroll-margin-top: 64px; }
+  h3 { font-size: 1.25rem; line-height: 1.3; margin: 1.8rem 0 .6rem; scroll-margin-top: 64px; }
+  p, li { max-width: 72ch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; margin: 12px 0 8px; background: var(--card); border: 1px solid var(--divider); border-radius: 8px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--divider); }
+  th { background: var(--th); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .callout { border-left: 4px solid var(--accent); background: #fff4ec; padding: 14px 18px; margin: 20px 0; }
-  .callout strong { color: var(--accent); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .card { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--budget); padding: 16px 18px; }
-  .card.optimal { border-top-color: var(--optimal); }
-  .card h3 { margin-top: 0; }
-  .card ul { padding-left: 18px; margin: 8px 0 0; font: 14px/1.5 system-ui, sans-serif; }
-  figure { margin: 20px 0; background: var(--card); border: 1px solid var(--rule); padding: 16px; }
-  figcaption { font: 13px/1.45 system-ui, sans-serif; color: var(--muted); margin-top: 8px; }
-  svg text { font-family: system-ui, sans-serif; }
-  .small { font: 13px/1.5 system-ui, sans-serif; color: var(--muted); }
-  code { font: 13px ui-monospace, Menlo, monospace; background: #f1f2f4; padding: 1px 4px; }
-  footer { margin-top: 56px; padding-top: 16px; padding-bottom: 48px; border-top: 1px solid var(--rule); }
-  a { color: var(--budget); }
   table.cmp th, table.cmp td { white-space: normal; font-size: 12.5px; padding: 7px 7px; }
   table.cmp td.num { white-space: normal; }
-  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 1.9rem; } table { font-size: 13px; } }
+  .callout { border-left: 3px solid var(--theme); background: var(--callout-bg); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 20px 0; }
+  .callout strong { color: var(--theme); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--divider); border-top: 3px solid var(--budget); border-radius: 10px; padding: 16px 18px; }
+  .card.optimal { border-top-color: var(--optimal); }
+  .card h3 { margin-top: 0; }
+  .card ul { padding-left: 18px; margin: 8px 0 0; font-size: 14px; }
+  figure { margin: 20px 0; background: var(--card); border: 1px solid var(--divider); border-radius: 10px; padding: 16px; }
+  figure img { border-radius: 6px; }
+  figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 8px; }
+  .small { font-size: 13px; line-height: 1.55; color: var(--muted); }
+  code { font: 12.5px "JetBrains Mono", "SFMono-Regular", Menlo, monospace; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  footer { margin-top: 56px; padding-top: 16px; padding-bottom: 48px; border-top: 1px solid var(--divider); }
+  /* Inline SVG charts: map the fixed colors to theme variables */
+  svg text { font-family: "Inter", system-ui, sans-serif; }
+  svg [fill="#1d2330"] { fill: var(--text); }   svg [stroke="#1d2330"] { stroke: var(--text); }
+  svg [fill="#5b6472"] { fill: var(--muted); }  svg [stroke="#dde1e7"] { stroke: var(--divider); }
+  svg [fill="#ffffff"] { fill: var(--card); }   svg [fill="#f1f2f4"] { fill: var(--th); }
+  svg [fill="#ecfdf5"] { fill: var(--callout-bg); }
+  svg [fill="#2563eb"] { fill: var(--s-blue); }  svg [stroke="#2563eb"] { stroke: var(--s-blue); }
+  svg [fill="#dc2626"] { fill: var(--s-red); }   svg [stroke="#dc2626"] { stroke: var(--s-red); }
+  svg [fill="#10b981"] { fill: var(--s-green); } svg [stroke="#10b981"] { stroke: var(--s-green); }
+  svg [fill="#059669"], svg [fill="#047857"] { fill: var(--s-green); } svg [stroke="#047857"] { stroke: var(--s-green); }
+  svg [fill="#f59e0b"] { fill: var(--s-amber); } svg [stroke="#f59e0b"] { stroke: var(--s-amber); }
+  svg [fill="#c2410c"] { fill: var(--s-orange); }
+  svg marker path { fill: var(--text); }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } table { font-size: 13px; } .topbar nav { display: none; } .hero { padding: 2.2rem 1.1rem; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="kicker">ThorasicPark Solar Retrofit</div>
-  <h1>Re-panelling a 2016 PV array with LONGi 650&nbsp;W modules around an existing Tesla Powerwall&nbsp;2</h1>
-  <p class="dek">How many LONGi Hi-MO X10 modules fit on the existing racking, which string inverters (including the existing Sunny Boys) can run them, why Victron does not fit, and Monte Carlo energy estimates with 90% intervals.</p>
-  <div class="meta">Chapel Hill, NC &middot; Duke Energy service territory &middot; Analysis as of December 15, 2026 &middot; Planning document, not a stamped design</div>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="#top">ThorasicPark Solar Retrofit</a>
+  <nav><a href="#himo-x10">Design</a><a href="#rails">Rails</a><a href="#costs">Costs</a><a href="#installer-vs-plan">Installer</a><a href="#module-sourcing">Modules</a><a href="#sources">Sources</a></nav>
+  <button class="toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle light/dark">&#9680;</button>
+</div></div>
+<header id="top">
+  <div class="hero">
+    <svg class="net" viewBox="0 0 880 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g><line x1="640" y1="40" x2="720" y2="70"/><line x1="720" y1="70" x2="800" y2="40"/><line x1="720" y1="70" x2="760" y2="140"/><line x1="760" y1="140" x2="840" y2="120"/><line x1="760" y1="140" x2="700" y2="190"/><line x1="700" y1="190" x2="780" y2="250"/><line x1="640" y1="40" x2="600" y2="110"/><line x1="600" y1="110" x2="700" y2="190"/><line x1="840" y1="120" x2="860" y2="210"/><line x1="780" y1="250" x2="860" y2="210"/></g>
+      <g><circle cx="640" cy="40" r="3"/><circle cx="720" cy="70" r="4"/><circle cx="800" cy="40" r="2.5"/><circle cx="760" cy="140" r="4"/><circle cx="840" cy="120" r="3"/><circle cx="700" cy="190" r="3"/><circle cx="780" cy="250" r="3.5"/><circle cx="600" cy="110" r="2.5"/><circle cx="860" cy="210" r="2.5"/></g>
+    </svg>
+    <div class="kicker">Residential PV &middot; Powerwall&nbsp;2 &middot; Re-panel</div>
+    <h1>Re-panelling a 2016 PV array with LONGi 650&nbsp;W modules <span>around an existing Tesla Powerwall&nbsp;2</span></h1>
+    <p class="dek">How many LONGi Hi-MO X10 modules fit on the existing racking, which string inverters (including the existing Sunny Boys) can run them, why Victron does not fit, and Monte Carlo energy estimates with 90% intervals.</p>
+    <div class="meta">Chapel Hill, NC &middot; Duke Energy &middot; Analysis as of December 17, 2026 &middot; Planning document, not a stamped design</div>
+    <div class="cta"><a class="solid" href="#himo-x10">Design</a><a href="#installer-vs-plan">Installer vs plan</a><a href="#module-sourcing">Module sourcing</a><a href="#rails">Rails</a></div>
+  </div>
 </header>
 
 <main>
@@ -338,7 +402,7 @@
   <figcaption>Monte Carlo estimates (N = 100,000, seed 27514) from <code>analysis/retrofit_calcs.R</code>, section v5. The model includes uncertainty in specific yield, LG degradation, bifacial rear gain, temperature gain and clipping.</figcaption>
 </figure>
 
-<h3>Cost estimates (30 modules, hardware plus install)</h3>
+<h3 id="costs">Cost estimates (30 modules, hardware plus install)</h3>
 <p>Each line item is a planning range drawn as a uniform distribution, and the totals come from a Monte Carlo run (N&nbsp;=&nbsp;100,000; <code>analysis/retrofit_calcs.R</code>, section v7). Values are medians with 90% intervals, in US dollars.</p>
 <table>
   <tr><th>Option</th><th>Inverter-system items</th><th class="num">Inverter system</th><th class="num">Total project</th><th class="num">Upfront $ per first-year kWh</th></tr>
@@ -514,7 +578,7 @@
   <li>US availability and pricing of the LR7-72HVD-650M, and whether a Tesla Solar Inverter can be bought and commissioned without a Tesla-certified installer.</li>
 </ol>
 
-<h2>Sources</h2>
+<h2 id="sources">Sources</h2>
 <ul class="small">
   <li><a href="https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/General/Compatibility/en-us/Powerwall-Compatibility-Table-EN.pdf">Tesla, Powerwall Compatibility Table</a> (third-party PV per Powerwall in the backup circuit)</li>
   <li><a href="https://files.sma.de/downloads/SB-OffGrid-TI-US-en-23.pdf">SMA, Use of PV Inverters in Off-Grid and Backup Systems (Americas)</a></li>
@@ -549,5 +613,11 @@
 <footer class="small">
   Planning analysis only. Final design, permitting, and interconnection require a licensed electrician or PE and approval from Duke Energy and the local AHJ. Source: <a href="https://github.com/dmhenke/ThorasicPark_Solar_Retrofit">github.com/dmhenke/ThorasicPark_Solar_Retrofit</a>.
 </footer>
+<script>
+document.getElementById("theme-toggle").addEventListener("click",function(){
+  var r=document.documentElement, t=r.getAttribute("data-theme")==="dark"?"light":"dark";
+  r.setAttribute("data-theme",t); try{localStorage.setItem("tp-theme",t);}catch(e){}
+});
+</script>
 </body>
 </html>
