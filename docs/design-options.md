@@ -195,3 +195,17 @@ Both rail options fit within the $1,500–4,000 racking and balance-of-system ra
 - Run the Design Assistant for the overhang and the heavier array, and use its certification letter for the permit.
 - Set the rail spacing from LONGi's clamp zones.
 - Cut with an aluminum (non-ferrous) blade.
+
+## Whole-home backup: option P (Powerwall 2 + Powerwall 3)
+
+Requirement: a 200 A whole-house connection, no generator, and a 10 kW load held for at least 1 hour on batteries alone. Today's Powerwall 2 is limited to 5 kW. Since September 2026 (software 26.26 or later) Tesla supports one Powerwall 3 alongside up to four Powerwall 2 units. Model: `analysis/retrofit_calcs.R`, section v12; medians with 90% intervals. Schematic: `whole-home-backup.html#thorasicpark`.
+
+| Option | Hours at 10 kW | kWh/yr | Total project $ |
+|---|---:|---:|---:|
+| **P. Powerwall 2 + Powerwall 3 (recommended)** | 2.38 (2.27–2.50) | 22,290 (19,930–24,730) | 27,400 (23,640–31,160) |
+| P+. P plus one Expansion battery | 3.64 (3.50–3.79) | 22,780 (20,290–25,370) | 35,200 (31,140–39,270) |
+| Y. EG4 FlexBOSS21 + GridBOSS + 2 × 16 kWh, Powerwall 2 retired | 2.38 (2.34–2.41) | 23,670 (21,270–26,120) | 29,880 (26,680–33,070) |
+
+- **Stringing (P, P+):** S1 (8) on MPPT 1+2, S2 (8) on MPPT 5+6, S3 and S4 (7 each, in parallel) on MPPT 3+4. This needs a Powerwall 3 labeled 15 A per input.
+- **Retired:** both Sunny Boys. No Tesla Solar Inverter is needed.
+- **Confirm:** the Gateway is a Backup Gateway 2; how Duke counts battery nameplate toward its 20 kW and maximum-demand limits; which rider applies after December 31, 2026.

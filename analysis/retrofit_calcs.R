@@ -478,3 +478,58 @@ cat(sprintf("M1 reference: $%.0f for 36 = $%.0f/module, $%.3f/W; per installed m
             (36 * 72 + 2500) / 30, (36 * 72 + 2500) / w30))
 cat(sprintf("M2 duty breakdown at $72 FOB: MIP specific $%.0f; 15%% s232 $%.0f; 50%% s301 $%.0f; AD (China-wide) +$%.0f\n",
             0.38 * w36, 0.15 * 36 * 72, 0.50 * 36 * 72, adcvd_extra))
+
+## ---- v12: whole-home backup options (10 kW load for >= 1 h, no generator) ---
+# Requirement: carry the whole 200 A service from the grid; in an outage hold a 10 kW load for at least 1 h
+# on batteries alone. Today's single Powerwall 2 is limited to 5 kW continuous, so A, B and E do not qualify at night.
+#   P : keep the Powerwall 2; add 1 Powerwall 3. All 30 modules go to the Powerwall 3's own DC inputs;
+#       SMAs retired, no Tesla Solar Inverter. Tesla supports the mix from software 26.26 (service manual, 2026-10-21).
+#   P+: as P, plus 1 Powerwall 3 Expansion (13.5 kWh, no added power).
+#   Y : retire the Powerwall 2; EG4 FlexBOSS21 + GridBOSS + 2 x WallMount 314 Ah (same hardware as Utah build B).
+# Powerwall 3: 11.5 kW AC, 20 kW DC max; sends a further 5 kW DC (8 kW with an Expansion) to its battery if not full.
+# ASSUMPTIONS: clipping ranges; Powerwall 2 capacity fade 5-20 %; 2-7 % loss of capacity at high power; labor ranges.
+set.seed(27520)
+optPx  <- 30 * 0.65 * eff(0.975) * (1 - runif(N, 0.03, 0.12)) * base_lx
+optP <- 30 * 0.65 * eff(0.975) * (1 - runif(N, 0.06, 0.13)) * base_lx
+optY  <- optX
+q90 <- function(x) c(median = median(x), lo90 = unname(quantile(x, .05)), hi90 = unname(quantile(x, .95)))
+cat("Energy, kWh/yr\n")
+print(round(t(sapply(list(A = optA, B = optB, `P+` = optPx, P = optP, Y = optY), q90)), -1))
+
+pw2 <- 13.5 * runif(N, 0.80, 0.95); pw3 <- 13.5 * runif(N, 0.95, 1.00); hp <- runif(N, 0.93, 0.98)
+eg4 <- 2 * 51.2 * 314 / 1000 * 0.80 * runif(N, 0.92, 0.95)
+run <- list("P+"                       = (pw2 + 2 * pw3) * hp / 10,
+            "P+, Powerwall 2 offline"   = 2 * pw3 * hp / 10,
+            "P"                        = (pw2 + pw3) * hp / 10,
+            "P, Powerwall 2 offline"  = pw3 * hp / 10,
+            "Y"                        = eg4 / (10 + 0.12))
+cat("Hours at 10 kW from full, no sun\n"); print(round(t(sapply(run, q90)), 2))
+cat("Hours at 11.5 kW (10 kW + 1.5 kW house) from full, no sun\n")
+print(round(t(sapply(list(`P+` = run$`P+` * 10 / 11.5, P = run$P * 10 / 11.5, Y = eg4 / 11.62), q90)), 2))
+cat("Reserve (share of full) for 1 h at 11.5 kW, median and 95th percentile\n")
+print(round(sapply(list(`P+` = 11.5 / ((pw2 + 2 * pw3) * hp), P = 11.5 / ((pw2 + pw3) * hp),
+                        Y = 0.20 + 0.80 * 11.62 / eg4), function(x) c(median = median(x), p95 = unname(quantile(x, .95)))), 2))
+
+items12 <- list(
+  `P+` = list(pw3 = c(8200, 11959), expansion = c(5900, 8200), commissioning = c(500, 1500),
+            battery_labor = c(2000, 6000), sma_removal = c(100, 400)),
+  P  = list(pw3 = c(8200, 11959), commissioning = c(500, 1500),
+            battery_labor = c(1500, 5000), sma_removal = c(100, 400)),
+  Y  = list(flexboss21 = c(3600, 4199), gridboss = c(1800, 2000), breakers_bus_fuses = c(450, 1000),
+            batteries = c(2 * 3140, 2 * 3750), battery_labor = c(1500, 4000), pw2_sma_removal = c(400, 1400)))
+kwh12 <- list(`P+` = optPx, P = optP, Y = optY)
+cost12 <- do.call(rbind, lapply(names(items12), function(o) {
+  add <- draw(items12[[o]]); tot <- add + com30
+  data.frame(option = o, system_med = median(add), system_lo = quantile(add, .05), system_hi = quantile(add, .95),
+             total_med = median(tot), total_lo = quantile(tot, .05), total_hi = quantile(tot, .95),
+             usd_per_kwh_med = median(tot / kwh12[[o]]), row.names = NULL)
+}))
+num <- sapply(cost12, is.numeric); cost12[num] <- round(cost12[num], 2); print(cost12)
+
+# Duke NMB/RSC cap: lesser of 20 kW AC or estimated maximum demand = annual kWh / 8760 / 0.13.
+cat("Annual kWh needed for Duke's demand test, by AC nameplate\n")
+ac <- c("P, solar inverter only (11.5)" = 11.5, "Y (16)" = 16, "P, plus Powerwall 2 (16.5)" = 16.5, "20 kW cap" = 20)
+print(round(ac * 0.13 * 8760))
+# Strings: 8 + 8 + (7 in parallel with 7). LONGi Voc 54.22 V -> 58.45 V at -14 C (section v5).
+cat(sprintf("Cold Voc: 8 in series %.0f V, 7 in series %.0f V (limit 550 V); parallel pair Imp %.1f A (30 A per jumpered pair)\n",
+            8 * 58.45, 7 * 58.45, 2 * 14.49))

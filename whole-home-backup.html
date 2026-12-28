@@ -25,7 +25,7 @@ svg text{font-family:Inter,system-ui,sans-serif;fill:currentColor}
 <style>.top{padding-top:34px}.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}.topbar .inner{max-width:1240px;margin:auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.topbar a{color:var(--ink);text-decoration:none;font-size:14.4px}.topbar a:hover,.topbar a[aria-current]{color:var(--ac)}.topbar .brand{font:600 17px "Spectral",Georgia,serif;margin-right:auto}.toggle{background:none;border:1px solid var(--rule);color:var(--ink);border-radius:50%;width:32px;height:32px;cursor:pointer}.bars{display:grid;gap:12px;margin:22px 0 6px}.b{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center}.t{background:var(--box);height:34px;border:1px solid var(--rule)}.t i{display:flex;align-items:center;height:100%;background:var(--ac);color:var(--bg);font:700 14px Inter;padding-left:10px;white-space:nowrap}@media(max-width:600px){.b{grid-template-columns:1fr;gap:3px}}</style>
 <div class="topbar"><div class="inner"><a class="brand" href="./">ThorasicPark Solar Retrofit</a><a href="./">Retrofit</a><a href="whole-home-backup.html" aria-current="page">Whole-home backup</a><button class="toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">&#9680;</button></div></div>
 <section class="top pan"><div class="w">
-<p class="note">Utah &middot; Rocky Mountain Power &middot; December 27, 2026. A new build, separate from the Chapel Hill retrofit. Code and utility notes here do not apply to that site.</p>
+<p class="note">Utah &middot; Rocky Mountain Power &middot; December 27, 2026. Builds A, B and C are for a new system there. For the Chapel Hill array, see <a href="#thorasicpark">option P for ThorasicPark</a>.</p>
 <h1>Three whole-home backup builds, at 9 and 18 kW of solar</h1>
 <p>All three carry a 200 A house from the grid, and switch the whole house to battery in about 25 milliseconds when it fails. They differ in how much of that 200 A they can hold up on batteries alone.</p>
 <div class="bars" aria-label="Continuous backup current on batteries at 240 V, out of 200 A">
@@ -59,7 +59,34 @@ svg text{font-family:Inter,system-ui,sans-serif;fill:currentColor}
 
 <div id="builds"></div>
 
-<section class="pan"><div class="w"><h2>How it behaves</h2>
+<section class="pan" id="thorasicpark" style="scroll-margin-top:56px"><div class="w"><h2>Option P for ThorasicPark: add a Powerwall 3</h2>
+<p class="note">Chapel Hill, NC &middot; Duke Energy &middot; 30 &times; LONGi 650 W (19.5 kW) &middot; existing Powerwall 2 kept</p>
+<p>Today's Powerwall 2 supplies 5 kW, so it cannot hold a 10 kW load alone, and retrofit options A, B and E do not change that at night. Option P adds one Powerwall 3, which supplies 11.5 kW by itself and has its own solar inputs. All 30 modules connect to it, so the whole array keeps working in an outage and no separate solar inverter is needed.</p>
+<p><b>This became possible in September 2026.</b> Tesla now supports one Powerwall 3 on a site with up to four Powerwall 2 units, with software 26.26 or later.</p>
+<figure><h3>Option P one-line schematic</h3><div class="scroll" tabindex="0" id="figP"></div><figcaption>The Gateway disconnects from the grid in an outage and keeps the full 200 A panel connected. The dashed Expansion battery is the P+ upgrade. The two Sunny Boys and their AC circuits are removed.</figcaption></figure>
+<h3>Compared with the EG4 route</h3>
+<table class="stack"><thead><tr><th>Option</th><th>Equipment</th><th class="n">Battery-only limit</th><th class="n">10 kW lasts (90%)</th><th class="n">Solar, kWh/yr (90%)</th><th class="n">Total project (90%)</th></tr></thead><tbody>
+<tr><td><b>P</b> (recommended)</td><td>Powerwall 2 + Powerwall 3</td><td class="n">11.5 kW, or up to 16.5 kW</td><td class="n">2.4 h (2.3–2.5)</td><td class="n">22,290 (19,930–24,730)</td><td class="n">$27,400 ($23,640–31,160)</td></tr>
+<tr><td><b>P+</b></td><td>P plus one Expansion battery</td><td class="n">11.5 kW, or up to 16.5 kW</td><td class="n">3.6 h (3.5–3.8)</td><td class="n">22,780 (20,290–25,370)</td><td class="n">$35,200 ($31,140–39,270)</td></tr>
+<tr><td><b>Y</b></td><td>EG4 FlexBOSS21, GridBOSS, 2 × 16 kWh; Powerwall 2 retired</td><td class="n">12 kW</td><td class="n">2.4 h (2.3–2.4)</td><td class="n">23,670 (21,270–26,120)</td><td class="n">$29,880 ($26,680–33,070)</td></tr></tbody></table>
+<p class="note" style="margin-top:12px">Medians with 90% simulation intervals from section v12 of <a href="https://github.com/dmhenke/ThorasicPark_Solar_Retrofit/blob/main/analysis/retrofit_calcs.R">retrofit_calcs.R</a> (N = 100,000). Intervals reflect the input ranges, several of them assumptions: clipping, 5–20% wear on the 2021 battery, and labor. Totals include modules, racking and electrical work, before sales tax. The 16.5 kW figure adds the two ratings; Tesla publishes no combined rating, so this design relies only on the Powerwall 3's 11.5 kW.</p>
+<div class="two"><div><h3>Why P</h3>
+<p><b>It passes with one battery out.</b> If the Powerwall 2 is offline, the Powerwall 3 alone holds 10 kW for about 1.3 hours.</p>
+<p><b>It costs about $2,500 less than Y</b> at the median, though the intervals overlap, and keeps the Powerwall 2 and the Tesla app.</p>
+<p><b>The trade-off is solar.</b> P makes about 2,200 kWh a year less than retrofit option A, because 19.5 kW of modules meets an 11.5 kW inverter. The Powerwall 3 can send another 5 kW to its battery, but only while the battery has room.</p>
+<p><b>P+ is optional.</b> It adds about an hour at 10 kW for roughly $7,800, and no extra power.</p>
+<p><b>Set the outage reserve to 55%</b> (35% for P+). That covers one hour at 11.5 kW with both batteries sharing the load.</p>
+</div><div><h3>Confirm before ordering</h3>
+<p><b>Duke deadline: December 31, 2026.</b> Rider NMB closes to new applications then. Ask Duke in writing whether this change needs a new application and which rider will apply.</p>
+<p><b>Duke size test.</b> Net metering is capped at 20 kW AC or your estimated maximum demand, whichever is less. By that formula, 11.5 kW needs about 13,100 kWh of use a year. If Duke also counts the Powerwall 2 (16.5 kW), it needs about 18,800.</p>
+<p><b>Gateway.</b> A Backup Gateway 1 must be replaced. Read the label on the 2021 unit.</p>
+<p><b>Powerwall 3 label.</b> Order a unit marked 15 A per solar input. The two paired strings of 7 draw 29 A, over the 26 A limit of older units. Have the installer run Tesla's stringing tool.</p>
+<p><b>Cable run.</b> Communication wiring from the Gateway through both batteries is limited to 150 ft with 16 AWG wire.</p>
+<p><b>Large loads.</b> The Gateway has no smart ports. Heavy loads that could overlap, such as an EV charger and heat pump, need their own load control.</p>
+<p><b>Local code.</b> I did not confirm North Carolina's battery location rules. Ask the Chapel Hill inspections office.</p>
+</div></div></div></section>
+
+<section><div class="w"><h2>How the Utah builds behave</h2>
 <table class="stack"><thead><tr><th>Condition</th><th>What feeds the house</th><th>What to expect</th></tr></thead><tbody>
 <tr><td>Grid up, enough sun</td><td>Solar first, then battery charging, then export or curtailment</td><td>Set self-consumption. The grid stays connected and near zero.</td></tr>
 <tr><td>Grid up, sun short</td><td>Solar plus battery down to your reserve, then grid</td><td>The house can draw the full 200 A.</td></tr>
@@ -69,7 +96,7 @@ svg text{font-family:Inter,system-ui,sans-serif;fill:currentColor}
 <p>No build here can supply 200 A from batteries, and three inverters is the most one GridBOSS accepts directly. An automatic whole-house transfer generally requires either a source sized for the connected load or automatic load management (NEC Article 702). Putting the heat pump, EV charger, range and water heater on smart ports is how these builds meet it. Have the electrician confirm this with the city.</p>
 </div></section>
 
-<section><div class="w"><h2>9 kW or 18 kW of solar</h2>
+<section class="pan"><div class="w"><h2>9 kW or 18 kW of solar in Utah</h2>
 <table class="stack"><thead><tr><th>Array</th><th class="n">December, per day</th><th class="n">July, per day</th><th class="n">Year</th></tr></thead><tbody>
 <tr><td>9 kW (20 × 450 W)</td><td class="n">about 17 kWh</td><td class="n">about 52 kWh</td><td class="n">13,300 kWh (12,600–14,000)</td></tr>
 <tr><td>18 kW (40 × 450 W)</td><td class="n">about 35 kWh</td><td class="n">about 103 kWh</td><td class="n">26,600 kWh (25,300–27,900)</td></tr></tbody></table>
@@ -79,7 +106,7 @@ svg text{font-family:Inter,system-ui,sans-serif;fill:currentColor}
 <p>Ten 450 W panels per string (example panel: 40 V open-circuit, 33.5 V and 13.4 A at full power, 14.2 A short-circuit). At −20 °C a string reaches about 445 V, under the inverter's 600 V limit. In summer heat it runs near 296 V, inside the 250–440 V full-power window. Redo this with your panel's datasheet.</p>
 </div></section>
 
-<section class="pan"><div class="w"><h2>Check before buying</h2><div class="two"><div>
+<section><div class="w"><h2>Check before buying (Utah builds)</h2><div class="two"><div>
 <h3>Code and utility</h3>
 <p><b>Battery listing.</b> Utah requires storage listed to UL 9540, and the model code caps each unit at 20 kWh. The 32 kWh pack in build C fails both.</p>
 <p><b>Location.</b> The limit is 80 kWh in a garage or on an exterior wall, and 40 kWh in a basement or utility room. Build A's 64 kWh therefore belongs in the garage or outside.</p>
@@ -94,7 +121,8 @@ svg text{font-family:Inter,system-ui,sans-serif;fill:currentColor}
 <p class="note">These are concept drawings for planning and quotes, not permit or construction drawings. A licensed electrician must size conductors, fuses and grounding and produce the stamped or permitted set.</p>
 </div></section>
 
-<section><div class="w"><h2>Sources</h2><p>
+<section class="pan"><div class="w"><h2>Sources</h2><p>
+<a href="https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/ServiceManual/en-us/GUID-3C306246-121A-49EF-BEB4-57889666BF23.html">Tesla: Powerwall 3 on a Powerwall 2 system</a> · <a href="https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/SystemDesign/en-us/GUID-E43D0BF8-6B91-469A-813A-C3EFC27D87DB.html">Tesla: Powerwall 3 solar sizing</a> · <a href="https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/InstallManual/BackupSwitch/en-us/GUID-EC527BC7-4750-4425-BBC4-DB8C000339B3.html">Powerwall 3 specifications</a> · <a href="https://savolture.com/blog/how-much-does-a-tesla-powerwall-cost/">Powerwall 3 prices</a> · <a href="https://batteryplanning.com/tesla-powerwall-3-cost">Powerwall 3 list price</a> · <a href="https://www.energync.org/blog/understanding-solar-net-metering-changes-impacting-duke-energy-customers/">Duke net metering size rule</a> · 
 <a href="https://willapproved.com/inverters/48v-hybrid/">Will Approved: hybrid inverters</a> · <a href="https://willapproved.com/batteries/48v-budget/">Will Approved: budget batteries</a> · <a href="https://willapproved.com/system-packages/budget-whole-home-backup/">Will Approved: BMS trip note</a> · <a href="https://chargedreviews.com/">Charged Reviews</a> · <a href="https://off-grid-garage.com/battery-management-systems-bms/">Off-Grid Garage: BMS</a> · <a href="https://eg4electronics.com/wp-content/uploads/2024/10/EG4-FlexBoss21-Spec-Sheet.pdf">FlexBOSS21 spec sheet</a> · <a href="https://eg4electronics.com/wp-content/uploads/2024/11/EG4-GridBOSS-System-Wiring-Diagrams.pdf">GridBOSS wiring diagrams</a> · <a href="https://signaturesolar.com/eg4-allweather-wallmount-battery-48v-314ah-16kwh/">All-Weather battery price</a> · <a href="https://ressupply.com/batteries-and-enclosures/eg4-wallmount-314ah-indoor-battery">Indoor battery price</a> · <a href="https://diysolarforum.com/threads/yixiang-comms-to-eg4-12000xp.126227/">Owner report on JK communication</a> · <a href="https://midwaycityut.gov/wp-content/uploads/2022/09/Utah-Amendments-for-Energy-Storage-Systems-July-1st-2021.pdf">Utah storage amendments</a> · <a href="https://mybuildingpermit.com/sites/default/files/TS_26_ESS_FINAL.pdf">20 kWh unit limit</a> · <a href="https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/utah/rates/137_Net_Billing_Service.pdf">Schedule 137</a> · <a href="https://www.rockymountainpower.net/content/dam/pcorp/documents/en/pp-rmp/customer-generation/Facility_Interconnection_Requirements_for_Distribution.pdf">Interconnection requirements</a> · <a href="https://www.thegreenwatt.com/utah-peak-sun-hours/">Utah solar output</a></p>
 <p class="note">Prices seen November 29 to December 27, 2026. Some reviewers earn affiliate commissions.</p></div></section>
 
@@ -160,5 +188,20 @@ const S=[
 {h:'Build C: no UL requirement on the battery',p:'The savings are in the battery: about $116 per kWh, against $195 to $233 for the EG4 units. The inverter stays UL 1741 SB certified, because the utility requires it. The all-unlisted alternative, an off-grid inverter, would lose the 200 A pass-through and could not legally run in parallel with the grid.',
  rows:[['EG4 FlexBOSS21 (9 kW / 18 kW)','2 / 3 × $3,600','$7,200 / $10,800'],['EG4 GridBOSS','1','$1,800'],['90 A inverter breaker kit','2 / 3 × $250','$500 / $750'],['Yixiang MB56, 32 kWh','2 / 3 × $3,699','$7,398 / $11,097']],tot:[['Total with 9 kW of solar','$16,898'],['Total with 18 kW of solar','$24,447']],
  f:[['C with 9 kW of solar',{...C,pv:[one,one]},'One 32 kWh pack per inverter. Same power and storage as build A for about $7,600 less.'],['C with 18 kW of solar',{...C,bat:3,pv:[two,one,one]},'Three inverters, the most a GridBOSS takes directly. At 96 kWh it is also over the 80 kWh garage limit.']]}];
+{let s='';
+ s+=l('M300 186V330H150V372M370 430H550',M,1.6,dash)+t(310,334,'Control wiring in one chain,',{a:'start',c:M})+t(310,351,'150 ft maximum in total',{a:'start',c:M});
+ s+=r(30,60,84,60)+t(72,86,'Utility',{b:1})+t(72,104,'Duke')+l('M114 90H140',AC,4)+`<circle cx="160" cy="90" r="20" style="stroke:currentColor;fill:var(--box)" stroke-width="1.8"/>`+t(160,95,'M',{b:1})+t(160,130,'Meter')+l('M180 90H270',AC,4);
+ s+=r(270,36,430,150,'currentColor','var(--pan)')+t(485,60,'Tesla Backup Gateway 2',{b:1,z:16})+r(290,72,104,36)+t(342,95,'Main 200 A')+l('M270 90H290M394 90H424',AC,4)+r(424,72,118,36,AC)+t(483,95,'Grid relay')+l('M542 90H880',AC,4)+t(790,82,'200 A',{c:AC});
+ s+=l('M600 90V130H440M600 130V140M440 130V140',AC,3)+r(400,140,80,30,AC)+t(440,160,'30 A')+r(560,140,80,30,AC)+t(600,160,'60 A');
+ s+=r(880,48,210,84)+t(985,74,'Home main panel',{b:1,z:15})+t(985,94,'200 A, whole house')+t(985,112,'backed up');
+ s+=r(880,160,210,62,M)+t(985,184,'Removed:',{b:1,c:M})+t(985,203,'2 × SMA Sunny Boy',{c:M});
+ s+=l('M440 170V300H240V372',AC,3)+l('M600 170V300H680V372',AC,3);
+ s+=r(110,372,260,112)+t(240,396,'Powerwall 2 (existing)',{b:1,z:15})+t(240,418,'5 kW continuous')+t(240,438,'13.5 kWh when new')+t(240,460,'added 2021',{c:M});
+ s+=r(550,372,260,150)+t(680,396,'Powerwall 3 (new)',{b:1,z:15})+t(680,418,'11.5 kW on battery')+t(680,438,'13.5 kWh, UL 9540')+t(680,458,'20 kW DC solar limit')+t(680,488,'solar + battery',{c:M})+t(680,505,'in one unit',{c:M});
+ s+=r(880,400,210,84,M)+t(985,424,'Expansion (P+ only)',{b:1,c:M})+t(985,444,'13.5 kWh, no added power',{c:M})+l('M810 442H880',DC,3,dash)+t(845,432,'DC',{c:DC});
+ [['S1','1 × 8 modules','468 V cold','MPPT 1+2'],['S2','1 × 8 modules','468 V cold','MPPT 5+6'],['S3 + S4','2 × 7 in parallel','409 V cold, 29 A','MPPT 3+4']].forEach((q,i)=>{const x=430+i*180,mx=[610,680,750][i];
+  s+=l(`M${x+70} 590V${[552,552,552][i]}H${mx}V522`,PV,3)+r(x-5,590,150,74,PV)+t(x+70,611,q[0],{b:1,c:PV})+t(x+70,630,q[1])+t(x+70,649,q[2],{c:M})+t(x+70,684,q[3],{c:PV})});
+ s+=t(405,618,'30 × LONGi 650 W',{a:'end',b:1,c:PV})+t(405,637,'19.5 kW ground mount',{a:'end',c:PV});
+ document.getElementById('figP').innerHTML=`<svg viewBox="0 0 1120 704" role="img" aria-label="One-line schematic of option P: Duke meter, Tesla Backup Gateway 2, whole-house panel, existing Powerwall 2 and a new Powerwall 3 fed by three solar inputs from 30 modules.">${s}</svg>`}
 document.getElementById('builds').innerHTML=S.map((b,i)=>`<section class="${i%2?'pan':''}"><div class="w"><h2>${b.h}</h2><p>${b.p}</p><table style="max-width:760px;margin:18px 0 30px"><thead><tr><th>Part</th><th class="n">Quantity</th><th class="n">Cost</th></tr></thead><tbody>${b.rows.map(q=>`<tr><td>${q[0]}</td><td class="n">${q[1]}</td><td class="n">${q[2]}</td></tr>`).join('')}${b.tot.map(q=>`<tr class="tot"><td colspan="2">${q[0]}</td><td class="n">${q[1]}</td></tr>`).join('')}</tbody></table>${b.f.map(f=>`<figure><h3>${f[0]}</h3><div class="scroll" tabindex="0">${draw({...f[1],alt:'One-line schematic of build '+f[0]+'. '+f[2]})}</div><figcaption>${f[2]}</figcaption></figure>`).join('')}</div></section>`).join('');
 }</script></body></html>

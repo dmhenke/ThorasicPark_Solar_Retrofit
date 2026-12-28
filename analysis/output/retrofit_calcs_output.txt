@@ -206,3 +206,40 @@ Installer Q2: $/W DC 2.10; modules $377 each ($0.92/W); Tesla SI $2758 each
 12        0.73                1.06
 M1 reference: $5092 for 36 = $141/module, $0.218/W; per installed module (30) $170, $0.261/W
 M2 duty breakdown at $72 FOB: MIP specific $8892; 15% s232 $389; 50% s301 $1296; AD (China-wide) +$6194
+Energy, kWh/yr
+   median  lo90  hi90
+A   24480 21990 26980
+B   24450 21970 26950
+P+  22780 20290 25370
+P   22290 19930 24730
+Y   23670 21270 26120
+Hours at 10 kW from full, no sun
+                        median lo90 hi90
+P+                        3.64 3.50 3.79
+P+, Powerwall 2 offline   2.51 2.43 2.60
+P                         2.38 2.27 2.50
+P, Powerwall 2 offline    1.26 1.21 1.30
+Y                         2.38 2.34 2.41
+Hours at 11.5 kW (10 kW + 1.5 kW house) from full, no sun
+   median lo90 hi90
+P+   3.17 3.04 3.29
+P    2.07 1.98 2.17
+Y    2.07 2.04 2.10
+Reserve (share of full) for 1 h at 11.5 kW, median and 95th percentile
+         P+    P    Y
+median 0.32 0.48 0.59
+p95    0.33 0.51 0.59
+  option system_med system_lo system_hi total_med total_lo total_hi
+1     P+   22388.35  19483.98  25274.66  35203.67 31140.73 39266.47
+2      P   14586.00  12062.03  17098.93  27403.98 23635.78 31164.62
+3      Y   17065.56  15614.16  18509.56  29883.52 26684.99 33072.97
+  usd_per_kwh_med
+1            1.55
+2            1.23
+3            1.26
+Annual kWh needed for Duke's demand test, by AC nameplate
+P, solar inverter only (11.5)                        Y (16) 
+                        13096                         18221 
+   P, plus Powerwall 2 (16.5)                     20 kW cap 
+                        18790                         22776 
+Cold Voc: 8 in series 468 V, 7 in series 409 V (limit 550 V); parallel pair Imp 29.0 A (30 A per jumpered pair)
