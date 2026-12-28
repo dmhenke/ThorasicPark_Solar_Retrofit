@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whole-home solar backup builds</title>
+<meta name="description" content="Three whole-home solar and battery backup builds for a 200 A home in Utah, with schematics at 9 kW and 18 kW of solar.">
+<script>(function(){var t="dark";try{t=localStorage.getItem("tp-theme")||"dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1c1d);--ink:light-dark(#000,#e8e8e8);--mut:light-dark(#5f6666,#a3a3a3);--pan:light-dark(#f0f5f4,#212529);--rule:light-dark(#d5dada,#424246);--red:light-dark(#c81e1e,#f87171);--ac:light-dark(#0f766e,#2dd4bf);--pv:light-dark(#9a4d00,#fbbf24);--box:light-dark(#fff,#1c1c1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+h1,h2{font-family:"Spectral",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 14px}
+h1{font-size:clamp(32px,5vw,50px);max-width:28ch}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:18px;margin:28px 0 8px}
+p{max-width:70ch;margin:0 0 14px}a{color:var(--ac)}section{padding:44px 0}.pan{background:var(--pan)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot td{font-weight:700;border-bottom:0}.note{color:var(--mut);font-size:14px}
+figure{margin:18px 0 34px}figcaption{font-size:15px;color:var(--mut);max-width:80ch;margin-top:8px}figure h3{margin:0 0 8px}
+svg{display:block;width:100%;min-width:940px;height:auto;background:var(--box);border:1px solid var(--rule)}
+svg text{font-family:Inter,system-ui,sans-serif;fill:currentColor}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:36px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack td.n{display:flow-root;border:0;padding:3px 0 3px 9em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mut)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<style>.top{padding-top:34px}.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}.topbar .inner{max-width:1240px;margin:auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.topbar a{color:var(--ink);text-decoration:none;font-size:14.4px}.topbar a:hover,.topbar a[aria-current]{color:var(--ac)}.topbar .brand{font:600 17px "Spectral",Georgia,serif;margin-right:auto}.toggle{background:none;border:1px solid var(--rule);color:var(--ink);border-radius:50%;width:32px;height:32px;cursor:pointer}.bars{display:grid;gap:12px;margin:22px 0 6px}.b{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center}.t{background:var(--box);height:34px;border:1px solid var(--rule)}.t i{display:flex;align-items:center;height:100%;background:var(--ac);color:var(--bg);font:700 14px Inter;padding-left:10px;white-space:nowrap}@media(max-width:600px){.b{grid-template-columns:1fr;gap:3px}}</style>
+<div class="topbar"><div class="inner"><a class="brand" href="./">ThorasicPark Solar Retrofit</a><a href="./">Retrofit</a><a href="whole-home-backup.html" aria-current="page">Whole-home backup</a><button class="toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">&#9680;</button></div></div>
+<section class="top pan"><div class="w">
+<p class="note">Utah &middot; Rocky Mountain Power &middot; December 27, 2026. A new build, separate from the Chapel Hill retrofit. Code and utility notes here do not apply to that site.</p>
+<h1>Three whole-home backup builds, at 9 and 18 kW of solar</h1>
+<p>All three carry a 200 A house from the grid, and switch the whole house to battery in about 25 milliseconds when it fails. They differ in how much of that 200 A they can hold up on batteries alone.</p>
+<div class="bars" aria-label="Continuous backup current on batteries at 240 V, out of 200 A">
+<div class="b"><span><b>A</b> Optimal</span><div class="t"><i style="width:50%">100 A · 24 kW</i></div></div>
+<div class="b"><span><b>B</b> Budget</span><div class="t"><i style="width:25%">50 A · 12 kW</i></div></div>
+<div class="b"><span><b>C</b> Unlisted battery, 9 kW solar</span><div class="t"><i style="width:50%">100 A · 24 kW</i></div></div>
+<div class="b"><span><b>C</b> Unlisted battery, 18 kW solar</span><div class="t"><i style="width:75%">150 A · 36 kW</i></div></div>
+</div><p class="note">Continuous current at 240 V with the grid down and no sun. The full bar is 200 A (48 kW).</p>
+<p><b>Recommendation:</b> build A with 18 kW of solar if large electric loads will overlap, such as a heat pump, range and EV charger. Every build carries a 10 kW load for at least two hours; build B does it with little power to spare, so choose it only if you run one large load at a time. Build C costs less than A at 9 kW, and at 18 kW buys a third inverter and 50% more storage for the same money, but it cannot be permitted under Utah's storage code.</p>
+</div></section>
+
+<section><div class="w"><h2>Side by side</h2>
+<table class="stack"><thead><tr><th>Build</th><th>Inverters</th><th>Battery (nominal)</th><th class="n">Runtime at 1.5 kW</th><th class="n">Runtime at 10 kW</th><th class="n">Equipment</th><th>Utah permit</th></tr></thead><tbody>
+<tr><td><b>A</b> 9 or 18 kW</td><td>2 × FlexBOSS21</td><td>4 × 16 kWh = 64 kWh</td><td class="n">about 29 h</td><td class="n">4.7 h</td><td class="n">$24,500</td><td>Yes, if the UL 9540 listing covers this layout</td></tr>
+<tr><td><b>B</b> 9 or 18 kW</td><td>1 × FlexBOSS21</td><td>2 × 16 kWh = 32 kWh</td><td class="n">about 15 h</td><td class="n">2.4 h</td><td class="n">$11,930</td><td>Yes, same condition</td></tr>
+<tr><td><b>C</b> 9 kW</td><td>2 × FlexBOSS21</td><td>2 × 32 kWh = 64 kWh</td><td class="n">about 29 h</td><td class="n">4.7 h</td><td class="n">$16,898</td><td>No</td></tr>
+<tr><td><b>C</b> 18 kW</td><td>3 × FlexBOSS21</td><td>3 × 32 kWh = 96 kWh</td><td class="n">about 41 h</td><td class="n">7.1 h</td><td class="n">$24,447</td><td>No</td></tr></tbody></table>
+<p class="note" style="margin-top:12px">Runtime assumes 80% depth of discharge, 94% battery-to-load efficiency, no sun, and 65 W per inverter plus 55 W for the GridBOSS on top of the house. Equipment excludes panels, racking, main breaker, busbars, fuses, wire, freight, tax and labor.</p>
+</div></section>
+
+<section class="pan"><div class="w"><h2>Holding a 10 kW load for an hour</h2>
+<p>Each build passes with the grid down and no sun, provided the battery is not already drained. Set the outage reserve in the last column and the hour is there whenever the grid fails.</p>
+<table class="stack"><thead><tr><th>Build</th><th class="n">Continuous limit</th><th class="n">Left over at 10 kW</th><th class="n">10 kW lasts, from full</th><th class="n">11.5 kW lasts, from full</th><th class="n">Reserve to set</th></tr></thead><tbody>
+<tr><td><b>A</b></td><td class="n">24 kW</td><td class="n">14 kW</td><td class="n">4.7 h</td><td class="n">4.1 h</td><td class="n">40%</td></tr>
+<tr><td><b>B</b></td><td class="n">12 kW</td><td class="n">2 kW</td><td class="n">2.4 h</td><td class="n">2.1 h</td><td class="n">60%</td></tr>
+<tr><td><b>C</b> 9 kW</td><td class="n">24 kW</td><td class="n">14 kW</td><td class="n">4.7 h</td><td class="n">4.1 h</td><td class="n">40%</td></tr>
+<tr><td><b>C</b> 18 kW</td><td class="n">36 kW</td><td class="n">26 kW</td><td class="n">7.1 h</td><td class="n">6.2 h</td><td class="n">35%</td></tr></tbody></table>
+<p class="note" style="margin-top:12px">11.5 kW is the 10 kW load plus a 1.5 kW house. The reserve covers one hour at 11.5 kW and still leaves 20% in the battery. Calculated values, not test results.</p>
+<p><b>Watch build B.</b> Its single inverter is limited to 6 kW on each 120 V leg. A 10 kW, 240 V load takes 5 kW of each, leaving 1 kW per leg for everything else. Balance the panel, and set the smart ports to lock out a second large load. The 60% reserve also leaves less battery for daily solar use. Build A has neither problem, and still carries 10 kW with one inverter out of service.</p>
+</div></section>
+
+<div id="builds"></div>
+
+<section class="pan"><div class="w"><h2>How it behaves</h2>
+<table class="stack"><thead><tr><th>Condition</th><th>What feeds the house</th><th>What to expect</th></tr></thead><tbody>
+<tr><td>Grid up, enough sun</td><td>Solar first, then battery charging, then export or curtailment</td><td>Set self-consumption. The grid stays connected and near zero.</td></tr>
+<tr><td>Grid up, sun short</td><td>Solar plus battery down to your reserve, then grid</td><td>The house can draw the full 200 A.</td></tr>
+<tr><td>Grid fails</td><td>GridBOSS opens the utility side; inverters carry the panel</td><td>About 25 ms. Lights may blink. Put servers and medical devices on a small UPS.</td></tr>
+<tr><td>Grid down, battery low</td><td>Smart ports drop heavy loads in the order you set</td><td>Solar restarts charging in the morning. There is no generator, so a long winter outage means cutting use to what the sun delivers.</td></tr></tbody></table>
+<h3>Why heavy loads go on the smart ports</h3>
+<p>No build here can supply 200 A from batteries, and three inverters is the most one GridBOSS accepts directly. An automatic whole-house transfer generally requires either a source sized for the connected load or automatic load management (NEC Article 702). Putting the heat pump, EV charger, range and water heater on smart ports is how these builds meet it. Have the electrician confirm this with the city.</p>
+</div></section>
+
+<section><div class="w"><h2>9 kW or 18 kW of solar</h2>
+<table class="stack"><thead><tr><th>Array</th><th class="n">December, per day</th><th class="n">July, per day</th><th class="n">Year</th></tr></thead><tbody>
+<tr><td>9 kW (20 × 450 W)</td><td class="n">about 17 kWh</td><td class="n">about 52 kWh</td><td class="n">13,300 kWh (12,600–14,000)</td></tr>
+<tr><td>18 kW (40 × 450 W)</td><td class="n">about 35 kWh</td><td class="n">about 103 kWh</td><td class="n">26,600 kWh (25,300–27,900)</td></tr></tbody></table>
+<p style="margin-top:14px">An average Utah home uses about 25 kWh a day. On that load, 9 kW covers spring through fall but falls short in December; 18 kW covers an average December day. Electric heat or an EV changes this answer.</p>
+<p class="note">Scaled from statewide PVWatts figures for a 400 W panel. The yearly ranges are ±5% for weather, my planning assumption and not a confidence interval. Shade, tilt, snow and roof direction can move the result further. Run PVWatts for your roof.</p>
+<h3>String design used in the drawings</h3>
+<p>Ten 450 W panels per string (example panel: 40 V open-circuit, 33.5 V and 13.4 A at full power, 14.2 A short-circuit). At −20 °C a string reaches about 445 V, under the inverter's 600 V limit. In summer heat it runs near 296 V, inside the 250–440 V full-power window. Redo this with your panel's datasheet.</p>
+</div></section>
+
+<section class="pan"><div class="w"><h2>Check before buying</h2><div class="two"><div>
+<h3>Code and utility</h3>
+<p><b>Battery listing.</b> Utah requires storage listed to UL 9540, and the model code caps each unit at 20 kWh. The 32 kWh pack in build C fails both.</p>
+<p><b>Location.</b> The limit is 80 kWh in a garage or on an exterior wall, and 40 kWh in a basement or utility room. Build A's 64 kWh therefore belongs in the garage or outside.</p>
+<p><b>Rocky Mountain Power.</b> Inverters must be certified to UL 1741 SB, which is why build C keeps the FlexBOSS21. Residential systems are capped at 25 kW of panels, so both arrays fit. Above 10 kW, plan a lockable disconnect within 10 ft of the meter.</p>
+<p><b>Review level.</b> Two inverters total 32 kW and three total 48 kW on the grid side. Level 1 review stops at 25 kW, so ask how the utility will rate A and C.</p></div><div>
+<h3>Equipment</h3>
+<p><b>Listing scope.</b> Get the UL 9540 certificate and confirm it names your battery, inverter and quantity.</p>
+<p><b>Battery size.</b> EG4 recommends at least 600 Ah per inverter. Two 314 Ah units, or one 628 Ah pack, meet it.</p>
+<p><b>Build C communication.</b> Owners report closed-loop control working with the JK BMS set to CAN protocol 11 (Luxpower). Another owner was told it is unsupported. Treat it as unofficial; the fallback is voltage-based charging.</p>
+<p><b>Build C trips.</b> The JK BMS can trip on inverter inrush until its limits are changed.</p>
+<p><b>Firmware.</b> Update the FlexBOSS21 at install. Early units overheated.</p></div></div>
+<p class="note">These are concept drawings for planning and quotes, not permit or construction drawings. A licensed electrician must size conductors, fuses and grounding and produce the stamped or permitted set.</p>
+</div></section>
+
+<section><div class="w"><h2>Sources</h2><p>
+<a href="https://willapproved.com/inverters/48v-hybrid/">Will Approved: hybrid inverters</a> · <a href="https://willapproved.com/batteries/48v-budget/">Will Approved: budget batteries</a> · <a href="https://willapproved.com/system-packages/budget-whole-home-backup/">Will Approved: BMS trip note</a> · <a href="https://chargedreviews.com/">Charged Reviews</a> · <a href="https://off-grid-garage.com/battery-management-systems-bms/">Off-Grid Garage: BMS</a> · <a href="https://eg4electronics.com/wp-content/uploads/2024/10/EG4-FlexBoss21-Spec-Sheet.pdf">FlexBOSS21 spec sheet</a> · <a href="https://eg4electronics.com/wp-content/uploads/2024/11/EG4-GridBOSS-System-Wiring-Diagrams.pdf">GridBOSS wiring diagrams</a> · <a href="https://signaturesolar.com/eg4-allweather-wallmount-battery-48v-314ah-16kwh/">All-Weather battery price</a> · <a href="https://ressupply.com/batteries-and-enclosures/eg4-wallmount-314ah-indoor-battery">Indoor battery price</a> · <a href="https://diysolarforum.com/threads/yixiang-comms-to-eg4-12000xp.126227/">Owner report on JK communication</a> · <a href="https://midwaycityut.gov/wp-content/uploads/2022/09/Utah-Amendments-for-Energy-Storage-Systems-July-1st-2021.pdf">Utah storage amendments</a> · <a href="https://mybuildingpermit.com/sites/default/files/TS_26_ESS_FINAL.pdf">20 kWh unit limit</a> · <a href="https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/utah/rates/137_Net_Billing_Service.pdf">Schedule 137</a> · <a href="https://www.rockymountainpower.net/content/dam/pcorp/documents/en/pp-rmp/customer-generation/Facility_Interconnection_Requirements_for_Distribution.pdf">Interconnection requirements</a> · <a href="https://www.thegreenwatt.com/utah-peak-sun-hours/">Utah solar output</a></p>
+<p class="note">Prices seen November 29 to December 27, 2026. Some reviewers earn affiliate commissions.</p></div></section>
+
+<script>{
+document.getElementById('theme-toggle').onclick=()=>{const e=document.documentElement,n=e.dataset.theme==='dark'?'light':'dark';e.dataset.theme=n;try{localStorage.setItem('tp-theme',n)}catch(x){}};
+const AC='var(--ac)',DC='var(--red)',PV='var(--pv)',M='var(--mut)';
+const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.z||13}" font-weight="${o.b?700:400}" text-anchor="${o.a||'middle'}" ${o.c?`style="fill:${o.c}"`:''}>${s}</text>`;
+const l=(d,c,w=2.5,e='')=>`<path d="${d}" fill="none" style="stroke:${c}" stroke-width="${w}" ${e}/>`;
+const r=(x,y,w,h,c='currentColor',f='var(--box)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="stroke:${c};fill:${f}" stroke-width="1.8"/>`;
+const dash='stroke-dasharray="5 5"';
+function draw(c){
+ const n=c.pv.length,bx={1:[395],2:[210,580],3:[40,395,750]}[n],port={1:[515],2:[445,580],3:[390,475,560]}[n];
+ let s='';
+ // comms first so power lines sit on top
+ s+=l(`M110 222V338H${bx[n-1]+165}`,M,1.6,dash)+l('M345 280V338',M,1.6,dash);
+ bx.forEach(x=>s+=l(`M${x+165} 338V360`,M,1.6,dash));
+ s+=t(118,290,'Parallel, CAN and',{a:'start',c:M})+t(118,307,'shutdown cables',{a:'start',c:M});
+ // service
+ s+=r(30,60,84,60)+t(72,86,'Utility',{b:1})+t(72,104,'120/240 V');
+ s+=l('M114 90H140',AC,4)+`<circle cx="160" cy="90" r="20" style="stroke:currentColor;fill:var(--box)" stroke-width="1.8"/>`+t(160,95,'M',{b:1})+t(160,130,'Meter');
+ s+=l('M180 90H206',AC,4)+r(206,60,92,60)+t(252,84,'Lockable',{b:1})+t(252,102,'disconnect')+t(252,138,'200 A')+l('M298 90H330',AC,4);
+ s+=r(30,172,160,50)+t(110,193,'Rapid shutdown /',{b:1})+t(110,211,'battery E-stop');
+ // gridboss
+ s+=r(330,36,370,244,'currentColor','var(--pan)')+t(515,60,'EG4 GridBOSS',{b:1,z:16});
+ s+=r(344,72,104,36)+t(396,95,'Main 200 A')+l('M330 90H344',AC,4)+l('M448 90H474',AC,4);
+ s+=r(474,72,118,36,AC)+t(533,95,'Grid relay 25 ms')+l('M592 90H880',AC,4);
+ s+=l('M640 90V135H360M640 135V262',AC,3);
+ port.forEach((p,i)=>{s+=l(`M${p} 135V225`,AC,2.5)});
+ s+=t(490,127,'Internal bus, limited to 200 A');
+ port.forEach((p,i)=>{s+=r(p-33,196,66,30,AC)+t(p,216,'90 A')});
+ s+=l('M330 252H300V262',M,1.6)+l('M287 262H313M292 268H308M297 274H303',M,2)+t(276,252,'Ground; N–G bond',{a:'end',c:M})+t(276,268,'at the service main',{a:'end',c:M});
+ // loads
+ s+=r(880,48,210,76)+t(985,74,'Home main panel',{b:1,z:15})+t(985,94,'200 A, whole house')+t(985,112,'backed up')+t(790,82,'200 A',{c:AC});
+ [['1','125 A','Heat pump / AC'],['2','80 A','Range or dryer'],['3','60 A','EV charger'],['4','60 A','Water heater']].forEach((q,i)=>{const y=152+i*32;if(i<4)s+=(y<=262?l(`M640 ${y}H880`,AC,2):'')+r(708,y-12,120,24,AC)+t(768,y+5,`Port ${q[0]} · ≤${q[1]}`)+r(880,y-13,210,26)+t(985,y+5,q[2])});
+ // inverters
+ bx.forEach((x,i)=>{const iv=x+110,mid=x+235,p=port[i];
+  s+=l(`M${mid} 360V${n==3&&i==1?325:312}H${p}V226`,AC,3);
+  s+=r(iv,360,210,92)+t(iv+105,382,`FlexBOSS21${n>1?' #'+(i+1):''}`,{b:1,z:15})+t(iv+105,401,'12 kW on battery')+t(iv+105,419,'16 kW with sun and grid')+t(iv+105,438,'300 A battery breaker inside',{c:M});
+  const k=c.pv[i];s+=r(x-20,372,96,72,PV)+l(`M${x-20} 396H${x+76}M${x+12} 372V396M${x+44} 372V396`,PV,1.2)+t(x+28,416,k.kw+' kW',{b:1,c:PV})+t(x+28,434,k.n+(k.n>1?' strings':' string'))+l(`M${x+76} 408H${iv}`,PV,3);
+  k.m.forEach((q,j)=>s+=t(x+28,462+j*16,q,{c:PV}));
+  s+=l(`M${mid-8} 452V540`,DC,3.5)+l(`M${mid+8} 452V556`,'currentColor',3.5)+t(mid+18,500,'≤250 A DC',{a:'start'});
+ });
+ // bus + batteries
+ const B=c.bat,w=c.bw,g=26,W=B*w+(B-1)*g,x0=560-W/2,a=Math.min(x0,bx[0]+215),z=Math.max(x0+W,bx[n-1]+255);
+ s+=l(`M${a} 540H${z}`,DC,6)+l(`M${a} 556H${z}`,'currentColor',6)+t(z+10,544,'+',{a:'start',b:1,z:16,c:DC})+t(z+10,562,'−',{a:'start',b:1,z:16});
+ s+=t(a-12,545,`Battery bus, 48 V`,{a:'end',b:1})+t(a-12,562,`≥${250*n} A`,{a:'end'});
+ for(let i=0;i<B;i++){const x=x0+i*(w+g),m=x+w/2;
+  s+=l(`M${m-14} 540V600`,DC,3)+l(`M${m+14} 556V600`,'currentColor',3);
+  if(c.fuse)s+=r(m-21,566,14,24,DC);
+  s+=r(x,600,w,76)+t(m,621,c.bn+' #'+(i+1),{b:1})+t(m,640,c.b2)+t(m,658,c.b3,{c:M});
+  if(i<B-1)s+=l(`M${x+w} 638H${x+w+g}`,M,1.6,dash)}
+ if(c.fuse)s+=t(x0+w/2-32,583,'Class T fuse',{a:'end',c:DC});
+ return `<svg viewBox="0 0 1120 694" role="img" aria-label="${c.alt}">${s}</svg>`}
+const one={n:1,kw:'4.5',m:['MPPT 1: 1 × 10']},two={n:2,kw:'9.0',m:['MPPT 1: 1 × 10','MPPT 2: 1 × 10']},four={n:4,kw:'18',m:['MPPT 1: 2 × 10','MPPT 2: 1 × 10','MPPT 3: 1 × 10']};
+const A={bat:4,bw:190,bn:'WallMount',b2:'16 kWh, 200 A, UL 9540',b3:'all-weather, heated'},Bb={bat:2,bw:210,bn:'WallMount Indoor',b2:'16 kWh, 200 A, UL 9540',b3:'heated'},C={bat:2,bw:220,bn:'Yixiang MB56',b2:'32 kWh, 628 Ah, JK 300 A',b3:'not UL listed',fuse:1};
+const S=[
+{h:'Build A: optimal',p:'Two inverters give a real margin over normal household peaks, and half the system keeps running if one fails. Four heated, outdoor-rated batteries meet EG4’s recommended bank size and stay under the 80 kWh garage limit.',
+ rows:[['EG4 FlexBOSS21','2 × $3,600','$7,200'],['EG4 GridBOSS','1','$1,800'],['90 A inverter breaker kit','2 × $250','$500'],['EG4 WallMount All-Weather, 16 kWh','4 × $3,750','$15,000']],tot:[['Total, either solar size','$24,500']],
+ f:[['A with 9 kW of solar',{...A,pv:[one,one]},'One string per inverter, so solar keeps working if either inverter fails.'],['A with 18 kW of solar',{...A,pv:[two,two]},'Same equipment, with two strings on each inverter. The third solar input on each stays free.']]},
+{h:'Build B: budget',p:'One inverter and two indoor batteries, on the same 200 A gateway. It holds 12 kW continuously and 24 kW for half a second, so it carries one 10 kW load plus light household use. A second large load must wait during an outage. Adding a second inverter and two batteries later turns it into build A.',
+ rows:[['EG4 FlexBOSS21','1','$3,600'],['EG4 GridBOSS','1','$1,800'],['90 A inverter breaker kit','1','$250'],['EG4 WallMount Indoor, 16 kWh','2 × $3,140','$6,280']],tot:[['Total, either solar size','$11,930']],
+ f:[['B with 9 kW of solar',{...Bb,pv:[two]},'Two strings on two separate solar inputs.'],['B with 18 kW of solar',{...Bb,pv:[four]},'All three solar inputs are used. The paired strings on MPPT 1 run slightly above its 26 A rating, so expect minor clipping at peak.']]},
+{h:'Build C: no UL requirement on the battery',p:'The savings are in the battery: about $116 per kWh, against $195 to $233 for the EG4 units. The inverter stays UL 1741 SB certified, because the utility requires it. The all-unlisted alternative, an off-grid inverter, would lose the 200 A pass-through and could not legally run in parallel with the grid.',
+ rows:[['EG4 FlexBOSS21 (9 kW / 18 kW)','2 / 3 × $3,600','$7,200 / $10,800'],['EG4 GridBOSS','1','$1,800'],['90 A inverter breaker kit','2 / 3 × $250','$500 / $750'],['Yixiang MB56, 32 kWh','2 / 3 × $3,699','$7,398 / $11,097']],tot:[['Total with 9 kW of solar','$16,898'],['Total with 18 kW of solar','$24,447']],
+ f:[['C with 9 kW of solar',{...C,pv:[one,one]},'One 32 kWh pack per inverter. Same power and storage as build A for about $7,600 less.'],['C with 18 kW of solar',{...C,bat:3,pv:[two,one,one]},'Three inverters, the most a GridBOSS takes directly. At 96 kWh it is also over the 80 kWh garage limit.']]}];
+document.getElementById('builds').innerHTML=S.map((b,i)=>`<section class="${i%2?'pan':''}"><div class="w"><h2>${b.h}</h2><p>${b.p}</p><table style="max-width:760px;margin:18px 0 30px"><thead><tr><th>Part</th><th class="n">Quantity</th><th class="n">Cost</th></tr></thead><tbody>${b.rows.map(q=>`<tr><td>${q[0]}</td><td class="n">${q[1]}</td><td class="n">${q[2]}</td></tr>`).join('')}${b.tot.map(q=>`<tr class="tot"><td colspan="2">${q[0]}</td><td class="n">${q[1]}</td></tr>`).join('')}</tbody></table>${b.f.map(f=>`<figure><h3>${f[0]}</h3><div class="scroll" tabindex="0">${draw({...f[1],alt:'One-line schematic of build '+f[0]+'. '+f[2]})}</div><figcaption>${f[2]}</figcaption></figure>`).join('')}</div></section>`).join('');
+}</script></body></html>
