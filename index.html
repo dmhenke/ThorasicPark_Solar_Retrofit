@@ -132,7 +132,7 @@
     <div class="kicker">Residential PV &middot; Powerwall&nbsp;2 &middot; Re-panel</div>
     <h1>Re-panelling a 2016 PV array with LONGi 650&nbsp;W modules <span>around an existing Tesla Powerwall&nbsp;2</span></h1>
     <p class="dek">How many LONGi Hi-MO X10 modules fit on the existing racking, which string inverters (including the existing Sunny Boys) can run them, why Victron does not fit, and Monte Carlo energy estimates with 90% intervals.</p>
-    <div class="meta">Chapel Hill, NC &middot; Duke Energy &middot; Analysis as of December 17, 2026 &middot; Planning document, not a stamped design</div>
+    <div class="meta">Chapel Hill, NC &middot; Duke Energy &middot; Analysis as of December 29, 2026 &middot; Planning document, not a stamped design</div>
     <div class="cta"><a class="solid" href="#himo-x10">Design</a><a href="#installer-vs-plan">Installer vs plan</a><a href="#module-sourcing">Module sourcing</a><a href="#rails">Rails</a><a href="whole-home-backup.html">Whole-home backup</a></div>
   </div>
 </header>
@@ -149,10 +149,11 @@
 <h2>Existing system</h2>
 <table>
   <tr><th>Component</th><th>Detail</th></tr>
-  <tr><td>Array</td><td>42 &times; LG285N1C-G3 (285&nbsp;W), 11.97&nbsp;kW DC, installed 2016. 3 rows &times; 14 in landscape on a pipe-frame ground mount (confirmed from the photo below)</td></tr>
-  <tr><td>PV inverters</td><td>2 &times; SMA SB5000TL-US-22 (10.0&nbsp;kW AC total)</td></tr>
+  <tr><td>Array</td><td>42 &times; LG285N1C-G3 (285&nbsp;W), 11.97&nbsp;kW DC, installed 2016. 3 rows &times; 14 in landscape on a pipe-frame ground mount (confirmed from the photo below), 30&deg; tilt, facing due south. Four strings: two of 10 and two of 11</td></tr>
+  <tr><td>PV inverters</td><td>2 &times; SMA SB5000TL-US-22 (10.0&nbsp;kW AC total), combined in a 125&nbsp;A load center and sent through one 60&nbsp;A fused disconnect</td></tr>
+  <tr><td>Interconnection</td><td>Requested from Duke in December 2015 for a maximum export of 10&nbsp;kW AC. Passed final electrical and building inspections on February&nbsp;5, 2016; Duke approved energizing on February&nbsp;24, 2016</td></tr>
   <tr><td>Storage</td><td>1 &times; Tesla Powerwall&nbsp;2 (13.5&nbsp;kWh, 5&nbsp;kW continuous), Backup Gateway, added 2021</td></tr>
-  <tr><td>How they connect</td><td>The two Sunny Boys are <em>AC-coupled</em>: their AC outputs land in panels that the Tesla Backup Gateway meters and switches. They do not connect into the Powerwall's own inverter, because a Powerwall&nbsp;2 has no solar (DC) input. The 2021 work order covers only the Powerwall, Gateway and monitoring, with no change to the solar inverters. Which side of the Gateway each Sunny Boy is on is not documented. Tesla's 7.68&nbsp;kW cap means both (10&nbsp;kW AC) should not be on the backup side. Quick check: if solar keeps producing during a grid outage, at least one is on the backup side.</td></tr>
+  <tr><td>How they connect</td><td>The two Sunny Boys are <em>AC-coupled</em>: their AC outputs land in panels that the Tesla Backup Gateway meters and switches. They do not connect into the Powerwall's own inverter, because a Powerwall&nbsp;2 has no solar (DC) input. The 2021 work order covers only the Powerwall, Gateway and monitoring, with no change to the solar inverters. In 2016 the PV feeder was tapped into the 200&nbsp;A service panel. Whether the 2021 work left those taps on the grid side or the backup side of the Gateway is not documented. Tesla's 7.68&nbsp;kW cap means both (10&nbsp;kW AC) should not be on the backup side. Quick check: if solar keeps producing during a grid outage, at least one is on the backup side. (Ignore the two Secure Power outlets at the inverters, which work in an outage either way.)</td></tr>
   <tr><td>Goal</td><td>Replace all modules with LONGi Hi-MO X10 Scientist 650&nbsp;W on the existing racking, keep the Powerwall and, where possible, the Sunny Boys, and avoid inverter clipping</td></tr>
 </table>
 
@@ -165,7 +166,8 @@
 </ul>
 
 <div class="callout">
-  <strong>Time-sensitive:</strong> Duke Energy moves legacy net-metering customers to the Net Metering Bridge rider (Rider NMB) in January 2027, and Rider NMB closes to new applications on December 31, 2026. If raising capacity requires a new interconnection application, file a complete one before that date. Ask Duke to confirm in writing that an upgrade keeps the existing rider.
+  <strong>Time-sensitive (December 31, 2026):</strong> Duke moves legacy net-metering customers to the Net Metering Bridge rider (Rider NMB) in January 2027, <a href="https://www.duke-energy.com/home/products/renewable-energy/nc-solar-net-metering">automatically and without a new application</a>. Rider NMB lasts <a href="https://publicstaff.nc.gov/public-staff-divisions/energy-division/electric-section/net-metering">up to 15 years from the original interconnection application</a>. This system's application is dated December 2015, so its term should end around <strong>December 2030</strong>.<br><br>
+  <strong>Does a bigger system lose the rider?</strong> Duke's FAQ says <a href="https://www.duke-energy.com/business/products/renewables/generate-your-own/utility-scale-interconnection">increasing system size does not affect grandfathering under the legacy rider</a>. That page predates the January 2027 move and we found nothing in it about changes made afterward, when Rider NMB is closed to new applicants. Ask Duke in writing whether an upgrade filed in 2027 stays on Rider NMB. If Duke can't confirm before December 31, filing a complete request by then is the cautious choice.
 </div>
 
 <h2 id="himo-x10">Design: LONGi Hi-MO X10 Scientist 650&nbsp;W on string inverters</h2>
@@ -250,7 +252,7 @@
 </table>
 
 <h3>Reusing the existing Sunny Boys (checked against the owner's manual)</h3>
-<p>The 2016 owner's manual identifies both inverters as the SB&nbsp;5000TL-US-22. The original system was interconnected as 11.97&nbsp;kW DC and 9.576&nbsp;kW net AC. Its datasheet values (240&nbsp;V) confirm the inverters can take the new modules:</p>
+<p>The 2016 owner's manual identifies both inverters as the SB&nbsp;5000TL-US-22. The one-line diagram and Duke application name the same model. The original system was interconnected as 11.97&nbsp;kW DC with a maximum export of 10&nbsp;kW AC (the state filing lists 9.576&nbsp;kW net AC). Its datasheet values (240&nbsp;V) confirm the inverters can take the new modules:</p>
 <table>
   <tr><th>SB 5000TL-US-22 spec</th><th>Value</th><th>Fit with one string of 8 &times; 650&nbsp;W</th></tr>
   <tr><td>Max. usable DC power</td><td>5,300&nbsp;W</td><td>5,200&nbsp;W. A string of 9 (5,850&nbsp;W) would clip</td></tr>
@@ -260,129 +262,311 @@
   <tr><td>Grid trip window</td><td>59.3&ndash;60.5&nbsp;Hz</td><td>The inverter trips when the Powerwall raises frequency in an outage, so it belongs on the grid side</td></tr>
   <tr><td>Certification</td><td>UL&nbsp;1741, IEEE&nbsp;1547 (no SA/SB)</td><td>Ask Duke whether existing listed inverters can stay on a modified interconnection</td></tr>
 </table>
-<p><strong>Reuse plan (option A):</strong> each Sunny Boy runs one string of 8 modules (16 total, 10.4&nbsp;kW DC, 10.0&nbsp;kW AC) on the grid side of the Gateway. A Tesla Solar Inverter 7.6 on the backup side takes the rest: 2 strings of 7 if 30 modules fit (DC/AC 1.20), or strings of 6 and 5 if 27 fit (DC/AC 0.94). Neither manual says how the Sunny Boys connect to the Powerwall Gateway, so confirm on site which side they are on now; they may need to be rewired to the grid side. The Sunny Boys' Secure Power Supply outlet still provides daytime power during outages wherever they are wired. Their standard 10-year warranty ran out in 2026.</p>
+<p><strong>Reuse plan (option A):</strong> each Sunny Boy runs one string of 8 modules (16 total, 10.4&nbsp;kW DC, 10.0&nbsp;kW AC) on the grid side of the Gateway. A Tesla Solar Inverter 7.6 on the backup side takes the rest: 2 strings of 7 if 30 modules fit (DC/AC 1.20), or strings of 6 and 5 if 27 fit (DC/AC 0.94). No document shows how the Sunny Boys connect to the Powerwall Gateway, so confirm on site which side they are on now; they may need to be rewired to the grid side. The Sunny Boys' Secure Power Supply outlets (one per inverter) still provide daytime power during outages wherever they are wired. Their standard 10-year warranty ran out in 2026.</p>
 
-<h3 id="existing-wiring">Existing wiring, as installed (reconstructed)</h3>
-<p>The 2016 owner's manual and the 2021 Powerwall work order contain no line diagram. The manual has the module and inverter datasheets, the state registration form and power on/off steps; the work order is a one-page scope. The drawing below is reconstructed from what those documents establish. Anything assumed is dashed. The permit-set line diagram (from the installer, or the town's permit records) would settle the dashed parts.</p>
+<h3 id="existing-wiring">Existing wiring, as designed in 2015</h3>
+<p>The installer's one-line diagram, the Duke application and the 2016 inspection record now confirm most of what this page had inferred: the string sizes, the wire sizes and the equipment between the array and the service panel. The remaining gap is the 2021 Powerwall work, which has no diagram.</p>
 <figure>
-  <svg viewBox="0 0 870 612" width="100%" role="img" aria-label="Reconstructed schematic of the existing 2016 PV system: 42 LG modules in four strings, two SMA Sunny Boy inverters, the AC disconnect at the meter, and the 2021 Tesla Backup Gateway and Powerwall 2" font-family="system-ui, sans-serif"><defs><marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2330"/></marker></defs><text x="30" y="26" font-size="15" fill="#1d2330" text-anchor="start" font-weight="600">Existing system as installed (2016 PV + 2021 Powerwall), reconstructed from the owner's manual and work order</text>
-<text x="30" y="46" font-size="12" fill="#5b6472" text-anchor="start">Solid = documented. Dashed = assumed or undocumented; verify on site or in the permit drawings.</text>
-<rect x="196" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="234" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="272" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="310" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="348" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="386" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="424" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="462" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="500" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="538" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="576" y="70" width="36" height="22" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>
-<rect x="614" y="70" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="652" y="70" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="690" y="70" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="196" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="234" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="272" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="310" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="348" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="386" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="424" y="94" width="36" height="22" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="462" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="500" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="538" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="576" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="614" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="652" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="690" y="94" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="196" y="118" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="234" y="118" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="272" y="118" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="310" y="118" width="36" height="22" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.2"/>
-<rect x="348" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<rect x="386" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<rect x="424" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<rect x="462" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<rect x="500" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<rect x="538" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<rect x="576" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<rect x="614" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<rect x="652" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<rect x="690" y="118" width="36" height="22" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.2"/>
-<text x="30" y="86" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">42 &#215; LG285N1C-G3</text>
-<text x="30" y="102" font-size="12" fill="#1d2330" text-anchor="start">11.97 kW DC</text>
-<text x="30" y="118" font-size="12" fill="#5b6472" text-anchor="start">3 rows &#215; 14,</text>
-<text x="30" y="134" font-size="12" fill="#5b6472" text-anchor="start">landscape</text>
-<text x="738" y="86" font-size="11" fill="#5b6472" text-anchor="start">Voc 39.0 V, Vmp 31.6 V</text>
-<text x="738" y="101" font-size="11" fill="#5b6472" text-anchor="start">Isc 9.68 A each</text>
-<text x="738" y="118" font-size="11" fill="#5b6472" text-anchor="start">Colors = string sizes;</text>
-<text x="738" y="133" font-size="11" fill="#5b6472" text-anchor="start">mapping to modules</text>
-<text x="738" y="148" font-size="11" fill="#5b6472" text-anchor="start">is unknown.</text>
-<polyline points="230,146 230,172 230,238" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
-<polyline points="320,146 320,172 320,238" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
-<polyline points="480,146 480,172 480,238" fill="none" stroke="#10b981" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
-<polyline points="600,146 600,172 600,238" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
-<text x="620" y="192" font-size="11" fill="#5b6472" text-anchor="start">4 DC home-run pairs (assumed: one per string).</text>
-<text x="620" y="207" font-size="11" fill="#5b6472" text-anchor="start">Route, length and wire size undocumented;</text>
-<text x="620" y="222" font-size="11" fill="#5b6472" text-anchor="start">likely buried conduit for a ground mount.</text>
-<rect x="40" y="242" width="300" height="104" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
-<text x="52" y="262" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">SMA #1: Sunny Boy SB5000TL-US-22 (2016)</text>
-<text x="52" y="280" font-size="11.5" fill="#1d2330" text-anchor="start">Input A: S1, 11 &#215; LG &#183; Input B: S2, 10 &#215; LG</text>
-<text x="52" y="297" font-size="11" fill="#5b6472" text-anchor="start">Voc at &#8722;14 &#176;C: 481 V / 437 V (limit 600 V)</text>
-<text x="52" y="312" font-size="11" fill="#5b6472" text-anchor="start">Vmp: about 300&#8211;350 V / 270&#8211;316 V</text>
-<text x="52" y="331" font-size="10.5" fill="#5b6472" text-anchor="start">Black dial = DC disconnect &#183; 5.0 kW AC, 22 A max</text>
-<rect x="370" y="242" width="300" height="104" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
-<text x="382" y="262" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">SMA #2: Sunny Boy SB5000TL-US-22 (2016)</text>
-<text x="382" y="280" font-size="11.5" fill="#1d2330" text-anchor="start">Input A: S3, 11 &#215; LG &#183; Input B: S4, 10 &#215; LG</text>
-<text x="382" y="297" font-size="11" fill="#5b6472" text-anchor="start">Same as SMA #1 (assumed)</text>
-<text x="382" y="312" font-size="11" fill="#5b6472" text-anchor="start">15 A per input; 1 string per input</text>
-<text x="382" y="331" font-size="10.5" fill="#5b6472" text-anchor="start">Black dial = DC disconnect &#183; 5.0 kW AC, 22 A max</text>
-<polyline points="190,346 190,384" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
-<polyline points="520,346 520,384" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
-<text x="196" y="370" font-size="10.5" fill="#5b6472" text-anchor="start">30 A 2-pole (assumed)</text>
-<text x="526" y="370" font-size="10.5" fill="#5b6472" text-anchor="start">30 A 2-pole (assumed)</text>
-<rect x="120" y="388" width="470" height="50" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
-<text x="355" y="408" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">PV AC disconnect "by your utility meter" (documented, manual p. 24)</text>
-<text x="355" y="426" font-size="11" fill="#5b6472" text-anchor="middle">2 &#215; 240 V inverter circuits combined; 10.0 kW AC; interconnected 2016</text>
-<rect x="690" y="242" width="160" height="48" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
-<text x="770" y="262" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Duke utility meter</text>
-<text x="770" y="279" font-size="10.5" fill="#5b6472" text-anchor="middle">net metering (legacy rider)</text>
-<rect x="690" y="330" width="160" height="108" rx="6" fill="#f1f2f4" stroke="#1d2330" stroke-width="1.3"/>
-<text x="770" y="352" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Tesla Backup Gateway</text>
-<text x="770" y="368" font-size="11" fill="#5b6472" text-anchor="middle">(2021)</text>
-<text x="702" y="392" font-size="11" fill="#1d2330" text-anchor="start">Grid side</text>
-<text x="702" y="428" font-size="11" fill="#1d2330" text-anchor="start">Backup side</text>
-<line x1="700" y1="404" x2="840" y2="404" stroke="#5b6472" stroke-width="1" stroke-dasharray="2 3"/>
-<polyline points="770,290 770,330" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
-<rect x="690" y="486" width="160" height="48" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
-<text x="770" y="506" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Tesla Powerwall 2</text>
-<text x="770" y="523" font-size="10.5" fill="#5b6472" text-anchor="middle">13.5 kWh, 5 kW (2021)</text>
-<polyline points="770,438 770,486" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
-<rect x="440" y="486" width="200" height="48" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
-<text x="540" y="506" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Main / backup loads panel</text>
-<text x="540" y="523" font-size="10.5" fill="#5b6472" text-anchor="middle">(configuration undocumented)</text>
-<polyline points="690,424 660,424 660,510 640,510" fill="none" stroke="#1d2330" stroke-width="1.4" marker-end="url(#arrE)"/>
-<polyline points="590,405 640,405 640,388 690,388" fill="none" stroke="#1d2330" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
-<polyline points="590,425 625,425 625,416 690,416" fill="none" stroke="#5b6472" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
-<text x="130" y="458" font-size="10.5" fill="#5b6472" text-anchor="start">Grid side or backup side of the Gateway: undocumented (it decides the 7.68 kW cap).</text>
-<text x="30" y="566" font-size="10.5" fill="#5b6472" text-anchor="start">Documented: 42 &#215; LG285 (11.97 kW DC); 2 &#215; SB5000TL-US-22; AC disconnect at the meter; 2021: 1 Powerwall 2, 1 Backup Gateway, 1 comms device.</text>
-<text x="30" y="582" font-size="10.5" fill="#5b6472" text-anchor="start">Inferred: 4 strings of 11/10. 14 in series would reach about 612 V at &#8722;14 &#176;C, over the SMA&#8217;s 600 V limit, and two strings in parallel exceed its 15 A input.</text>
-<text x="30" y="598" font-size="10.5" fill="#5b6472" text-anchor="start">Check on site: each SMA display shows the voltage of input A and input B. About 32 V per module at the operating point means 11 and 10 modules.</text></svg>
-  <figcaption>Existing system, for comparison with the proposed wiring below. The string sizes are inferred from the LG datasheet (Voc 39.0&nbsp;V, &minus;0.31&nbsp;%/&deg;C) and the SMA limits (600&nbsp;V, 15&nbsp;A per input): 42 modules on two inverters only fit as 11&nbsp;+&nbsp;10 per inverter, one string per input.</figcaption>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 1230" width="100%" role="img" aria-label="One-line schematic of the existing system: four strings of LG modules, a junction box, two SMA Sunny Boy inverters, a 125 amp load center, a 60 amp fused AC disconnect, the 200 amp service panel and the Duke meter, with the undocumented 2021 Tesla Gateway and Powerwall 2 shown dashed" font-family="system-ui, sans-serif">
+<text x="30" y="26" font-size="15" fill="#1d2330" text-anchor="start" font-weight="600">Existing system one-line: 11.97 kW DC, 10.0 kW AC, 240 V single-phase</text>
+<text x="30" y="46" font-size="12" fill="#5b6472" text-anchor="start">Circled letters match the schedule at the bottom. Solid = documented. Dashed = undocumented.</text>
+<text x="30" y="82" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">String 1</text>
+<text x="30" y="97" font-size="10.5" fill="#5b6472" text-anchor="start">11 in series, 3.135 kW</text>
+<polyline points="172,83 190,83" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<rect x="190" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="224,83 230,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="230" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="264,83 270,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="270" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="304,83 310,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="310" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="344,83 350,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="350" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="384,83 390,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="390" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="424,83 430,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="430" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="464,83 470,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="470" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="504,83 510,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="510" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="544,83 550,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="550" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="584,83 590,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="590" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="624,83 776,83 776,262" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<polyline points="207,96 207,103 768,103 768,262" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<text x="30" y="126" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">String 2</text>
+<text x="30" y="141" font-size="10.5" fill="#5b6472" text-anchor="start">10 in series, 2.850 kW</text>
+<polyline points="172,127 190,127" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<rect x="190" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="224,127 230,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="230" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="264,127 270,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="270" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="304,127 310,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="310" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="344,127 350,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="350" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="384,127 390,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="390" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="424,127 430,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="430" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="464,127 470,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="470" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="504,127 510,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="510" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="544,127 550,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="550" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="584,127 746,127 746,262" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<polyline points="207,140 207,147 738,147 738,262" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<text x="30" y="170" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">String 3</text>
+<text x="30" y="185" font-size="10.5" fill="#5b6472" text-anchor="start">11 in series, 3.135 kW</text>
+<polyline points="172,171 190,171" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<rect x="190" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="224,171 230,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="230" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="264,171 270,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="270" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="304,171 310,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="310" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="344,171 350,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="350" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="384,171 390,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="390" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="424,171 430,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="430" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="464,171 470,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="470" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="504,171 510,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="510" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="544,171 550,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="550" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="584,171 590,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="590" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="624,171 716,171 716,262" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<polyline points="207,184 207,191 708,191 708,262" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<text x="30" y="214" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">String 4</text>
+<text x="30" y="229" font-size="10.5" fill="#5b6472" text-anchor="start">10 in series, 2.850 kW</text>
+<polyline points="172,215 190,215" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<rect x="190" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="224,215 230,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="230" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="264,215 270,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="270" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="304,215 310,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="310" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="344,215 350,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="350" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="384,215 390,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="390" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="424,215 430,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="430" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="464,215 470,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="470" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="504,215 510,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="510" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="544,215 550,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="550" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="584,215 686,215 686,262" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<polyline points="207,228 207,235 678,235 678,262" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<text x="660" y="77" font-size="10" fill="#5b6472" text-anchor="middle">+ / &#8722;</text>
+<polyline points="227,64 227,83" fill="none" stroke="#1d2330" stroke-width="0.8" stroke-dasharray="2 2"/>
+<circle cx="227" cy="60" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="227" y="64" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">A</text>
+<polyline points="172,83 172,283 600,283" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<circle cx="400" cy="283" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="400" y="287" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">B</text>
+<circle cx="797" cy="236" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="797" y="240" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">C</text>
+<polyline points="787,236 678,236" fill="none" stroke="#1d2330" stroke-width="0.8" stroke-dasharray="2 2"/>
+<rect x="600" y="262" width="200" height="44" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="700" y="280" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Junction box at the array</text>
+<text x="700" y="296" font-size="10.5" fill="#5b6472" text-anchor="middle">SolaDeck 0786, terminal block</text>
+<polyline points="700,306 700,342 170,342 170,376" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<polyline points="460,342 460,376" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="700" cy="325" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="700" y="329" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">D</text>
+<circle cx="315" cy="342" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="315" y="346" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">E</text>
+<text x="716" y="329" font-size="10.5" fill="#5b6472" text-anchor="start">all 4 circuits in one conduit</text>
+<rect x="40" y="376" width="260" height="104" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="52" y="395" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">Inverter 1: SMA SB5000TL-US-22</text>
+<text x="52" y="413" font-size="11" fill="#1d2330" text-anchor="start">Strings 1 and 2 (11 + 10)</text>
+<text x="52" y="429" font-size="11" fill="#5b6472" text-anchor="start">One string per input, 15 A limit each</text>
+<text x="52" y="445" font-size="11" fill="#5b6472" text-anchor="start">5.0 kW, 22 A AC, 600 V DC maximum</text>
+<text x="52" y="461" font-size="11" fill="#5b6472" text-anchor="start">Built-in DC disconnect</text>
+<text x="52" y="474" font-size="10" fill="#5b6472" text-anchor="start">Arc-fault protection (UL 1699B)</text>
+<polyline points="130,480 130,584" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="130" cy="532" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="130" y="536" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">G</text>
+<polyline points="245,480 245,516" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="245" cy="499" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="245" y="503" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">F</text>
+<rect x="190" y="516" width="110" height="36" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="245" y="531" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">Backup outlet</text>
+<text x="245" y="545" font-size="10" fill="#5b6472" text-anchor="middle">120 V, daytime only</text>
+<rect x="330" y="376" width="260" height="104" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="342" y="395" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">Inverter 2: SMA SB5000TL-US-22</text>
+<text x="342" y="413" font-size="11" fill="#1d2330" text-anchor="start">Strings 3 and 4 (11 + 10)</text>
+<text x="342" y="429" font-size="11" fill="#5b6472" text-anchor="start">One string per input, 15 A limit each</text>
+<text x="342" y="445" font-size="11" fill="#5b6472" text-anchor="start">5.0 kW, 22 A AC, 600 V DC maximum</text>
+<text x="342" y="461" font-size="11" fill="#5b6472" text-anchor="start">Built-in DC disconnect</text>
+<text x="342" y="474" font-size="10" fill="#5b6472" text-anchor="start">Arc-fault protection (UL 1699B)</text>
+<polyline points="420,480 420,584" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="420" cy="532" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="420" y="536" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">G</text>
+<polyline points="535,480 535,516" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="535" cy="499" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="535" y="503" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">F</text>
+<rect x="480" y="516" width="110" height="36" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="535" y="531" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">Backup outlet</text>
+<text x="535" y="545" font-size="10" fill="#5b6472" text-anchor="middle">120 V, daytime only</text>
+<rect x="40" y="584" width="550" height="62" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="275" y="610" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">PV load center: 125 A, main-lug</text>
+<text x="52" y="636" font-size="10.5" fill="#5b6472" text-anchor="start">Both outputs combine here: 44 A. One 2-pole breaker per inverter.</text>
+<rect x="96" y="594" width="68" height="24" rx="5" fill="#f1f2f4" stroke="#1d2330" stroke-width="1.4"/>
+<text x="130" y="610" font-size="10.5" fill="#1d2330" text-anchor="middle">30 A max</text>
+<rect x="386" y="594" width="68" height="24" rx="5" fill="#f1f2f4" stroke="#1d2330" stroke-width="1.4"/>
+<text x="420" y="610" font-size="10.5" fill="#1d2330" text-anchor="middle">30 A max</text>
+<polyline points="300,646 300,678" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="300" cy="662" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="300" y="666" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">H</text>
+<rect x="40" y="678" width="550" height="46" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="52" y="697" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">AC disconnect: 2-pole with 60 A fuses, outdoor (NEMA 3R)</text>
+<text x="52" y="714" font-size="10.5" fill="#5b6472" text-anchor="start">Load: 44 A &#215; 1.25 = 55 A, so no room for another inverter</text>
+<polyline points="300,724 300,758" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="300" cy="741" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="300" y="745" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">I</text>
+<rect x="40" y="758" width="550" height="62" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="52" y="777" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">Service panel: 200 A main breaker (existing)</text>
+<text x="52" y="794" font-size="10.5" fill="#5b6472" text-anchor="start">PV joined by listed wire taps, not by a breaker</text>
+<text x="52" y="810" font-size="10.5" fill="#c2410c" text-anchor="start">Side of the main breaker: not stated</text>
+<polyline points="590,789 688,789" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="616" cy="789" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="616" y="793" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">J</text>
+<circle cx="710" cy="789" r="22" fill="#ffffff" stroke="#1d2330" stroke-width="1.5"/>
+<text x="710" y="794" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">kWh</text>
+<polyline points="732,789 780,789" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<text x="786" y="786" font-size="11.5" fill="#1d2330" text-anchor="start" font-weight="600">Duke Energy</text>
+<text x="786" y="801" font-size="11" fill="#5b6472" text-anchor="start">grid</text>
+<text x="710" y="828" font-size="10.5" fill="#5b6472" text-anchor="middle">Bidirectional meter</text>
+<polyline points="110,820 110,842" fill="none" stroke="#047857" stroke-width="1.6"/>
+<polyline points="96,842 124,842" fill="none" stroke="#047857" stroke-width="2"/>
+<polyline points="101,847 119,847" fill="none" stroke="#047857" stroke-width="2"/>
+<polyline points="106,852 114,852" fill="none" stroke="#047857" stroke-width="2"/>
+<text x="134" y="848" font-size="11" fill="#5b6472" text-anchor="start">Existing grounding system</text>
+<rect x="630" y="392" width="220" height="240" rx="5" fill="none" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="740" y="411" font-size="11" fill="#c2410c" text-anchor="middle" font-weight="600">Added 2021, no wiring diagram</text>
+<rect x="650" y="424" width="180" height="48" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="740" y="444" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Tesla Powerwall 2</text>
+<text x="740" y="461" font-size="10.5" fill="#5b6472" text-anchor="middle">13.5 kWh, 5 kW</text>
+<polyline points="740,472 740,506" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="650" y="506" width="180" height="48" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="740" y="526" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Tesla Backup Gateway</text>
+<text x="740" y="543" font-size="10.5" fill="#5b6472" text-anchor="middle">model to be read from label</text>
+<text x="740" y="580" font-size="10.5" fill="#c2410c" text-anchor="middle">Position unknown: ahead of the</text>
+<text x="740" y="595" font-size="10.5" fill="#c2410c" text-anchor="middle">service panel, or feeding a</text>
+<text x="740" y="610" font-size="10.5" fill="#c2410c" text-anchor="middle">separate backup panel</text>
+<polyline points="660,632 660,789" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="670" y="712" font-size="10.5" fill="#c2410c" text-anchor="start">connects near here</text>
+<text x="30" y="890" font-size="12.5" fill="#1d2330" text-anchor="start" font-weight="600">Conductor schedule (all copper)</text>
+<text x="30" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Run</text>
+<text x="62" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">From &#8594; to</text>
+<text x="330" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Conductors</text>
+<text x="520" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Ground</text>
+<text x="680" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Conduit</text>
+<polyline points="30,916 850,916" fill="none" stroke="#5b6472" stroke-width="1"/>
+<text x="30" y="929" font-size="11" fill="#1d2330" text-anchor="start">A</text>
+<text x="62" y="929" font-size="11" fill="#1d2330" text-anchor="start">Module to module</text>
+<text x="330" y="929" font-size="11" fill="#1d2330" text-anchor="start">Factory leads</text>
+<text x="520" y="929" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="680" y="929" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="30" y="948" font-size="11" fill="#1d2330" text-anchor="start">B</text>
+<text x="62" y="948" font-size="11" fill="#1d2330" text-anchor="start">Array ground to junction box</text>
+<text x="330" y="948" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="520" y="948" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #6 bare</text>
+<text x="680" y="948" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="30" y="967" font-size="11" fill="#1d2330" text-anchor="start">C</text>
+<text x="62" y="967" font-size="11" fill="#1d2330" text-anchor="start">Each string to junction box</text>
+<text x="330" y="967" font-size="11" fill="#1d2330" text-anchor="start">2 &#215; #10 PV wire</text>
+<text x="520" y="967" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="680" y="967" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="30" y="986" font-size="11" fill="#1d2330" text-anchor="start">D</text>
+<text x="62" y="986" font-size="11" fill="#1d2330" text-anchor="start">Junction box to inverter area</text>
+<text x="330" y="986" font-size="11" fill="#1d2330" text-anchor="start">8 &#215; #10 THWN-2</text>
+<text x="520" y="986" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #8 THWN-2</text>
+<text x="680" y="986" font-size="11" fill="#1d2330" text-anchor="start">3/4 in EMT</text>
+<text x="30" y="1005" font-size="11" fill="#1d2330" text-anchor="start">E</text>
+<text x="62" y="1005" font-size="11" fill="#1d2330" text-anchor="start">To each inverter (DC)</text>
+<text x="330" y="1005" font-size="11" fill="#1d2330" text-anchor="start">4 &#215; #10 THWN-2</text>
+<text x="520" y="1005" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #8 THWN-2</text>
+<text x="680" y="1005" font-size="11" fill="#1d2330" text-anchor="start">3/4 in EMT</text>
+<text x="30" y="1024" font-size="11" fill="#1d2330" text-anchor="start">F</text>
+<text x="62" y="1024" font-size="11" fill="#1d2330" text-anchor="start">Inverter to backup outlet</text>
+<text x="330" y="1024" font-size="11" fill="#1d2330" text-anchor="start">4 &#215; #14 THWN-2</text>
+<text x="520" y="1024" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #14 THWN-2</text>
+<text x="680" y="1024" font-size="11" fill="#1d2330" text-anchor="start">3/4 in liquid-tight</text>
+<text x="30" y="1043" font-size="11" fill="#1d2330" text-anchor="start">G</text>
+<text x="62" y="1043" font-size="11" fill="#1d2330" text-anchor="start">Inverter to load center</text>
+<text x="330" y="1043" font-size="11" fill="#1d2330" text-anchor="start">3 &#215; #10 THWN-2</text>
+<text x="520" y="1043" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #10 THWN-2</text>
+<text x="680" y="1043" font-size="11" fill="#1d2330" text-anchor="start">3/4 in EMT</text>
+<text x="30" y="1062" font-size="11" fill="#1d2330" text-anchor="start">H</text>
+<text x="62" y="1062" font-size="11" fill="#1d2330" text-anchor="start">Load center to AC disconnect</text>
+<text x="330" y="1062" font-size="11" fill="#1d2330" text-anchor="start">3 &#215; #6 THWN-2</text>
+<text x="520" y="1062" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #10 THWN-2</text>
+<text x="680" y="1062" font-size="11" fill="#1d2330" text-anchor="start">3/4 in EMT</text>
+<text x="30" y="1081" font-size="11" fill="#1d2330" text-anchor="start">I</text>
+<text x="62" y="1081" font-size="11" fill="#1d2330" text-anchor="start">AC disconnect to service panel</text>
+<text x="330" y="1081" font-size="11" fill="#1d2330" text-anchor="start">3 &#215; #6 THWN-2</text>
+<text x="520" y="1081" font-size="11" fill="#1d2330" text-anchor="start">none listed</text>
+<text x="680" y="1081" font-size="11" fill="#1d2330" text-anchor="start">3/4 in PVC</text>
+<text x="30" y="1100" font-size="11" fill="#1d2330" text-anchor="start">J</text>
+<text x="62" y="1100" font-size="11" fill="#1d2330" text-anchor="start">Service panel to meter</text>
+<text x="330" y="1100" font-size="11" fill="#1d2330" text-anchor="start">Existing</text>
+<text x="520" y="1100" font-size="11" fill="#1d2330" text-anchor="start">Existing</text>
+<text x="680" y="1100" font-size="11" fill="#1d2330" text-anchor="start">Existing</text>
+<text x="30" y="1134" font-size="12.5" fill="#1d2330" text-anchor="start" font-weight="600">String ratings (LG285N1C-G3)</text>
+<text x="30" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">String</text>
+<text x="180" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Operating point</text>
+<text x="330" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Maximum at &#8722;7.3 &#176;C</text>
+<text x="520" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Maximum current</text>
+<text x="680" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Power</text>
+<polyline points="30,1160 850,1160" fill="none" stroke="#5b6472" stroke-width="1"/>
+<text x="30" y="1173" font-size="11" fill="#1d2330" text-anchor="start">11 modules</text>
+<text x="180" y="1173" font-size="11" fill="#1d2330" text-anchor="start">347.6 V, 9.09 A</text>
+<text x="330" y="1173" font-size="11" fill="#1d2330" text-anchor="start">472 V</text>
+<text x="520" y="1173" font-size="11" fill="#1d2330" text-anchor="start">12.10 A</text>
+<text x="680" y="1173" font-size="11" fill="#1d2330" text-anchor="start">3,135 W</text>
+<text x="30" y="1192" font-size="11" fill="#1d2330" text-anchor="start">10 modules</text>
+<text x="180" y="1192" font-size="11" fill="#1d2330" text-anchor="start">316.0 V, 9.09 A</text>
+<text x="330" y="1192" font-size="11" fill="#1d2330" text-anchor="start">429 V</text>
+<text x="520" y="1192" font-size="11" fill="#1d2330" text-anchor="start">12.10 A</text>
+<text x="680" y="1192" font-size="11" fill="#1d2330" text-anchor="start">2,850 W</text>
+<text x="30" y="1216" font-size="10.5" fill="#5b6472" text-anchor="start">String-to-inverter pairing follows from the DC disconnect label (two strings, 472 V, 18.18 A). Not a stamped design; verify on site.</text>
+</svg>
+  <figcaption>Existing system, for comparison with the proposed wiring below. Redrawn from the installer's 2015 diagram (sheets PV1.0 and PV1.1); owner details are left out. The four strings are drawn electrically, because the diagram does not show which modules in the 3 &times; 14 array belong to each. <a href="figures/schematic_existing.svg">Open the drawing on its own</a>.</figcaption>
 </figure>
+<p><strong>What the diagram settles for the retrofit:</strong></p>
+<ul>
+  <li><strong>The DC wiring in the conduit can probably stay.</strong> All four circuits are 10&nbsp;AWG copper. Each LONGi string needs 18.9&nbsp;A of derated ampacity (20.4&nbsp;A with 8% rear-side gain) against about 25.5&nbsp;A available with eight conductors sharing one conduit at 40&nbsp;&deg;C. The conduit is 96% of its allowed fill, so it holds the four circuits that options A, B, E and P need and no fifth.</li>
+  <li><strong>The existing AC feeder is full.</strong> The 60&nbsp;A fuses and 6&nbsp;AWG wire suit the two Sunny Boys (44&nbsp;A &times; 1.25 = 55&nbsp;A) and nothing more. In option A the Tesla inverter needs its own circuit, as already planned. Option B at full power needs 80&nbsp;A, so it cannot reuse this feeder.</li>
+  <li><strong>The PV joins by taps, not a breaker.</strong> A 200&nbsp;A panel with a 200&nbsp;A main normally allows only a 40&nbsp;A solar breaker, so the taps are probably ahead of the main breaker. The diagram does not say so.</li>
+</ul>
 <p><strong>What has to change (option A; option B noted where it differs):</strong></p>
 <div style="overflow-x:auto">
 <table class="cmp">
   <tr><th>Item</th><th>Today</th><th>After the retrofit (option A)</th><th>Work</th></tr>
   <tr><td>Modules</td><td>42 &times; LG285, 11.97&nbsp;kW DC</td><td>30 &times; LONGi Hi-MO X10 650&nbsp;W, 19.5&nbsp;kW DC</td><td>Remove and replace. Keep the LG labels and serial numbers for the warranty claim.</td></tr>
   <tr><td>Rails</td><td>About 3.04&nbsp;m module stack</td><td>3.44&nbsp;m module stack</td><td>New 140-in rails, re-spaced to LONGi's clamp zones (<a href="#rails">Rails</a>).</td></tr>
-  <tr><td>Strings</td><td>4 strings (11, 10, 11, 10), one per SMA input (inferred)</td><td>4 strings: S1 and S2 (8 each) on input A of each SMA; S3 and S4 (7 each) on the Tesla Solar Inverter's jumpered MPPT pairs</td><td>Re-terminate. SMA input B is left unused. Option B: all four strings go to two Tesla Solar Inverters.</td></tr>
-  <tr><td>DC home runs</td><td>4 pairs (assumed), size and route undocumented</td><td>4 pairs: 2 to the SMAs, 2 to the Tesla Solar Inverter</td><td>Reuse if they are 10&nbsp;AWG and land near the new inverter. LONGi strings need about 23.7&nbsp;A of ampacity (15.14&nbsp;A &times; 1.25 &times; 1.25), against about 15.1&nbsp;A for the LG strings, so 12&nbsp;AWG runs would need replacing. Test insulation resistance before reuse.</td></tr>
+  <tr><td>Strings</td><td>4 strings (11, 10, 11, 10), one per SMA input</td><td>4 strings: S1 and S2 (8 each) on input A of each SMA; S3 and S4 (7 each) on the Tesla Solar Inverter's jumpered MPPT pairs</td><td>Re-terminate. SMA input B is left unused. Option B: all four strings go to two Tesla Solar Inverters.</td></tr>
+  <tr><td>DC home runs</td><td>4 circuits of 10&nbsp;AWG: PV wire to a junction box at the array, then one 3/4&nbsp;in conduit to the inverters</td><td>Same 4 circuits: 2 to the SMAs, 2 to the Tesla Solar Inverter</td><td>Reuse. Test insulation resistance first, and check that the junction box terminal block is rated for the higher current (Isc 15.14&nbsp;A against 9.68&nbsp;A). Extend the two Tesla circuits if that inverter is mounted elsewhere.</td></tr>
   <tr><td>SMA inverters</td><td>2 &times; SB5000TL-US-22, out of warranty since early 2026</td><td>Kept, 8 modules each (5.2&nbsp;kW DC, 468&nbsp;V cold Voc)</td><td>Check the event logs and firmware. Option B removes them.</td></tr>
   <tr><td>New inverter</td><td>&mdash;</td><td>Tesla Solar Inverter 7.6 (backup side)</td><td>Mount near the Gateway or the array. Option B: two units.</td></tr>
-  <tr><td>AC circuits</td><td>2 inverter circuits to the AC disconnect at the meter</td><td>Same two circuits, plus a new 40&nbsp;A 2-pole breaker on the Gateway backup side</td><td>Confirm the SMAs land on the grid side. If they are on the backup side today, move them (7.68&nbsp;kW cap).</td></tr>
+  <tr><td>AC circuits</td><td>2 inverter circuits to a 125&nbsp;A load center, then a 60&nbsp;A fused disconnect, then taps in the 200&nbsp;A service panel</td><td>Same feeder for the SMAs, plus a separate new 40&nbsp;A 2-pole breaker on the Gateway backup side</td><td>Confirm the SMAs land on the grid side. If they are on the backup side today, move them (7.68&nbsp;kW cap).</td></tr>
   <tr><td>Gateway</td><td>Backup Gateway (2021)</td><td>Must be a Backup Gateway&nbsp;2 to work with the Tesla Solar Inverter</td><td>Read the part number on the label (1232100 or 1152100).</td></tr>
-  <tr><td>Paperwork</td><td>9.576&nbsp;kW AC interconnection (2016)</td><td>17.6&nbsp;kW AC nameplate (15.2&nbsp;kW for option B)</td><td>New permit, updated placards and labels, and a Duke interconnection application (see the rider deadline above).</td></tr>
+  <tr><td>Paperwork</td><td>Interconnection approved in 2016 for 10&nbsp;kW AC maximum export</td><td>17.6&nbsp;kW AC nameplate (15.2&nbsp;kW for option B)</td><td>New permit, updated placards and labels, and a Duke interconnection request for the larger system (see the rider note above). Duke may end the agreement if the system produces nothing for 12 months in a row, so do not leave the array offline that long.</td></tr>
 </table>
 </div>
 
@@ -480,7 +664,7 @@
 <text x="642.2" y="212.0" font-size="10" fill="#5b6472" text-anchor="middle">8</text>
 <text x="723.8" y="212.0" font-size="10" fill="#5b6472" text-anchor="middle">9</text>
 <text x="805.5" y="212.0" font-size="10" fill="#5b6472" text-anchor="middle">10</text>
-<text x="30" y="227.028" font-size="11" fill="#5b6472">Home runs: 4 strings &#215; (+/&#8722;) 10 AWG PV wire in conduit or trench to the inverters; run length unknown, so check voltage drop.</text>
+<text x="30" y="227.028" font-size="11" fill="#5b6472">Home runs: reuse the 4 existing 10 AWG circuits (one 3/4 in conduit) after testing; extend S3 and S4 if the Tesla inverter is mounted elsewhere.</text>
 <text x="30" y="242.028" font-size="11" fill="#5b6472">No module-level rapid-shutdown devices on a freestanding ground mount (confirm with the AHJ).</text>
 <rect x="40" y="273.028" width="230" height="118" rx="6" fill="#ffffff" stroke="#1d2330" stroke-width="1.5"/>
 <text x="50" y="293.028" font-size="12.5" font-weight="700" fill="#1d2330">SMA #1 SB5000TL-US-22</text>
@@ -505,8 +689,8 @@
 <path d="M560.5,185.7 L560.5,211.028 M560.5,247.028 L560.5,257.028 L570,257.028 L570,273.028" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr)"/>
 <path d="M805.5,107.3 L805.5,211.028 M805.5,247.028 L805.5,251.02800000000002 L680,251.02800000000002 L680,273.028" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr)"/>
 <rect x="40" y="441.028" width="455" height="62" rx="6" fill="#f1f2f4" stroke="#1d2330"/>
-<text x="52" y="463.028" font-size="12.5" font-weight="700" fill="#1d2330">PV AC combiner (grid side): 2 &#215; 30 A 2-pole breakers</text>
-<text x="52" y="483.028" font-size="11" fill="#1d2330">&#8594; to Tesla Backup Gateway, GRID (non-backup) side &#183; 10.0 kW AC</text>
+<text x="52" y="463.028" font-size="12.5" font-weight="700" fill="#1d2330">Existing PV load center (125 A) and 60 A fused disconnect</text>
+<text x="52" y="483.028" font-size="11" fill="#1d2330">2 &#215; 30 A 2-pole breakers &#8594; Gateway GRID (non-backup) side &#183; 10.0 kW AC</text>
 <rect x="540" y="441.028" width="300" height="62" rx="6" fill="#ecfdf5" stroke="#047857"/>
 <text x="552" y="463.028" font-size="12.5" font-weight="700" fill="#047857">40 A 2-pole breaker (backup side)</text>
 <text x="552" y="483.028" font-size="11" fill="#1d2330">&#8594; to Gateway BACKUP side &#183; 7.6 kW AC</text>
@@ -552,6 +736,9 @@
   </svg>
   <figcaption>Monte Carlo estimates (N = 100,000, seed 27514) from <code>analysis/retrofit_calcs.R</code>, section v5. The model includes uncertainty in specific yield, LG degradation, bifacial rear gain, temperature gain and clipping.</figcaption>
 </figure>
+<div class="callout">
+  <strong>The 2015 paperwork gives two production estimates.</strong> The state filing says 14,171&nbsp;kWh/yr and the Duke application says 17,698, which is 25% higher. This page uses the lower one. With the higher one, option A would make about 30,570&nbsp;kWh/yr (90%: 27,470&ndash;33,690) instead of 24,480, and today's array about 16,430 instead of 13,160. The ranking of the options does not change, and cost per first-year kWh falls by about 20% for all of them. The production history in the Tesla app shows which estimate is closer (section v13 of the R model).
+</div>
 
 <h3 id="costs">Cost estimates (30 modules, hardware plus install)</h3>
 <p>Each line item is a planning range drawn as a uniform distribution, and the totals come from a Monte Carlo run (N&nbsp;=&nbsp;100,000; <code>analysis/retrofit_calcs.R</code>, section v7). Values are medians with 90% intervals, in US dollars.</p>
@@ -689,7 +876,7 @@
 <table>
   <tr><th>Item</th><th class="num">Quoted</th><th>Reference</th><th>Note</th></tr>
   <tr><td>36 Q.CELLS 410&nbsp;W modules</td><td class="num">$13,569</td><td>US-made Q.CELLS retail roughly $0.66&ndash;0.98/W</td><td>$377 each ($0.92/W): top of the range</td></tr>
-  <tr><td>2 Tesla Solar Inverters 7.6&nbsp;kW</td><td class="num">$5,516</td><td>Retail listings $1,437&ndash;2,300 each</td><td>$2,758 each, 20&ndash;92% above retail. The reason for the derate to 5.7&nbsp;kW isn't stated</td></tr>
+  <tr><td>2 Tesla Solar Inverters 7.6&nbsp;kW</td><td class="num">$5,516</td><td>Retail listings $1,437&ndash;2,300 each</td><td>$2,758 each, 20&ndash;92% above retail. The likely reason for the 5.7&nbsp;kW setting: two inverters at 24&nbsp;A need exactly the existing 60&nbsp;A feeder, while two at 7.6&nbsp;kW need 80&nbsp;A. Tesla offers <a href="https://energylibrary.tesla.com/docs/Public/Solar/Inverter/InstallManual/en-us/GUID-F4AE4F3D-4786-4692-B32C-78805363ACDD.html">this setting to avoid electrical upgrades</a>. Ask the installer to confirm</td></tr>
   <tr><td>Labor (remove 42, install 36, inverters, testing)</td><td class="num">$8,309</td><td>&mdash;</td><td>Includes inverter installation</td></tr>
   <tr><td>96 module clamps, 24 end sleeves</td><td class="num">$475</td><td>About $4.80 per clamp</td><td>IronRidge-type parts, which confirms the racking family</td></tr>
   <tr><td>Balance of system</td><td class="num">$200</td><td>&mdash;</td><td>No rails listed (see the racking row above)</td></tr>
@@ -701,15 +888,15 @@
 <h2 id="warranty">Warranty status (December 2026)</h2>
 <table>
   <tr><th>Warranty</th><th>Term</th><th>Status</th></tr>
-  <tr><td>LG module power output</td><td>25 years</td><td><strong>Active, to about 2041.</strong> After about 11 years the guaranteed floor is roughly 90&ndash;92% of 285&nbsp;W (about 257&ndash;262&nbsp;W per module, measured at standard test conditions). That is why each panel has to be tested. Since leaving the solar business in 2022, LG has generally settled such claims in cash or with compatible replacement modules.</td></tr>
-  <tr><td>LG module product (defects)</td><td>10 or 12 years</td><td><strong>Depends on the model.</strong> The manual lists both "LG 285 S1C-G4" and a LG285N1C-G3 datasheet. LG gave N1C-G3 modules sold through late 2015 a 10-year warranty, which ended in early 2026; later terms give 12 years, which would run to about 2028. The serial-number labels settle it.</td></tr>
+  <tr><td>LG module power output</td><td>25 years</td><td><strong>Active, to about 2041.</strong> After about 11 years the guaranteed floor is 90.0% of 285&nbsp;W (256.5&nbsp;W per module at standard test conditions). The datasheet guarantees 97% in year 1, then 0.7 points less each year. That is why each panel has to be tested. Since leaving the solar business in 2022, LG has generally settled such claims in cash or with compatible replacement modules.</td></tr>
+  <tr><td>LG module product (defects)</td><td>10 years</td><td><strong>Very likely expired in early 2026.</strong> The one-line diagram, the Duke application and the datasheet all name the LG285N1C-G3, which carries a 10-year product warranty. Only a heading in the owner's manual says "S1C-G4". Check one serial-number label before giving up on this claim.</td></tr>
   <tr><td>SMA inverters</td><td>10 years</td><td>Expired in early 2026</td></tr>
   <tr><td>Installer workmanship</td><td>5 years</td><td>The 2016 installation's coverage lapsed in 2021. The 2021 Powerwall installation's coverage ends around the end of 2026, so raise any fault linked to that work in writing now.</td></tr>
 </table>
 
 <h2 id="diagnose">Diagnose before replacing</h2>
 <ul>
-  <li><strong>Use the data you already have.</strong> The Tesla app shows yearly solar production since 2021; compare it with the original projection of 14,171&nbsp;kWh/yr. Each SMA display shows daily yield and DC voltage and current for each input. One low inverter or input means a string or home-run problem; uniformly low output means the modules or the irradiance.</li>
+  <li><strong>Use the data you already have.</strong> The Tesla app shows yearly solar production since 2021; compare it with the two 2015 projections, 14,171 and 17,698&nbsp;kWh/yr. Allowing for age, a healthy array should make about 13,160 or 16,430. Each SMA display shows daily yield and DC voltage and current for each input. One low inverter or input means a string or home-run problem; uniformly low output means the modules or the irradiance.</li>
   <li><strong>Rule out shading and soiling.</strong> Low current with normal voltage is exactly what they produce, and the trees around the array have grown for 10 years.</li>
   <li><strong>Check the wiring.</strong> A damaged underground run usually shows as a voltage drop under load, or as a ground-fault or insulation alarm on the SMA, rather than as low current.</li>
   <li><strong>Test strings first.</strong> An I-V curve trace of each string finds the weak strings in an hour or two. Per-panel current testing can then focus on those panels, and the LG claim only needs documentation for the modules that fail.</li>
@@ -717,20 +904,28 @@
 
 <h2>Open items to verify</h2>
 <ol>
-  <li>Whether the SMAs currently land on the backup side of the Gateway; if so, the existing system may already exceed the 7.68&nbsp;kW cap.</li>
+  <li>Whether the SMAs currently land on the backup side of the Gateway; if so, the existing system may already exceed the 7.68&nbsp;kW cap. Follow the cable that leaves the 60&nbsp;A fused disconnect.</li>
+  <li>Whether an upgrade filed in 2027 stays on Rider NMB, and until when (in writing from Duke).</li>
+  <li>Actual yearly production since 2021, which settles the two 2015 estimates.</li>
+  <li>The current rating of the junction box terminal block, and the insulation resistance of the four DC circuits.</li>
   <li>Whether Duke counts the Powerwall's 5&nbsp;kW toward the 20&nbsp;kW inverter-process limit.</li>
   <li>Whether the Tesla app needs a separate solar meter to report production correctly with solar on both sides of the Gateway.</li>
   <li>That the local inspector treats the freestanding ground mount as exempt from rapid shutdown (NEC 690.12).</li>
-  <li>The site design low temperature (&minus;14&nbsp;&deg;C is assumed) used in the string-voltage check.</li>
+  <li>The site design low temperature (&minus;14&nbsp;&deg;C is assumed; the installer used &minus;7.3&nbsp;&deg;C, so this check is the stricter one).</li>
   <li>The actual dimensions and rail spacing of the existing racking, which decide 16&ndash;20 versus 27&ndash;30 LONGi modules, and a structural check for the higher weight and wind area.</li>
   <li>The north&ndash;south rail length, cross-pipe spacing and overhang, and LONGi clamp-zone limits, which decide 30 versus 27 modules and the rail option (see <a href="#rails">Lengthening the rails</a>); the rail pitch from the photo (~0.8&nbsp;m) is an estimate.</li>
-  <li>Which side of the Gateway each Sunny Boy is wired to today, and that the Gateway is a Backup Gateway&nbsp;2.</li>
+  <li>That the Gateway is a Backup Gateway&nbsp;2.</li>
   <li>For pallet-sourced modules: the exact part number, UL&nbsp;61730 listing, and whether the 2025 import paid IEEPA duties that could be refunded.</li>
   <li>US availability and pricing of the LR7-72HVD-650M, and whether a Tesla Solar Inverter can be bought and commissioned without a Tesla-certified installer.</li>
 </ol>
 
 <h2 id="sources">Sources</h2>
 <ul class="small">
+  <li>Owner's records, not published: installer's one-line diagram, Duke interconnection request and approval, state construction report, town inspection record, and the LG and SMA datasheets (2013&ndash;2016)</li>
+  <li><a href="https://www.duke-energy.com/home/products/renewable-energy/nc-solar-net-metering">Duke Energy, North Carolina Solar Net Metering Transition</a></li>
+  <li><a href="https://www.duke-energy.com/business/products/renewables/generate-your-own/utility-scale-interconnection">Duke Energy, interconnection FAQ (system size and grandfathering)</a></li>
+  <li><a href="https://publicstaff.nc.gov/public-staff-divisions/energy-division/electric-section/net-metering">NC Public Staff, Net Metering (15-year term)</a></li>
+  <li><a href="https://energylibrary.tesla.com/docs/Public/Solar/Inverter/InstallManual/en-us/GUID-F4AE4F3D-4786-4692-B32C-78805363ACDD.html">Tesla Solar Inverter, configurable maximum output</a></li>
   <li><a href="https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/General/Compatibility/en-us/Powerwall-Compatibility-Table-EN.pdf">Tesla, Powerwall Compatibility Table</a> (third-party PV per Powerwall in the backup circuit)</li>
   <li><a href="https://files.sma.de/downloads/SB-OffGrid-TI-US-en-23.pdf">SMA, Use of PV Inverters in Off-Grid and Backup Systems (Americas)</a></li>
   <li><a href="https://www.currentconnected.com/product/victron-multiplus-48v-3000va/">Victron MultiPlus-II 48/3000 120V listing (UL 1741 without SA/SB)</a></li>

@@ -533,3 +533,51 @@ print(round(ac * 0.13 * 8760))
 # Strings: 8 + 8 + (7 in parallel with 7). LONGi Voc 54.22 V -> 58.45 V at -14 C (section v5).
 cat(sprintf("Cold Voc: 8 in series %.0f V, 7 in series %.0f V (limit 550 V); parallel pair Imp %.1f A (30 A per jumpered pair)\n",
             8 * 58.45, 7 * 58.45, 2 * 14.49))
+
+## ---- v13: checks against the 2016 permit set (one-line diagram, interconnection request) ---
+# Documented as built: 42 x LG285N1C-G3 in 4 strings (2 x 10, 2 x 11); #10 PV wire to a junction box; then
+#   8 x #10 THWN-2 + #8 ground in one 3/4" EMT; each SMA on #10 to a 125 A main-lug load center;
+#   #6 THWN-2 through a 60 A fused disconnect to taps in the 200 A service panel. Tilt 30, azimuth 180.
+cat("\nv13. Checks against the 2016 permit set\n")
+
+# (a) String voltage at the designer's low temperature (-7.3 C) and at this model's -14 C
+vc <- function(voc, b, t) voc * (1 + b / 100 * (t - 25))
+print(round(rbind(
+  "LG, 11 in series"    = 11 * c(at_m7.3C = vc(39.0, -0.31, -7.3), at_m14C = vc(39.0, -0.31, -14)),
+  "LG, 10 in series"    = 10 * c(vc(39.0, -0.31, -7.3), vc(39.0, -0.31, -14)),
+  "LONGi, 8 in series"  =  8 * c(vc(lx$voc, lx$b_voc, -7.3), vc(lx$voc, lx$b_voc, -14)),
+  "LONGi, 7 in series"  =  7 * c(vc(lx$voc, lx$b_voc, -7.3), vc(lx$voc, lx$b_voc, -14))), 1))
+
+# (b) Reuse of the #10 DC conductors. NEC 310.16: #10 Cu = 40 A at 90 C, 35 A at 75 C.
+#     8 current-carrying conductors in one raceway: x 0.70; ambient 36-40 C: x 0.91.
+#     Test 1: 1.25 x Isc <= derated 90 C ampacity. Test 2: 1.25 x 1.25 x Isc <= 75 C terminal ampacity.
+amp90 <- 40 * 0.70 * 0.91
+for (g in c(0, 0.08)) { i <- lx$isc * (1 + g)
+  cat(sprintf("#10 DC conductor, rear gain %.0f%%: 1.25 x Isc = %.1f A vs %.1f A derated; 1.56 x Isc = %.1f A vs 35 A\n",
+              100 * g, 1.25 * i, amp90, 1.5625 * i)) }
+# Conduit fill (NEC ch. 9): 8 x #10 THWN-2 (0.0211 in2) + 1 x #8 (0.0366) in 3/4" EMT (40% = 0.213 in2)
+cat(sprintf("Conduit fill: %.3f in2 of 0.213 in2 allowed (%.0f%% of the allowance)\n",
+            8 * 0.0211 + 0.0366, 100 * (8 * 0.0211 + 0.0366) / 0.213))
+
+# (c) Existing AC feeder: 60 A fuses, #6 THWN-2. Continuous current x 1.25 must not exceed 60 A.
+ac_amps <- c("2 SMA (today; options A, E, K)" = 2 * 22, "2 Tesla SI at 7.6 kW (option B)" = 2 * 32,
+             "2 Tesla SI at 5.7 kW (installer Q2)" = 2 * 24, "2 SMA + Tesla SI 7.6 on one feeder" = 2 * 22 + 32)
+print(data.frame(continuous_A = ac_amps, min_fuse_A = ac_amps * 1.25, fits_60A = ac_amps * 1.25 <= 60))
+# 120% busbar rule, 200 A bus and 200 A main: largest breaker-connected PV source
+cat(sprintf("Largest PV breaker on a 200 A bus with a 200 A main: %.0f A\n", 1.2 * 200 - 200))
+
+# (d) The 2015 filings disagree on yield: 14,171 kWh/yr (state report, used above) and
+#     17,698 kWh/yr (Duke request). Every energy result scales with yield; ranking does not change.
+k <- 17698 / 14171
+cat(sprintf("Yield: %.0f vs %.0f kWh/kWp; ratio %.3f\n", 14171 / 11.97, 17698 / 11.97, k))
+hi <- list("LG today" = lg_kwh, A = optA, B = optB, E = optE, P = optP,
+           "Installer Q1" = optQ1, "Installer Q2" = optQ2)
+print(round(t(sapply(hi, function(x) c(q90(x), q90(k * x)))), -1))
+cat("Columns 1-3: base case (14,171). Columns 4-6: high case (17,698).\n")
+cat(sprintf("$ per first-year kWh, base / high: A %.2f / %.2f; B %.2f / %.2f; E %.2f / %.2f; Installer Q2 %.2f / %.2f\n",
+            median(totA / optA), median(totA / (k * optA)), median(totB / optB), median(totB / (k * optB)),
+            median(totE / optE), median(totE / (k * optE)), median(q2_total / optQ2), median(q2_total / (k * optQ2))))
+
+# (e) LG output warranty floor from the datasheet: 97% in year 1, then 0.7 points a year (80.2% at year 25)
+yr <- c(1, 11, 12, 25); fl <- 97 - 0.7 * (yr - 1)
+print(data.frame(year = yr, floor_pct = fl, floor_W = round(285 * fl / 100, 1)))

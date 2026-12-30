@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 1230" width="100%" role="img" aria-label="One-line schematic of the existing system: four strings of LG modules, a junction box, two SMA Sunny Boy inverters, a 125 amp load center, a 60 amp fused AC disconnect, the 200 amp service panel and the Duke meter, with the undocumented 2021 Tesla Gateway and Powerwall 2 shown dashed" font-family="system-ui, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><rect width="870" height="1230" fill="#ffffff"/>
+<text x="30" y="26" font-size="15" fill="#1d2330" text-anchor="start" font-weight="600">Existing system one-line: 11.97 kW DC, 10.0 kW AC, 240 V single-phase</text>
+<text x="30" y="46" font-size="12" fill="#5b6472" text-anchor="start">Circled letters match the schedule at the bottom. Solid = documented. Dashed = undocumented.</text>
+<text x="30" y="82" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">String 1</text>
+<text x="30" y="97" font-size="10.5" fill="#5b6472" text-anchor="start">11 in series, 3.135 kW</text>
+<polyline points="172,83 190,83" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<rect x="190" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="224,83 230,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="230" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="264,83 270,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="270" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="304,83 310,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="310" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="344,83 350,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="350" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="384,83 390,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="390" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="424,83 430,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="430" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="464,83 470,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="470" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="504,83 510,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="510" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="544,83 550,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="550" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="584,83 590,83" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="590" y="70" width="34" height="26" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.3"/>
+<polyline points="624,83 776,83 776,262" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<polyline points="207,96 207,103 768,103 768,262" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<text x="30" y="126" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">String 2</text>
+<text x="30" y="141" font-size="10.5" fill="#5b6472" text-anchor="start">10 in series, 2.850 kW</text>
+<polyline points="172,127 190,127" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<rect x="190" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="224,127 230,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="230" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="264,127 270,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="270" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="304,127 310,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="310" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="344,127 350,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="350" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="384,127 390,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="390" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="424,127 430,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="430" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="464,127 470,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="470" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="504,127 510,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="510" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="544,127 550,127" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="550" y="114" width="34" height="26" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="584,127 746,127 746,262" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<polyline points="207,140 207,147 738,147 738,262" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<text x="30" y="170" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">String 3</text>
+<text x="30" y="185" font-size="10.5" fill="#5b6472" text-anchor="start">11 in series, 3.135 kW</text>
+<polyline points="172,171 190,171" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<rect x="190" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="224,171 230,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="230" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="264,171 270,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="270" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="304,171 310,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="310" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="344,171 350,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="350" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="384,171 390,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="390" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="424,171 430,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="430" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="464,171 470,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="470" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="504,171 510,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="510" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="544,171 550,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="550" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="584,171 590,171" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<rect x="590" y="158" width="34" height="26" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.3"/>
+<polyline points="624,171 716,171 716,262" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<polyline points="207,184 207,191 708,191 708,262" fill="none" stroke="#10b981" stroke-width="1.8"/>
+<text x="30" y="214" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">String 4</text>
+<text x="30" y="229" font-size="10.5" fill="#5b6472" text-anchor="start">10 in series, 2.850 kW</text>
+<polyline points="172,215 190,215" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<rect x="190" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="224,215 230,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="230" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="264,215 270,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="270" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="304,215 310,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="310" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="344,215 350,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="350" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="384,215 390,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="390" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="424,215 430,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="430" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="464,215 470,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="470" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="504,215 510,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="510" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="544,215 550,215" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<rect x="550" y="202" width="34" height="26" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.3"/>
+<polyline points="584,215 686,215 686,262" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<polyline points="207,228 207,235 678,235 678,262" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+<text x="660" y="77" font-size="10" fill="#5b6472" text-anchor="middle">+ / &#8722;</text>
+<polyline points="227,64 227,83" fill="none" stroke="#1d2330" stroke-width="0.8" stroke-dasharray="2 2"/>
+<circle cx="227" cy="60" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="227" y="64" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">A</text>
+<polyline points="172,83 172,283 600,283" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="7 3 2 3"/>
+<circle cx="400" cy="283" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="400" y="287" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">B</text>
+<circle cx="797" cy="236" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="797" y="240" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">C</text>
+<polyline points="787,236 678,236" fill="none" stroke="#1d2330" stroke-width="0.8" stroke-dasharray="2 2"/>
+<rect x="600" y="262" width="200" height="44" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="700" y="280" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Junction box at the array</text>
+<text x="700" y="296" font-size="10.5" fill="#5b6472" text-anchor="middle">SolaDeck 0786, terminal block</text>
+<polyline points="700,306 700,342 170,342 170,376" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<polyline points="460,342 460,376" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="700" cy="325" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="700" y="329" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">D</text>
+<circle cx="315" cy="342" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="315" y="346" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">E</text>
+<text x="716" y="329" font-size="10.5" fill="#5b6472" text-anchor="start">all 4 circuits in one conduit</text>
+<rect x="40" y="376" width="260" height="104" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="52" y="395" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">Inverter 1: SMA SB5000TL-US-22</text>
+<text x="52" y="413" font-size="11" fill="#1d2330" text-anchor="start">Strings 1 and 2 (11 + 10)</text>
+<text x="52" y="429" font-size="11" fill="#5b6472" text-anchor="start">One string per input, 15 A limit each</text>
+<text x="52" y="445" font-size="11" fill="#5b6472" text-anchor="start">5.0 kW, 22 A AC, 600 V DC maximum</text>
+<text x="52" y="461" font-size="11" fill="#5b6472" text-anchor="start">Built-in DC disconnect</text>
+<text x="52" y="474" font-size="10" fill="#5b6472" text-anchor="start">Arc-fault protection (UL 1699B)</text>
+<polyline points="130,480 130,584" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="130" cy="532" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="130" y="536" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">G</text>
+<polyline points="245,480 245,516" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="245" cy="499" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="245" y="503" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">F</text>
+<rect x="190" y="516" width="110" height="36" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="245" y="531" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">Backup outlet</text>
+<text x="245" y="545" font-size="10" fill="#5b6472" text-anchor="middle">120 V, daytime only</text>
+<rect x="330" y="376" width="260" height="104" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="342" y="395" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">Inverter 2: SMA SB5000TL-US-22</text>
+<text x="342" y="413" font-size="11" fill="#1d2330" text-anchor="start">Strings 3 and 4 (11 + 10)</text>
+<text x="342" y="429" font-size="11" fill="#5b6472" text-anchor="start">One string per input, 15 A limit each</text>
+<text x="342" y="445" font-size="11" fill="#5b6472" text-anchor="start">5.0 kW, 22 A AC, 600 V DC maximum</text>
+<text x="342" y="461" font-size="11" fill="#5b6472" text-anchor="start">Built-in DC disconnect</text>
+<text x="342" y="474" font-size="10" fill="#5b6472" text-anchor="start">Arc-fault protection (UL 1699B)</text>
+<polyline points="420,480 420,584" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="420" cy="532" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="420" y="536" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">G</text>
+<polyline points="535,480 535,516" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="535" cy="499" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="535" y="503" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">F</text>
+<rect x="480" y="516" width="110" height="36" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="535" y="531" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">Backup outlet</text>
+<text x="535" y="545" font-size="10" fill="#5b6472" text-anchor="middle">120 V, daytime only</text>
+<rect x="40" y="584" width="550" height="62" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="275" y="610" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">PV load center: 125 A, main-lug</text>
+<text x="52" y="636" font-size="10.5" fill="#5b6472" text-anchor="start">Both outputs combine here: 44 A. One 2-pole breaker per inverter.</text>
+<rect x="96" y="594" width="68" height="24" rx="5" fill="#f1f2f4" stroke="#1d2330" stroke-width="1.4"/>
+<text x="130" y="610" font-size="10.5" fill="#1d2330" text-anchor="middle">30 A max</text>
+<rect x="386" y="594" width="68" height="24" rx="5" fill="#f1f2f4" stroke="#1d2330" stroke-width="1.4"/>
+<text x="420" y="610" font-size="10.5" fill="#1d2330" text-anchor="middle">30 A max</text>
+<polyline points="300,646 300,678" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="300" cy="662" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="300" y="666" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">H</text>
+<rect x="40" y="678" width="550" height="46" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="52" y="697" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">AC disconnect: 2-pole with 60 A fuses, outdoor (NEMA 3R)</text>
+<text x="52" y="714" font-size="10.5" fill="#5b6472" text-anchor="start">Load: 44 A &#215; 1.25 = 55 A, so no room for another inverter</text>
+<polyline points="300,724 300,758" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="300" cy="741" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="300" y="745" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">I</text>
+<rect x="40" y="758" width="550" height="62" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="52" y="777" font-size="12" fill="#1d2330" text-anchor="start" font-weight="600">Service panel: 200 A main breaker (existing)</text>
+<text x="52" y="794" font-size="10.5" fill="#5b6472" text-anchor="start">PV joined by listed wire taps, not by a breaker</text>
+<text x="52" y="810" font-size="10.5" fill="#c2410c" text-anchor="start">Side of the main breaker: not stated</text>
+<polyline points="590,789 688,789" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<circle cx="616" cy="789" r="10" fill="#ffffff" stroke="#1d2330" stroke-width="1.3"/>
+<text x="616" y="793" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">J</text>
+<circle cx="710" cy="789" r="22" fill="#ffffff" stroke="#1d2330" stroke-width="1.5"/>
+<text x="710" y="794" font-size="11" fill="#1d2330" text-anchor="middle" font-weight="600">kWh</text>
+<polyline points="732,789 780,789" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<text x="786" y="786" font-size="11.5" fill="#1d2330" text-anchor="start" font-weight="600">Duke Energy</text>
+<text x="786" y="801" font-size="11" fill="#5b6472" text-anchor="start">grid</text>
+<text x="710" y="828" font-size="10.5" fill="#5b6472" text-anchor="middle">Bidirectional meter</text>
+<polyline points="110,820 110,842" fill="none" stroke="#047857" stroke-width="1.6"/>
+<polyline points="96,842 124,842" fill="none" stroke="#047857" stroke-width="2"/>
+<polyline points="101,847 119,847" fill="none" stroke="#047857" stroke-width="2"/>
+<polyline points="106,852 114,852" fill="none" stroke="#047857" stroke-width="2"/>
+<text x="134" y="848" font-size="11" fill="#5b6472" text-anchor="start">Existing grounding system</text>
+<rect x="630" y="392" width="220" height="240" rx="5" fill="none" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="740" y="411" font-size="11" fill="#c2410c" text-anchor="middle" font-weight="600">Added 2021, no wiring diagram</text>
+<rect x="650" y="424" width="180" height="48" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="740" y="444" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Tesla Powerwall 2</text>
+<text x="740" y="461" font-size="10.5" fill="#5b6472" text-anchor="middle">13.5 kWh, 5 kW</text>
+<polyline points="740,472 740,506" fill="none" stroke="#1d2330" stroke-width="1.6"/>
+<rect x="650" y="506" width="180" height="48" rx="5" fill="#ffffff" stroke="#1d2330" stroke-width="1.4"/>
+<text x="740" y="526" font-size="12" fill="#1d2330" text-anchor="middle" font-weight="600">Tesla Backup Gateway</text>
+<text x="740" y="543" font-size="10.5" fill="#5b6472" text-anchor="middle">model to be read from label</text>
+<text x="740" y="580" font-size="10.5" fill="#c2410c" text-anchor="middle">Position unknown: ahead of the</text>
+<text x="740" y="595" font-size="10.5" fill="#c2410c" text-anchor="middle">service panel, or feeding a</text>
+<text x="740" y="610" font-size="10.5" fill="#c2410c" text-anchor="middle">separate backup panel</text>
+<polyline points="660,632 660,789" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="670" y="712" font-size="10.5" fill="#c2410c" text-anchor="start">connects near here</text>
+<text x="30" y="890" font-size="12.5" fill="#1d2330" text-anchor="start" font-weight="600">Conductor schedule (all copper)</text>
+<text x="30" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Run</text>
+<text x="62" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">From &#8594; to</text>
+<text x="330" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Conductors</text>
+<text x="520" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Ground</text>
+<text x="680" y="910" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Conduit</text>
+<polyline points="30,916 850,916" fill="none" stroke="#5b6472" stroke-width="1"/>
+<text x="30" y="929" font-size="11" fill="#1d2330" text-anchor="start">A</text>
+<text x="62" y="929" font-size="11" fill="#1d2330" text-anchor="start">Module to module</text>
+<text x="330" y="929" font-size="11" fill="#1d2330" text-anchor="start">Factory leads</text>
+<text x="520" y="929" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="680" y="929" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="30" y="948" font-size="11" fill="#1d2330" text-anchor="start">B</text>
+<text x="62" y="948" font-size="11" fill="#1d2330" text-anchor="start">Array ground to junction box</text>
+<text x="330" y="948" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="520" y="948" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #6 bare</text>
+<text x="680" y="948" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="30" y="967" font-size="11" fill="#1d2330" text-anchor="start">C</text>
+<text x="62" y="967" font-size="11" fill="#1d2330" text-anchor="start">Each string to junction box</text>
+<text x="330" y="967" font-size="11" fill="#1d2330" text-anchor="start">2 &#215; #10 PV wire</text>
+<text x="520" y="967" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="680" y="967" font-size="11" fill="#1d2330" text-anchor="start">&#8212;</text>
+<text x="30" y="986" font-size="11" fill="#1d2330" text-anchor="start">D</text>
+<text x="62" y="986" font-size="11" fill="#1d2330" text-anchor="start">Junction box to inverter area</text>
+<text x="330" y="986" font-size="11" fill="#1d2330" text-anchor="start">8 &#215; #10 THWN-2</text>
+<text x="520" y="986" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #8 THWN-2</text>
+<text x="680" y="986" font-size="11" fill="#1d2330" text-anchor="start">3/4 in EMT</text>
+<text x="30" y="1005" font-size="11" fill="#1d2330" text-anchor="start">E</text>
+<text x="62" y="1005" font-size="11" fill="#1d2330" text-anchor="start">To each inverter (DC)</text>
+<text x="330" y="1005" font-size="11" fill="#1d2330" text-anchor="start">4 &#215; #10 THWN-2</text>
+<text x="520" y="1005" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #8 THWN-2</text>
+<text x="680" y="1005" font-size="11" fill="#1d2330" text-anchor="start">3/4 in EMT</text>
+<text x="30" y="1024" font-size="11" fill="#1d2330" text-anchor="start">F</text>
+<text x="62" y="1024" font-size="11" fill="#1d2330" text-anchor="start">Inverter to backup outlet</text>
+<text x="330" y="1024" font-size="11" fill="#1d2330" text-anchor="start">4 &#215; #14 THWN-2</text>
+<text x="520" y="1024" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #14 THWN-2</text>
+<text x="680" y="1024" font-size="11" fill="#1d2330" text-anchor="start">3/4 in liquid-tight</text>
+<text x="30" y="1043" font-size="11" fill="#1d2330" text-anchor="start">G</text>
+<text x="62" y="1043" font-size="11" fill="#1d2330" text-anchor="start">Inverter to load center</text>
+<text x="330" y="1043" font-size="11" fill="#1d2330" text-anchor="start">3 &#215; #10 THWN-2</text>
+<text x="520" y="1043" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #10 THWN-2</text>
+<text x="680" y="1043" font-size="11" fill="#1d2330" text-anchor="start">3/4 in EMT</text>
+<text x="30" y="1062" font-size="11" fill="#1d2330" text-anchor="start">H</text>
+<text x="62" y="1062" font-size="11" fill="#1d2330" text-anchor="start">Load center to AC disconnect</text>
+<text x="330" y="1062" font-size="11" fill="#1d2330" text-anchor="start">3 &#215; #6 THWN-2</text>
+<text x="520" y="1062" font-size="11" fill="#1d2330" text-anchor="start">1 &#215; #10 THWN-2</text>
+<text x="680" y="1062" font-size="11" fill="#1d2330" text-anchor="start">3/4 in EMT</text>
+<text x="30" y="1081" font-size="11" fill="#1d2330" text-anchor="start">I</text>
+<text x="62" y="1081" font-size="11" fill="#1d2330" text-anchor="start">AC disconnect to service panel</text>
+<text x="330" y="1081" font-size="11" fill="#1d2330" text-anchor="start">3 &#215; #6 THWN-2</text>
+<text x="520" y="1081" font-size="11" fill="#1d2330" text-anchor="start">none listed</text>
+<text x="680" y="1081" font-size="11" fill="#1d2330" text-anchor="start">3/4 in PVC</text>
+<text x="30" y="1100" font-size="11" fill="#1d2330" text-anchor="start">J</text>
+<text x="62" y="1100" font-size="11" fill="#1d2330" text-anchor="start">Service panel to meter</text>
+<text x="330" y="1100" font-size="11" fill="#1d2330" text-anchor="start">Existing</text>
+<text x="520" y="1100" font-size="11" fill="#1d2330" text-anchor="start">Existing</text>
+<text x="680" y="1100" font-size="11" fill="#1d2330" text-anchor="start">Existing</text>
+<text x="30" y="1134" font-size="12.5" fill="#1d2330" text-anchor="start" font-weight="600">String ratings (LG285N1C-G3)</text>
+<text x="30" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">String</text>
+<text x="180" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Operating point</text>
+<text x="330" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Maximum at &#8722;7.3 &#176;C</text>
+<text x="520" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Maximum current</text>
+<text x="680" y="1154" font-size="10.5" fill="#5b6472" text-anchor="start" font-weight="600">Power</text>
+<polyline points="30,1160 850,1160" fill="none" stroke="#5b6472" stroke-width="1"/>
+<text x="30" y="1173" font-size="11" fill="#1d2330" text-anchor="start">11 modules</text>
+<text x="180" y="1173" font-size="11" fill="#1d2330" text-anchor="start">347.6 V, 9.09 A</text>
+<text x="330" y="1173" font-size="11" fill="#1d2330" text-anchor="start">472 V</text>
+<text x="520" y="1173" font-size="11" fill="#1d2330" text-anchor="start">12.10 A</text>
+<text x="680" y="1173" font-size="11" fill="#1d2330" text-anchor="start">3,135 W</text>
+<text x="30" y="1192" font-size="11" fill="#1d2330" text-anchor="start">10 modules</text>
+<text x="180" y="1192" font-size="11" fill="#1d2330" text-anchor="start">316.0 V, 9.09 A</text>
+<text x="330" y="1192" font-size="11" fill="#1d2330" text-anchor="start">429 V</text>
+<text x="520" y="1192" font-size="11" fill="#1d2330" text-anchor="start">12.10 A</text>
+<text x="680" y="1192" font-size="11" fill="#1d2330" text-anchor="start">2,850 W</text>
+<text x="30" y="1216" font-size="10.5" fill="#5b6472" text-anchor="start">String-to-inverter pairing follows from the DC disconnect label (two strings, 472 V, 18.18 A). Not a stamped design; verify on site.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxZGJkMzk0Zi0wMzZjLTQzNTMtYTJiYi0yNGM4M2FlNjE5OTMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDbuvNKmNonpfvEc9f+y1ugAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowOTgwNDJhOC04ZDYzLTQzN2EtYjZiMS03ZTYzNzQ4YWI5MTVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo9BQzVi/9KzP3W+Vs26CcPAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUvnFbAqsxjTwCphLurM9U/o05Yx8V1QMTFS01yL7UU2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGrMfDQJlqkr9JxuE3sqi/QAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOeUjrnwPtbr1fsu0VXXKT0r0ewXygrtz5XpwXQZuDCkZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXAAZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFkYmQzOTRmLTAzNmMtNDM1My1hMmJiLTI0YzgzYWU2MTk5My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJhNTc0OTljLTkxMDAtNDIzNC1hNGEyLWYyNjM0NDYzNmEyYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBS+cVsCqzGNPAKmEu6sz1T+jTljHxXVAxMVLTXIvtRTaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggbqYBiuXMuiAGtfuU8JeQZFVElQSk2DjsAQY7lrACxCOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggqGvD3UtSS8YWuzhx0UTTpJdQwLs3vCJCt7QotrYqGup0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLqc7OQFfJokXyxLsNVXWofVgb78noDW05anRR/UwPI78kh7RoHavGBP2rHNQB8m3GNIyMX+qTZ/YwC6z+YLVVw=</c2pa:manifest></metadata></svg>

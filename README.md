@@ -14,7 +14,7 @@ Planning analysis for re-panelling a 2016 grid-tied ground-mount PV array (42 ×
 │   ├── retrofit_calcs.R            # string sizing, DC/AC ratios, Monte Carlo energy (base R)
 │   └── output/
 │       └── retrofit_calcs_output.txt
-├── figures/                        # photo overlays (existing + proposed) and the scripts that draw them
+├── figures/                        # photo overlays, one-line schematic of the existing system, and the scripts that draw them
 ├── docs/
 │   └── design-options.md           # written summary of the options
 └── private/                        # git-ignored: permits, manuals, contracts
@@ -35,7 +35,7 @@ Go to **Settings → Pages → Build and deployment**, set **Source** to *Deploy
 
 ## Privacy
 
-Owner documents (system manual, installer work order) contain names, the property address and contract pricing. They are kept in `private/`, which is excluded by `.gitignore`. Do not commit them to this public repository.
+Owner documents (system manual, installer work order, 2015–2016 permit set) contain names, the property address, account and permit numbers, and contract pricing. They are kept in `private/`, which is excluded by `.gitignore`. Do not commit them to this public repository.
 
 ## Disclaimer
 

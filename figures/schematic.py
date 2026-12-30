@@ -42,7 +42,7 @@ for st,seq in order.items():
 for c in range(10):
     x,y,w,h=rect(0,c); o.append(f'<text x="{x+w/2:.1f}" y="{y+h+13:.1f}" font-size="10" fill="#5b6472" text-anchor="middle">{c+1}</text>')
 yb=y0+nh+22
-o.append(f'<text x="{x0}" y="{yb+6}" font-size="11" fill="#5b6472">Home runs: 4 strings &#215; (+/&#8722;) 10 AWG PV wire in conduit or trench to the inverters; run length unknown, so check voltage drop.</text>')
+o.append(f'<text x="{x0}" y="{yb+6}" font-size="11" fill="#5b6472">Home runs: reuse the 4 existing 10 AWG circuits (one 3/4 in conduit) after testing; extend S3 and S4 if the Tesla inverter is mounted elsewhere.</text>')
 o.append(f'<text x="{x0}" y="{yb+21}" font-size="11" fill="#5b6472">No module-level rapid-shutdown devices on a freestanding ground mount (confirm with the AHJ).</text>')
 # inverters
 iy=yb+52; ih=118
@@ -63,8 +63,8 @@ for name,l1,l2,x,w,sts in inv:
 # AC side
 ay=iy+ih+50
 o.append(f'<rect x="40" y="{ay}" width="455" height="62" rx="6" fill="#f1f2f4" stroke="#1d2330"/>')
-o.append(f'<text x="52" y="{ay+22}" font-size="12.5" font-weight="700" fill="#1d2330">PV AC combiner (grid side): 2 &#215; 30 A 2-pole breakers</text>')
-o.append(f'<text x="52" y="{ay+42}" font-size="11" fill="#1d2330">&#8594; to Tesla Backup Gateway, GRID (non-backup) side &#183; 10.0 kW AC</text>')
+o.append(f'<text x="52" y="{ay+22}" font-size="12.5" font-weight="700" fill="#1d2330">Existing PV load center (125 A) and 60 A fused disconnect</text>')
+o.append(f'<text x="52" y="{ay+42}" font-size="11" fill="#1d2330">2 &#215; 30 A 2-pole breakers &#8594; Gateway GRID (non-backup) side &#183; 10.0 kW AC</text>')
 o.append(f'<rect x="540" y="{ay}" width="300" height="62" rx="6" fill="#ecfdf5" stroke="#047857"/>')
 o.append(f'<text x="552" y="{ay+22}" font-size="12.5" font-weight="700" fill="#047857">40 A 2-pole breaker (backup side)</text>')
 o.append(f'<text x="552" y="{ay+42}" font-size="11" fill="#1d2330">&#8594; to Gateway BACKUP side &#183; 7.6 kW AC</text>')

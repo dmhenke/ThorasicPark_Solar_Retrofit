@@ -243,3 +243,35 @@ P, solar inverter only (11.5)                        Y (16)
    P, plus Powerwall 2 (16.5)                     20 kW cap 
                         18790                         22776 
 Cold Voc: 8 in series 468 V, 7 in series 409 V (limit 550 V); parallel pair Imp 29.0 A (30 A per jumpered pair)
+
+v13. Checks against the 2016 permit set
+                   at_m7.3C at_m14C
+LG, 11 in series      472.0   480.9
+LG, 10 in series      429.1   437.2
+LONGi, 8 in series    461.8   467.6
+LONGi, 7 in series    404.1   409.1
+#10 DC conductor, rear gain 0%: 1.25 x Isc = 18.9 A vs 25.5 A derated; 1.56 x Isc = 23.7 A vs 35 A
+#10 DC conductor, rear gain 8%: 1.25 x Isc = 20.4 A vs 25.5 A derated; 1.56 x Isc = 25.5 A vs 35 A
+Conduit fill: 0.205 in2 of 0.213 in2 allowed (96% of the allowance)
+                                    continuous_A min_fuse_A fits_60A
+2 SMA (today; options A, E, K)                44         55     TRUE
+2 Tesla SI at 7.6 kW (option B)               64         80    FALSE
+2 Tesla SI at 5.7 kW (installer Q2)           48         60     TRUE
+2 SMA + Tesla SI 7.6 on one feeder            76         95    FALSE
+Largest PV breaker on a 200 A bus with a 200 A main: 40 A
+Yield: 1184 vs 1479 kWh/kWp; ratio 1.249
+             median  lo90  hi90 median  lo90  hi90
+LG today      13160 11840 14490  16430 14790 18100
+A             24480 21990 26980  30570 27470 33690
+B             24450 21970 26950  30530 27440 33650
+E             24190 21730 26670  30210 27140 33310
+P             22290 19930 24730  27840 24890 30890
+Installer Q1  16640 14990 18300  20780 18720 22860
+Installer Q2  17380 15670 19100  21710 19570 23860
+Columns 1-3: base case (14,171). Columns 4-6: high case (17,698).
+$ per first-year kWh, base / high: A 0.66 / 0.53; B 0.72 / 0.57; E 0.63 / 0.51; Installer Q2 1.78 / 1.43
+  year floor_pct floor_W
+1    1      97.0   276.4
+2   11      90.0   256.5
+3   12      89.3   254.5
+4   25      80.2   228.6

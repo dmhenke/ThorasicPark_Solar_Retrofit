@@ -1,6 +1,6 @@
 # Powerwall 2 retrofit: design options (LONGi Hi-MO X10 650 W)
 
-As of December 15, 2026. TOPCon modules (the earlier 435 W plan) will not be used; every module will be replaced with the LONGi Hi-MO X10 Scientist LR7-72HVD-650M. The site (`index.html`) presents the same content with a chart.
+As of December 29, 2026. TOPCon modules (the earlier 435 W plan) will not be used; every module will be replaced with the LONGi Hi-MO X10 Scientist LR7-72HVD-650M. The site (`index.html`) presents the same content with a chart.
 
 ## Constraints
 
@@ -8,15 +8,39 @@ As of December 15, 2026. TOPCon modules (the earlier 435 W plan) will not be use
 - **SMA SB5000TL-US-22:** not supported by SMA for frequency-shift curtailment in an outage, so both SMAs go on the grid side of the Gateway.
 - **Victron MultiPlus-II:** not recommended. It cannot use the Powerwall 2 as a battery, it cannot share the backup bus with the Powerwall, and its US listing is UL 1741 without Supplement SA/SB.
 - **Federal 25D credit:** none for expenditures after December 31, 2025.
-- **Duke Energy:** legacy Rider NM customers move to Rider NMB in January 2027, and Rider NMB closes to new applications on December 31, 2026.
+- **Duke Energy:** legacy Rider NM customers move to Rider NMB in January 2027 [automatically](https://www.duke-energy.com/home/products/renewable-energy/nc-solar-net-metering), for [up to 15 years from the original application](https://publicstaff.nc.gov/public-staff-divisions/energy-division/electric-section/net-metering). That application is dated December 2015, so the term should end around December 2030. Duke's FAQ says [a larger system does not affect grandfathering](https://www.duke-energy.com/business/products/renewables/generate-your-own/utility-scale-interconnection), but it does not cover changes made after December 31, 2026, when Rider NMB closes to new applications. Get the answer in writing.
 
 ## Open items
 
-1. Which side of the Gateway the SMAs land on today.
+1. Which side of the Gateway the SMAs land on today. Follow the cable that leaves the 60 A fused disconnect.
 2. Whether Duke counts the Powerwall toward the 20 kW inverter-process limit.
 3. Clamp zones of the new modules against the existing rail spacing.
 4. Whether the Tesla app needs a separate solar meter with solar on both sides of the Gateway.
 5. The rapid-shutdown exemption for the ground mount, to be confirmed with the AHJ.
+6. Whether an upgrade filed in 2027 stays on Rider NMB (in writing from Duke).
+7. Actual yearly production since 2021, which settles the two 2015 estimates (below).
+8. The current rating of the junction box terminal block, and the insulation resistance of the four DC circuits.
+
+## Existing system, confirmed from the 2015–2016 permit set
+
+One-line schematic with conductor schedule: [`figures/schematic_existing.svg`](../figures/schematic_existing.svg), drawn by `figures/schematic_existing.py`.
+
+| Item | Documented |
+|---|---|
+| Modules | 42 × LG285N1C-G3, 11.97 kW DC, 30° tilt, due south |
+| Strings | 2 × 10 and 2 × 11, one per SMA input (11 + 10 per inverter follows from the DC disconnect label) |
+| DC wiring | 10 AWG PV wire to a SolaDeck 0786 junction box, then 8 × 10 AWG THWN-2 in one 3/4 in EMT |
+| Inverters | 2 × SB5000TL-US-22, 22 A each, on 10 AWG; one Secure Power outlet each |
+| AC side | 125 A main-lug load center, 6 AWG, 60 A fused disconnect, taps in the 200 A service panel |
+| Approvals | Requested December 2015 (10 kW AC maximum export); inspections passed February 5, 2016; energizing approved February 24, 2016 |
+
+**What it settles** (R model, section v13):
+- **DC wiring can probably be reused.** Each LONGi string needs 18.9–20.4 A of derated ampacity against about 25.5 A available. The conduit holds the four circuits that options A, B, E and P need, but no fifth.
+- **The AC feeder is full with the two SMAs** (44 A × 1.25 = 55 A on 60 A fuses). Option A's Tesla inverter needs its own circuit, as planned. Option B at full power needs 80 A and cannot reuse it.
+- **The taps are probably ahead of the main breaker**, because a 200 A panel with a 200 A main normally allows only a 40 A solar breaker. The drawing does not say.
+- **Not covered:** the 2021 Powerwall work, so the Gateway's position is still unknown.
+
+**Two production estimates.** The state filing says 14,171 kWh/yr (used in this model); the Duke application says 17,698. With the higher one, every energy figure rises 25%: option A gives 30,570 kWh/yr (90%: 27,470–33,690) and today's array 16,430. The ranking does not change, and $ per first-year kWh falls about 20%.
 
 ## Design: LONGi Hi-MO X10 Scientist 650 W on string inverters
 
@@ -39,11 +63,11 @@ Module: LR7-72HVD-650M, 2382 × 1134 mm, 33.5 kg, Voc 54.22 V, Imp 14.49 A. Micr
 
 ## Reusing the existing Sunny Boys (checked against the owner's manual)
 
-Both inverters are the SB 5000TL-US-22. The original system was interconnected as 11.97 kW DC and 9.576 kW net AC. Datasheet values at 240 V: max usable DC 5,300 W; max DC voltage 600 V; rated MPPT range 175–480 V; 2 trackers at 15 A each; AC 5,000 W; grid trip window 59.3–60.5 Hz; certified UL 1741 / IEEE 1547 (no SA/SB).
+Both inverters are the SB 5000TL-US-22. The original system was interconnected as 11.97 kW DC with a 10 kW AC maximum export (the state filing lists 9.576 kW net AC). Datasheet values at 240 V: max usable DC 5,300 W; max DC voltage 600 V; rated MPPT range 175–480 V; 2 trackers at 15 A each; AC 5,000 W; grid trip window 59.3–60.5 Hz; certified UL 1741 / IEEE 1547 (no SA/SB).
 
 - **One string of 8 per inverter fits:** 468 V cold, 309–402 V Vmp, 5.2 kW DC. A string of 9 would exceed the 5.3 kW limit.
 - **Brief current clipping is likely.** Rear-side gain lifts Imp to about 14.9–15.7 A against the 15 A limit, so expect under 1%/yr of clipping.
-- **Both inverters go on the grid side of the Gateway.** They trip when the Powerwall shifts frequency in an outage. Neither manual shows how they connect to the Gateway today, so confirm on site.
+- **Both inverters go on the grid side of the Gateway.** They trip when the Powerwall shifts frequency in an outage. No document shows how they connect to the Gateway today, so confirm on site.
 - **Tesla Solar Inverter 7.6 on the backup side takes the rest:** 2 strings of 7 if 30 modules fit (DC/AC 1.20), or 6 + 5 if 27 fit (DC/AC 0.94).
 - **Interconnection:** ask Duke whether the existing UL 1741 inverters (no SB) can stay on a modified application.
 
@@ -77,8 +101,8 @@ A perspective transform fitted to the manual's cover photo (residual ≤2 px) ma
 - **S2:** middle row, columns 1–8, to SMA #2, MPPT A.
 - **S3:** bottom row, columns 1–7, to Tesla Solar Inverter 7.6, MPPT 1+2 (jumpered).
 - **S4:** the near-end block (bottom 8–10, middle 9–10, top 9–10), to Tesla Solar Inverter 7.6, MPPT 3+4 (jumpered).
-- **AC side:** each SMA feeds a 30 A 2-pole breaker (10 AWG) in a grid-side PV combiner, which connects to the Gateway's grid side. The Tesla inverter feeds a 40 A 2-pole breaker (8 AWG) on the Gateway's backup side.
-- **DC home runs:** 10 AWG PV wire (sizing current 23.7 A per string).
+- **AC side:** each SMA feeds a 30 A 2-pole breaker (10 AWG) in the existing 125 A PV load center, then passes through the existing 60 A fused disconnect to the Gateway's grid side. The Tesla inverter feeds a 40 A 2-pole breaker (8 AWG) on the Gateway's backup side.
+- **DC home runs:** the four existing 10 AWG circuits, after testing (sizing current 23.7 A per string).
 
 All conductor and breaker sizes are indicative.
 
@@ -98,7 +122,7 @@ All conductor and breaker sizes are indicative.
 
 ## Original build and fewer-inverter options
 
-**The original build.** The 2016 system used two SMA SB5000TL-US-22 inverters. The manual's datasheet and its "inverter(s)" shut-off steps are consistent with two, and one 5.3 kW-input unit couldn't take 11.97 kW of DC. They are **AC-coupled**: their outputs land in panels that the 2021 Tesla Backup Gateway meters and switches. They don't feed the Powerwall's own inverter (a Powerwall 2 has no DC input). Which Gateway side each is on is not documented.
+**The original build.** The 2016 system used two SMA SB5000TL-US-22 inverters, as the one-line diagram and the Duke application confirm. They are **AC-coupled**: their outputs land in panels that the 2021 Tesla Backup Gateway meters and switches. They don't feed the Powerwall's own inverter (a Powerwall 2 has no DC input). Which Gateway side each is on is not documented.
 
 | Option | Inverters | Solar during an outage | kWh/yr (90%) | Total project $ (90%) |
 |---|---:|---|---:|---:|
@@ -129,15 +153,15 @@ Model: `analysis/retrofit_calcs.R`, section v10. "Turnkey" adds $6,000–8,309 o
 
 Questions for the installer:
 1. How much would the 1.48 DC/AC ratio on the existing SMAs clip each year?
-2. Why derate the Tesla inverters from 7.6 to 5.7 kW?
+2. Is the 5.7 kW Tesla setting there to reuse the existing 60 A feeder? Two inverters at 24 A need exactly 60 A; two at 7.6 kW need 80 A. Tesla offers [the setting to avoid electrical upgrades](https://energylibrary.tesla.com/docs/Public/Solar/Inverter/InstallManual/en-us/GUID-F4AE4F3D-4786-4692-B32C-78805363ACDD.html).
 3. The Tesla inverters are quoted at $2,758 each against $1,437–2,300 retail. Is that their best price?
 4. Three rows of 1,134 mm modules stack to 3.44 m against about 3.04 m today, and no rails are listed. How will they fit?
 5. Can the $125 LG claim admin fee be waived, as offered for the testing visit?
 6. Is the 7.5% tax applied to labor as well as materials?
 
 **Warranty status:**
-- LG power output: active to about 2041.
-- LG product: 10 or 12 years, depending on the model (S1C-G4 vs N1C-G3).
+- LG power output: active to about 2041. The floor in year 11 is 90.0% (256.5 W per module).
+- LG product: 10 years, very likely expired in early 2026. The diagram, the Duke application and the datasheet all name the N1C-G3; only a heading in the manual says S1C-G4. Check one serial-number label.
 - SMA inverters: expired in 2026.
 - Installer workmanship: 5 years; the 2021 Powerwall work's coverage ends around the end of 2026.
 
