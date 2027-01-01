@@ -1,6 +1,6 @@
 # Powerwall 2 retrofit: design options (LONGi Hi-MO X10 650 W)
 
-As of December 29, 2026. TOPCon modules (the earlier 435 W plan) will not be used; every module will be replaced with the LONGi Hi-MO X10 Scientist LR7-72HVD-650M. The site (`index.html`) presents the same content with a chart.
+As of January 1, 2027. TOPCon modules (the earlier 435 W plan) will not be used; every module will be replaced with the LONGi Hi-MO X10 Scientist LR7-72HVD-650M. The site (`index.html`) presents the same content with a chart.
 
 ## Constraints
 
@@ -41,6 +41,22 @@ One-line schematic with conductor schedule: [`figures/schematic_existing.svg`](.
 - **Not covered:** the 2021 Powerwall work, so the Gateway's position is still unknown.
 
 **Two production estimates.** The state filing says 14,171 kWh/yr (used in this model); the Duke application says 17,698. With the higher one, every energy figure rises 25%: option A gives 30,570 kWh/yr (90%: 27,470–33,690) and today's array 16,430. The ranking does not change, and $ per first-year kWh falls about 20%.
+
+## Module options that fit the existing frame (January 2027)
+
+Model: `analysis/retrofit_calcs.R`, section v14. The rails must be as long as the combined module widths plus 1 inch at each end. Their real length is not documented; the 2016 photo suggests about 3.18–3.30 m (screening estimate, measure before ordering).
+
+| Option | Modules / DC | Rail needed | New rails? | kWh/yr (90%) | Project, new import before AD/CVD | Project, US stock at $0.40–0.60/W |
+|---|---:|---:|---|---:|---:|---:|
+| **1. LONGi X10 650 W, 2 × 10** (least work) | 20 / 13.0 kW | 2.34 m | No | 15,890 (14,270–17,540) | $15,110 (13,840–16,380) | **$9,500 (7,850–11,140)** |
+| **2. HJT 480 W, 2094 × 1038 mm, 3 × 11** (closest fit) | 33 / 15.8 kW | 3.20 m | Only if rails are under 3.21 m | 19,980 (17,940–22,050) | $22,010 (20,260–23,760) | none found |
+| **3. LONGi X10 650 W, 3 × 10** (most energy, plan A) | 30 / 19.5 kW | 3.49 m | Yes | 24,480 (21,990–26,980) | $26,520 (24,460–28,560) | $18,670 (16,070–21,270) |
+
+- **Recommendation:** option 1 for the least work and cost. It uses strings of 5 on the four existing DC circuits and both Sunny Boys, with no third inverter. It accepts 1–4% clipping and no solar in an outage.
+- **Option 2** needs rails of at least 3.21 m and a seller who can prove a UL 61730 listing. It is an older format, and Huasun has stopped making its version.
+- **US-market modules of similar width:** REC Alpha Pure 2 430 W (1865 × 1040 mm, 3 × 12 = 15.5 kW) and Qcells Q.PEAK DUO ML-G10+ 410 W (1879 × 1045 mm, 3 × 12 = 14.8 kW).
+- **Alibaba:** listed prices ($0.11–0.15/W) exclude duty. Buy only stock already cleared into the US, with the part number, UL listing, importer of record and customs entry in writing.
+- **First:** measure three rails, and test the four DC circuits that every option reuses.
 
 ## Design: LONGi Hi-MO X10 Scientist 650 W on string inverters
 
@@ -155,7 +171,7 @@ Questions for the installer:
 1. How much would the 1.48 DC/AC ratio on the existing SMAs clip each year?
 2. Is the 5.7 kW Tesla setting there to reuse the existing 60 A feeder? Two inverters at 24 A need exactly 60 A; two at 7.6 kW need 80 A. Tesla offers [the setting to avoid electrical upgrades](https://energylibrary.tesla.com/docs/Public/Solar/Inverter/InstallManual/en-us/GUID-F4AE4F3D-4786-4692-B32C-78805363ACDD.html).
 3. The Tesla inverters are quoted at $2,758 each against $1,437–2,300 retail. Is that their best price?
-4. Three rows of 1,134 mm modules stack to 3.44 m against about 3.04 m today, and no rails are listed. How will they fit?
+4. Which exact Q.CELLS model is quoted? If it is the 1,045 mm wide Q.PEAK DUO ML-G10+, 3 × 12 = 36 modules need 3.23 m rails, which the existing ones may already be.
 5. Can the $125 LG claim admin fee be waived, as offered for the testing visit?
 6. Is the 7.5% tax applied to labor as well as materials?
 
