@@ -803,3 +803,36 @@ q3$rail_past_end_m <- q3$past_end_m - q3$L / 4000                     # outer ra
 print(q3, digits = 3)
 t3c <- m15$T3 + rk$A + el$A + iv$A
 dif(optT3, optN1, "3 x 10 Jinko minus 36 Qcells on existing rails, kWh/yr"); dif(t3c, c17$N1, "3 x 10 Jinko minus 36 Qcells, $")
+
+## ---- v19: needs estimate for a 650 W class module, such as the LONGi LR7-72HVD (January 1, 2027) -
+# L20: 2 rows x 10 on the existing rails, both SMAs, 4 strings of 5 (option F1 of v14).
+# L30: 3 rows x 10 on 140 in rails (v18), SMAs 8 + 8, Tesla Solar Inverter 7.6 with 7 + 7 (option A of v5).
+# LONGi DG manual V19 draft (2025-01-23): rails crossing the long frame, clamps 500-600 mm from each end, +5400/-2400 Pa test load.
+# ASSUMPTIONS: module price $0.40-0.60/W (no US stock found); clamps, sleeves, wire and breakers $500-1,500 for L30; other items as v14-v18.
+set.seed(27526)
+cat("\nv19. Needs for a 650 W class module\n")
+D <- c(0.500, 0.600); pe <- ((10 * 2.382 + 0.18) - ew_now) / 2
+cat(sprintf("Clamps 500-600 mm in: rails of one module %.2f-%.2f m apart; outer rail %.2f-%.2f m inside today's array edge\n",
+            2.382 - 2 * D[2], 2.382 - 2 * D[1], D[1] - pe, D[2] - pe))
+per <- optF1 / 20                                                    # kWh per module per year on the SMAs
+cat("Output per module, kWh/yr: "); print(round(q90(per)))
+need <- rbind("Match a healthy 2016 array" = q90(lg_kwh / per), "14,171 kWh/yr (2016 state filing)" = q90(14171 / per),
+              "20,000 kWh/yr" = q90(20000 / per), "25,000 kWh/yr" = q90(25000 / per))
+print(round(need, 1))
+fr19 <- runif(N, 300, 700); mp <- runif(N, 0.40, 0.60); b30 <- runif(N, 500, 1500)
+items <- list(
+  L20 = list(modules = 20 * 650 * mp + fr19, rails = 0 * mp, clamps_wire = rk$F1, inverter = iv$F1, elec_permit = el$F1),
+  L30_extend = list(modules = 30 * 650 * mp + fr19, rails = r1, clamps_wire = b30, inverter = iv$A, elec_permit = el$A),
+  L30_new = list(modules = 30 * 650 * mp + fr19, rails = r2, clamps_wire = b30, inverter = iv$A, elec_permit = el$A))
+print(round(t(sapply(items, function(x) sapply(x, median))), -1))
+tot <- lapply(items, function(x) Reduce(`+`, x)); k19 <- list(L20 = optF1, L30_extend = optA, L30_new = optA)
+print(do.call(rbind, lapply(names(tot), function(o) { q <- round(q90(tot[[o]]), -1); k <- round(q90(k19[[o]]), -1)
+  data.frame(option = o, kwh = k[[1]], kwh_lo = k[[2]], kwh_hi = k[[3]], total = q[[1]], tot_lo = q[[2]], tot_hi = q[[3]],
+             usd_per_kwh = round(median(tot[[o]] / k19[[o]]), 2)) })))
+dif(optA, optN1, "L30 minus 36 Qcells, kWh/yr"); dif(tot$L30_extend, c17$N1, "L30 (extended rails) minus 36 Qcells, $")
+dif(optF1, optN1, "L20 minus 36 Qcells, kWh/yr"); dif(tot$L20, c17$N1, "L20 minus 36 Qcells, $")
+cat(sprintf("Each $0.10/W on the module price moves L20 by $%.0f and L30 by $%.0f\n", 1300, 1950))
+cat(sprintf("Mass: %.0f kg for 20, %.0f kg for 30 (today 706); module %.2f psf; widest module for 3 rows on 140 in rails %.0f mm\n",
+            20 * 33.5, 30 * 33.5, 33.5 * 2.20462 / (2.382 * 1.134 * 10.7639), (140 * 25.4 - 50.8 - 40) / 3))
+own <- lapply(items, function(x) Reduce(`+`, x[-1]))                 # the September 2025 pallet of 36, if unused and accepted
+cat("Without buying modules, $:\n"); print(round(t(sapply(own, q90)), -1))
