@@ -251,30 +251,23 @@ Start point: ZIP 27514. Model: `analysis/retrofit_calcs.R`, section v16. The sit
 - **Lead solder** can make older panels hazardous waste. Confirm household treatment with the state Hazardous Waste Section, 919-707-8200.
 - **Quote Q2** lists labor to remove 42 panels but no disposal line. Ask who takes them, where, and at what price.
 
-## Lengthening the north–south rails
+## Extending the racking
 
-The racking is IronRidge Ground Mount: XR1000 rails on horizontal cross pipes, held by bolted Rail Connectors that can slide along the rail. Three landscape rows of LONGi modules stack to 3.44 m, and modules must sit at least 1 inch from the rail ends, so cut rails to **140 in (3.56 m)**. Twenty rails are needed, two under each module column.
+Only needed for three rows of 1,134 mm modules; the 36 Qcells fit the rails as they are. Rails measure 132 in (3.36 m). Three rows need at least 138 in, so the target is **140 in (3.56 m)**, 20 rails. Model: `analysis/retrofit_calcs.R`, section v18. The site (`index.html#rails`) has the full steps, a drawing and part links.
 
-| Option | Parts | Parts cost | Verdict |
+| Method | Main parts | Parts cost (90%) | Trade-off |
 |---|---|---:|---|
-| **1. New rails cut to length** (recommended) | 20 × XR-1000-168A (14 ft) | $1,630–2,390 + $150–300 freight | Simplest; no joints |
-| **2. Splice in the span** | 10 × XR-1000-168A + 20 × BOSS XR1000-BOSS-01-M1 (one joint per rail, between the pipes; re-center the rail afterward) | $990–1,475 + freight | Allowed; saves about $650–900 but adds 20 joints |
-| Splice a stub onto the rail end | — | — | **Not allowed**: the BOSS may go anywhere in the span except the outside cantilever |
-| 3. Keep the existing rails (2 × 10) | none | $0 | 13.0 kW instead of 19.5 kW |
+| **1. Extend:** cut 24 existing rails and re-join them into 20, one splice each | 20 × BOSS XR1000-BOSS-01-M1 | $330 (270–400) | Cheapest; 20 joints, and old rails must be sound |
+| **2. Replace:** cut 20 new 14 ft rails to 140 in | 20 × XR-1000-168A | $2,240 (1,750–2,730) | Simplest; no joints |
 
-Both rail options fit within the $1,500–4,000 racking and balance-of-system range already in the totals.
+**Recommendation:** test one splice in an old rail. If it fits tightly and IronRidge accepts the re-use in writing, extend, which saves about $1,910 (1,410–2,410). Otherwise replace. Labor is excluded.
 
-**Parts** (prices as of Dec 2026):
-- **XR1000 rail, 14 ft:** [US Solar Supplier $81.70](https://ussolarsupplier.com/products/ironridge-xr-rail-xr-1000-168a-168-14-clear-rail) · [PES Supply $89.55](https://www.portlandiaelectric.supply/products/ironridge-xr-1000-168a) · [Solar Cellz USA (black) $88](https://store.solarcellzusa.com/products/ironridge-xr-1000-168a-14-xr1000-rail) · [PartsSource $119.56](https://www.partssource.com/parts/ironridge/XR1000168A)
-- **BOSS splice:** [US Solar Supplier $8.68](https://ussolarsupplier.com/products/ironridge-xr1000-boss-01-m1-mill-bonded-structural-splice) · [Solartown $10.99](https://solartown.com/solar-products/ironridge-xr1000-boss-01-m1-splice-bar/) · [Northern Arizona Wind & Sun $11.20](https://www.solar-electric.com/ironridge-xr1000-boss-01-m1-bonded-splice.html) · [Platt $13.68](https://www.platt.com/p/1945964/ironridge/solar-bonded-splice/irnxr1000boss01m1)
-- **Rail Connector** (spares only): [2 in GM-BRC-002](https://solartown.com/solar-products/ironridge-ground-mount-bonded-rail-connector-2-priced-as-each/) · [3 in GM-BRC3-01-M1 $20.91](https://ussolarsupplier.com/products/ironridge-ground-mount-bonded-rail-connector-3)
-- **Design check:** [IronRidge Design Assistant](http://ironridge.com/design) · [certification letters and manual](https://base.ironridge.com/ground-based-mounting/resources)
-
-**Check before cutting:**
-- The rails measure 3.36 m; repeat on two more. Measure the cross-pipe spacing, overhang and pipe size. IronRidge's standard north–south pier spacing is 7.5 or 9 ft, which would give about a 0.64 or 0.41 m overhang with 140-in rails.
-- Run the Design Assistant for the overhang and the heavier array, and use its certification letter for the permit.
-- Set the rail spacing from LONGi's clamp zones.
-- Cut with an aluminum (non-ferrous) blade.
+- **Splice rule:** anywhere except the outside cantilever (past the last pipe), so a stub on the rail end is not allowed.
+- **Cut plan, per six rails:** two at 70/62 in, two at 78/54, two at 86/46. Join 70 + 70, 2 × (78 + 62) and 2 × (86 + 54) for five 140 in rails. Four sets make 20. The count of 28 existing rails comes from a photo.
+- **Structure first:** three rows of Jinko add 12% area and 32% weight; LONGi adds 18% and 42%. IronRidge's North Carolina letter covers a four-row design with pipes 7.5 ft apart, modules up to 98.5 in long and 3 psf. Confirm with an engineer, including piers and footings.
+- **Module approval:** the IronRidge manual lists the Jinko JKM590N-72HL4-BDV; the LONGi LR7-72HVD was not found.
+- **East–west:** pipes probably do not need to grow. If they do, the overhang limit is 40% of the maximum pier spacing, with limits on where pipe may be joined.
+- **If the check fails:** keep the rails and use the 36 Qcells or two rows of large modules.
 
 ## Whole-home backup: option P (Powerwall 2 + Powerwall 3)
 
