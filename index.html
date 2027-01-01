@@ -120,7 +120,7 @@
 <body>
 <div class="topbar"><div class="inner">
   <a class="brand" href="#top">ThorasicPark Solar Retrofit</a>
-  <nav><a href="#module-options">Modules to buy</a><a href="#rails">Racking</a><a href="#himo-x10">Design</a><a href="#costs">Costs</a><a href="#installer-vs-plan">Installer</a><a href="#module-sourcing">Modules</a><a href="#disposal">Disposal</a><a href="#sources">Sources</a><a href="whole-home-backup.html">Whole-home backup</a></nav>
+  <nav><a href="#module-options">Modules to buy</a><a href="#rails">Racking</a><a href="#needs-650">650&nbsp;W needs</a><a href="#himo-x10">Design</a><a href="#costs">Costs</a><a href="#installer-vs-plan">Installer</a><a href="#module-sourcing">Modules</a><a href="#disposal">Disposal</a><a href="#sources">Sources</a><a href="whole-home-backup.html">Whole-home backup</a></nav>
   <button class="toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle light/dark">&#9680;</button>
 </div></div>
 <header id="top">
@@ -411,7 +411,7 @@
 </ol>
 
 <h3>Do the pipes need to grow east&ndash;west?</h3>
-<p><strong>Probably not.</strong> The Jinko layout stays 0.13&nbsp;m inside today's ends. The LONGi and Canadian Solar modules reach 0.39&nbsp;m past them, but with clamps a quarter of the way in, the last rail would still sit about 0.2&nbsp;m inside today's edge. Confirm the clamp position in the module's manual.</p>
+<p><strong>Probably not.</strong> The Jinko layout stays 0.13&nbsp;m inside today's ends. The LONGi reaches 0.39&nbsp;m past them, but its clamps go 500&ndash;600&nbsp;mm in from the module's end, so the last rail still sits 0.11&ndash;0.21&nbsp;m inside today's edge. The Canadian Solar module is the same length; confirm its clamp position.</p>
 <p>If a pipe must grow, the limits come from IronRidge: the pipe may reach past the last pier by at most 40% of the maximum pier spacing in its letter. It may not be joined in that overhang, in the outer two-thirds of the end span, or in the middle third of an inner span. In practice that means replacing the end length of pipe or adding a pier pair, which is a job for an engineer.</p>
 
 <h3>If the structural check fails</h3>
@@ -436,6 +436,95 @@
     3&nbsp;in GM-BRC3-01-M1 at <a href="https://ussolarsupplier.com/products/ironridge-ground-mount-bonded-rail-connector-3">US Solar Supplier ($20.91)</a></li>
 </ul>
 
+<h2 id="needs-650">What a 650&nbsp;W module like the LONGi would need</h2>
+<p>This estimate covers the LONGi LR7-72HVD-650M and close equivalents: about 650&nbsp;W, 2382 &times; 1134&nbsp;mm, 33.5&nbsp;kg, bifacial. There are two practical builds: <strong>20 modules in two rows</strong> on the rails as they are, or <strong>30 modules in three rows</strong> on longer rails.</p>
+<div class="callout">
+  <strong>Energy and cost:</strong> 20 modules make about 15,890&nbsp;kWh/yr (90% interval 14,270&ndash;17,540) for about $10,000 ($8,350&ndash;11,660). Thirty make about 24,480 (21,990&ndash;26,980) for about $17,760 ($15,400&ndash;20,120).<br><br>
+  <strong>Do not order yet.</strong> We found no confirmed US stock. LONGi's datasheet lists UL&nbsp;61730 for this model, but LONGi's installation manual lists it as IEC only. We also did not find it in the racking maker's list. Each of these can stop the permit.
+</div>
+
+<h3>How many modules?</h3>
+<p>Each one makes about 795&nbsp;kWh/yr here (713&ndash;877). Your yearly electricity use is not in these documents, so check the target against a full year of Duke bills.</p>
+<table>
+  <tr><th>Yearly target</th><th class="num">Modules needed (90%)</th><th>Practical build</th></tr>
+  <tr><td>Match a healthy 2016 array (about 13,160&nbsp;kWh)</td><td class="num">17 (16&ndash;18)</td><td>20</td></tr>
+  <tr><td>14,171&nbsp;kWh, the 2016 state filing</td><td class="num">18 (17&ndash;20)</td><td>20</td></tr>
+  <tr><td>20,000&nbsp;kWh</td><td class="num">26 (23&ndash;28)</td><td>30</td></tr>
+  <tr><td>25,000&nbsp;kWh</td><td class="num">32 (29&ndash;35)</td><td>30 falls slightly short; the rack holds no more</td></tr>
+</table>
+
+<h3>What each build needs</h3>
+<div style="overflow-x:auto">
+<table class="cmp">
+  <tr><th></th><th>20 modules, two rows</th><th>30 modules, three rows</th></tr>
+  <tr><td><strong>DC / solar AC size</strong></td><td>13.0 / 10.0&nbsp;kW</td><td>19.5 / 17.6&nbsp;kW</td></tr>
+  <tr><td><strong>Rails</strong></td><td>20 of the existing 132-in rails, moved sideways</td><td>20 rails of 140&nbsp;in, <a href="#rails">extended or new</a></td></tr>
+  <tr><td><strong>Rail position</strong></td><td colspan="2">Clamps 500&ndash;600&nbsp;mm from each module end, so the two rails of a module sit 1.18&ndash;1.38&nbsp;m apart</td></tr>
+  <tr><td><strong>East&ndash;west fit</strong></td><td colspan="2">Modules reach 0.39&nbsp;m past each end of today's array. The outer rail stays 0.11&ndash;0.21&nbsp;m inside it, so the pipes need no extension</td></tr>
+  <tr><td><strong>Clamps and end sleeves</strong></td><td>60 clamps, 40 sleeves for 30&nbsp;mm frames</td><td>80 clamps, 40 sleeves for 30&nbsp;mm frames</td></tr>
+  <tr><td><strong>Weight</strong> (today 706&nbsp;kg)</td><td>670&nbsp;kg</td><td>1,005&nbsp;kg (+42%)</td></tr>
+  <tr><td><strong>Panel area</strong> (today 69&nbsp;m&sup2;)</td><td>54&nbsp;m&sup2;</td><td>81&nbsp;m&sup2; (+18%)</td></tr>
+  <tr><td><strong>Inverters</strong></td><td>The two Sunny Boys</td><td>The two Sunny Boys plus a Tesla Solar Inverter 7.6&nbsp;kW</td></tr>
+  <tr><td><strong>Strings</strong></td><td>4 strings of 5</td><td>8 + 8 on the Sunny Boys, 7 + 7 on the Tesla with its inputs jumpered</td></tr>
+  <tr><td><strong>DC wiring</strong></td><td>The four existing circuits, after testing</td><td>The same four; the conduit has no room for a fifth</td></tr>
+  <tr><td><strong>AC wiring</strong></td><td>No change</td><td>A new 40&nbsp;A circuit for the Tesla; the existing 60&nbsp;A feeder is full</td></tr>
+  <tr><td><strong>Inverter clipping</strong> (assumed)</td><td>1&ndash;4%</td><td>0&ndash;1%</td></tr>
+  <tr><td><strong>Duke</strong></td><td>Solar AC size unchanged; report the module swap</td><td>New approval for 17.6&nbsp;kW. Ask whether the Powerwall counts toward the 20&nbsp;kW limit</td></tr>
+  <tr><td><strong>Structural check</strong></td><td>Yes, for the new clamp and rail positions</td><td>Yes, including piers and footings</td></tr>
+</table>
+</div>
+
+<h3>Cost estimate, self-managed</h3>
+<div style="overflow-x:auto">
+<table class="cmp">
+  <tr><th>Item (median)</th><th class="num">20 modules</th><th class="num">30, extended rails</th><th class="num">30, new rails</th></tr>
+  <tr><td>Modules at $0.40&ndash;0.60/W, with freight</td><td class="num">$7,010</td><td class="num">$10,260</td><td class="num">$10,260</td></tr>
+  <tr><td>Rails</td><td class="num">$0</td><td class="num">$330</td><td class="num">$2,240</td></tr>
+  <tr><td>Clamps, sleeves, wire, breakers</td><td class="num">$750</td><td class="num">$1,000</td><td class="num">$1,000</td></tr>
+  <tr><td>Inverter and commissioning</td><td class="num">$250</td><td class="num">$3,420</td><td class="num">$3,420</td></tr>
+  <tr><td>Electrician and permit</td><td class="num">$2,000</td><td class="num">$2,750</td><td class="num">$2,750</td></tr>
+  <tr><td><strong>Total (90%)</strong></td><td class="num"><strong>$10,000</strong> (8,350&ndash;11,660)</td><td class="num"><strong>$17,760</strong> (15,400&ndash;20,120)</td><td class="num"><strong>$19,670</strong> (17,250&ndash;22,070)</td></tr>
+  <tr><td><strong>$ per first-year kWh</strong></td><td class="num">0.63</td><td class="num">0.73</td><td class="num">0.80</td></tr>
+  <tr><td><strong>If the modules are already in hand (90%)</strong></td><td class="num">$3,000 (1,950&ndash;4,050)</td><td class="num">$7,500 (6,070&ndash;8,940)</td><td class="num">$9,410 (7,880&ndash;10,950)</td></tr>
+</table>
+</div>
+<p class="small">The module price is an assumption. Each $0.10/W moves the total by $1,300 for 20 modules or $1,950 for 30. The last row applies if the <a href="#module-sourcing">September 2025 pallet of 36</a> is unused and passes the checks below. Spares, disposal, your own labor and any footing work are not included. Model: <code>analysis/retrofit_calcs.R</code>, section v19.</p>
+
+<h3>Compared with the current first choice</h3>
+<ul>
+  <li><strong>30 LONGi against 36 Qcells:</strong> about 7,850&nbsp;kWh/yr more (90% interval 6,880&ndash;8,890), for about $7,180 more ($4,400&ndash;9,950) with extended rails.</li>
+  <li><strong>20 LONGi against 36 Qcells:</strong> about 720&nbsp;kWh/yr less (210&ndash;1,240) for a similar price: $580 less, with a range from $2,200 less to $1,040 more.</li>
+  <li><strong>So a 650&nbsp;W module earns its place only in three rows,</strong> if you can use or export the extra energy.</li>
+</ul>
+
+<h3>Shopping list for an equivalent module</h3>
+<p>Any module that meets every line below can replace the LONGi in this plan.</p>
+<table>
+  <tr><th>Property</th><th>Limit here</th><th>LONGi LR7-72HVD-650M</th></tr>
+  <tr><td>Safety listing</td><td>UL&nbsp;61730, found in the certifier's own database</td><td><strong>Conflicting:</strong> yes on the <a href="https://powervolt.nl/wp-content/uploads/2025/03/Longi_LR7-72HVD_Scientist_Hi_Mo_X10_665WP_PowerVolt.pdf">datasheet</a>, IEC only in the <a href="https://solarplaza.at/wp-content/uploads/2025/11/Montageanleitung.pdf">manual</a></td></tr>
+  <tr><td>Racking approval</td><td>Named in the <a href="https://files.ironridge.com/groundmounting/brochures/IronRidge_Ground_Mount_Installation_Manual.pdf">IronRidge manual</a>, or approved in writing</td><td><strong>Not found</strong></td></tr>
+  <tr><td>Width, three rows</td><td>1,155&nbsp;mm or less on 140-in rails</td><td>1,134&nbsp;mm: fits</td></tr>
+  <tr><td>Length</td><td>98.5&nbsp;in (2,502&nbsp;mm) or less, the IronRidge letter's limit</td><td>2,382&nbsp;mm: fits</td></tr>
+  <tr><td>Weight</td><td>3&nbsp;psf or less</td><td>2.5&nbsp;psf: fits</td></tr>
+  <tr><td>Clamping</td><td>Rails crossing the long side must be allowed</td><td>500&ndash;600&nbsp;mm from each end; test load +5,400 / &minus;2,400&nbsp;Pa</td></tr>
+  <tr><td>Power, 8 in a string</td><td>About 660&nbsp;W or less (Sunny Boy limit 5.3&nbsp;kW)</td><td>650&nbsp;W: fits</td></tr>
+  <tr><td>Operating current</td><td>15&nbsp;A or less per Sunny Boy input, with rear-side gain</td><td>14.5&nbsp;A, or 14.9&ndash;15.7&nbsp;A with gain: brief clipping</td></tr>
+  <tr><td>Cold voltage, 8 in a string</td><td>600&nbsp;V or less</td><td>468&nbsp;V: fits</td></tr>
+</table>
+<ul>
+  <li><strong>Closest twin:</strong> LONGi Hi-MO&nbsp;9, LR7-72HYD-650M. It has the same size, weight and electrical values, and its <a href="https://static.longi.com/Hi_MO_9_LR_7_72_HYD_625_660_M_30_30_and_15_Frame_EN_3172de8975.pdf">datasheet</a> lists UL&nbsp;61730. One US dealer <a href="https://www.portlandiaelectric.supply/collections/longi">lists it at $173.33 in lots of 10</a>, but sold out. It is not in the IronRidge list either.</li>
+  <li><strong>Easier to approve:</strong> the Jinko 590&nbsp;W is named in the IronRidge manual and listed by US dealers. Three rows make about 22,110&nbsp;kWh/yr, 10% less than the LONGi.</li>
+</ul>
+
+<h3>Next steps, in order</h3>
+<ol>
+  <li><strong>Read volts and amps</strong> at inputs A and B on both Sunny Boys. A failed circuit would limit any new module.</li>
+  <li><strong>Settle the listing.</strong> Ask LONGi for the UL&nbsp;61730 certificate for the exact part number, and look it up with the certifier.</li>
+  <li><strong>Ask IronRidge</strong> to approve the module and its clamp. LONGi wants clamps at least 50&nbsp;mm long that overlap the frame by 10&ndash;12&nbsp;mm.</li>
+  <li><strong>Get the structure checked</strong> for 30 modules before touching the rails.</li>
+  <li><strong>Get written quotes</strong> for US stock, delivered, with serial numbers. See <a href="#module-sourcing">Module sourcing</a> for import duties.</li>
+</ol>
+
 <h2 id="himo-x10">Design: LONGi Hi-MO X10 Scientist 650&nbsp;W on string inverters</h2>
 <p><strong>This section details the three-row LONGi plan (plan A).</strong> The current choices are different modules; see <a href="#module-options">Recommended modules</a>. Plan A uses the LONGi Hi-MO X10 Scientist LR7-72HVD-650M: 2382&nbsp;&times;&nbsp;1134&nbsp;mm, 33.5&nbsp;kg, bifacial glass-glass, Voc 54.22&nbsp;V, Imp 14.49&nbsp;A. At this module size, microinverters stop making sense. A DS3 carries two 650&nbsp;W modules on 880&nbsp;VA (DC/AC ratio 1.48), and an IQ8P carries one on 475&nbsp;VA (1.37), so both clip heavily. The configurations below use string inverters instead. An earlier plan using 435&nbsp;W TOPCon modules has been dropped.</p>
 
@@ -453,9 +542,9 @@
   <tr><td>3 rows &times; 8 (compact)</td><td class="num">24</td><td class="num">15.6&nbsp;kW</td><td class="num">19.2 &times; 3.44&nbsp;m</td><td>Same as 3&nbsp;&times;&nbsp;9; suits a ~5&nbsp;kW third inverter (option F)</td></tr>
   <tr><td>2 rows &times; 10 (no new rails)</td><td class="num">20</td><td class="num">13.0&nbsp;kW</td><td class="num">24.0 &times; 2.29&nbsp;m</td><td>Fits the existing rail length; still extends 0.39&nbsp;m past each end and needs rail re-spacing</td></tr>
 </table>
-<p><strong>Maximum: 30 modules (19.5&nbsp;kW DC, +63% over today's 11.97&nbsp;kW).</strong> This depends on three things: replacing or lengthening the north&ndash;south rails to at least about 3.5&nbsp;m (see <a href="#rails">Extending the racking</a>), LONGi's clamp-zone rules allowing about 0.4&nbsp;m of module beyond the outermost rail at each end, and a structural check. 27 modules is the safe fallback that stays within today's east&ndash;west extent.</p>
+<p><strong>Maximum: 30 modules (19.5&nbsp;kW DC, +63% over today's 11.97&nbsp;kW).</strong> This depends on three things: replacing or lengthening the north&ndash;south rails to at least about 3.5&nbsp;m (see <a href="#rails">Extending the racking</a>), LONGi's clamp zone (500&ndash;600&nbsp;mm from each end, which allows the 0.39&nbsp;m overhang), and a structural check. 27 modules is the safe fallback that stays within today's east&ndash;west extent.</p>
 <ul>
-  <li><strong>Clamp zones.</strong> In landscape on north&ndash;south rails, clamps grip each module's long sides. Each 2.382&nbsp;m module needs two rails inside LONGi's clamp zones, so the existing ~0.8&nbsp;m rail pitch will have to be re-spaced. The rails attach to the pipes with clamps, so they can usually slide. Check the LONGi installation manual for the allowed zones and the load ratings that go with them.</li>
+  <li><strong>Clamp zones.</strong> In landscape on north&ndash;south rails, clamps grip each module's long sides. Each 2.382&nbsp;m module needs two rails inside LONGi's clamp zones, so the existing ~0.8&nbsp;m rail pitch will have to be re-spaced. The rails attach to the pipes with clamps, so they can usually slide. LONGi's manual puts the clamps 500&ndash;600&nbsp;mm from each end, which sets the two rails 1.18&ndash;1.38&nbsp;m apart.</li>
   <li><strong>Weight.</strong> 30 &times; 33.5&nbsp;kg = 1,005&nbsp;kg, against 706&nbsp;kg for the LG array (+42%).</li>
   <li><strong>Wind area.</strong> 81&nbsp;m&sup2; against 69&nbsp;m&sup2; (+18%), with a top edge about 0.2&ndash;0.4&nbsp;m higher. Have the posts, pipes and footings checked.</li>
 </ul>
@@ -1188,12 +1277,12 @@
   <li>That the local inspector treats the freestanding ground mount as exempt from rapid shutdown (NEC 690.12).</li>
   <li>The site design low temperature (&minus;14&nbsp;&deg;C is assumed; the installer used &minus;7.3&nbsp;&deg;C, so this check is the stricter one).</li>
   <li>The rail spacing and cross-pipe positions of the existing racking, and a structural check for the higher weight and wind area.</li>
-  <li>The cross-pipe spacing and overhang, and LONGi clamp-zone limits, which decide 30 versus 27 modules and the rail option (see <a href="#rails">Extending the racking</a>); the rail pitch from the photo (~0.8&nbsp;m) is an estimate.</li>
+  <li>The cross-pipe spacing and overhang, which decide the rail option (see <a href="#rails">Extending the racking</a>); the rail pitch from the photo (~0.8&nbsp;m) is an estimate.</li>
   <li>The rail length on two more rails; one measures 3.36&nbsp;m, enough for three rows of 1,038&ndash;1,045&nbsp;mm wide modules (see <a href="#three-row-fit">Three rows that fit</a>).</li>
   <li>That the Gateway is a Backup Gateway&nbsp;2.</li>
   <li>A written recycling quote for 42 panels, and whether the Creedmoor site takes them from a homeowner (see <a href="#disposal">Recycling and disposal</a>).</li>
   <li>For pallet-sourced modules: the exact part number, UL&nbsp;61730 listing, and whether the 2025 import paid IEEPA duties that could be refunded.</li>
-  <li>US availability and pricing of the LR7-72HVD-650M, and whether a Tesla Solar Inverter can be bought and commissioned without a Tesla-certified installer.</li>
+  <li>US availability, pricing, UL&nbsp;61730 status and IronRidge approval of the LR7-72HVD-650M (see <a href="#needs-650">650&nbsp;W needs</a>), and whether a Tesla Solar Inverter can be bought and commissioned without a Tesla-certified installer.</li>
 </ol>
 
 <h2 id="sources">Sources</h2>
