@@ -399,3 +399,32 @@ R2 minus R1                         1910 1410 2410
 2          -0.205
 3 x 10 Jinko minus 36 Qcells on existing rails, kWh/yr: +5483 (90% +4715 to +6316)
 3 x 10 Jinko minus 36 Qcells, $: +8394 (90% +5988 to +10815)
+
+v19. Needs for a 650 W class module
+Clamps 500-600 mm in: rails of one module 1.18-1.38 m apart; outer rail 0.11-0.21 m inside today's array edge
+Output per module, kWh/yr: median   lo90   hi90 
+   795    713    877 
+                                  median lo90 hi90
+Match a healthy 2016 array          16.6 16.0 17.1
+14,171 kWh/yr (2016 state filing)   17.8 16.2 19.9
+20,000 kWh/yr                       25.2 22.8 28.0
+25,000 kWh/yr                       31.5 28.5 35.0
+           modules rails clamps_wire inverter elec_permit
+L20           7010     0         750      250        2000
+L30_extend   10260   330        1000     3420        2750
+L30_new      10260  2240        1000     3420        2750
+      option   kwh kwh_lo kwh_hi total tot_lo tot_hi usd_per_kwh
+1        L20 15890  14270  17540 10000   8350  11660        0.63
+2 L30_extend 24480  21990  26980 17760  15400  20120        0.73
+3    L30_new 24480  21990  26980 19670  17250  22070        0.80
+L30 minus 36 Qcells, kWh/yr: +7850 (90% +6881 to +8888)
+L30 (extended rails) minus 36 Qcells, $: +7179 (90% +4398 to +9950)
+L20 minus 36 Qcells, kWh/yr: -720 (90% -1238 to -206)
+L20 minus 36 Qcells, $: -579 (90% -2202 to +1036)
+Each $0.10/W on the module price moves L20 by $1300 and L30 by $1950
+Mass: 670 kg for 20, 1005 kg for 30 (today 706); module 2.54 psf; widest module for 3 rows on 140 in rails 1155 mm
+Without buying modules, $:
+           median lo90  hi90
+L20          3000 1950  4050
+L30_extend   7500 6070  8940
+L30_new      9410 7880 10950
