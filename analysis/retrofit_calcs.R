@@ -771,3 +771,35 @@ at_lo <- 36 * 167.28 + fr + bos$N1
 cat(sprintf("N1 at the $167.28 listing: $%.0f (90%% %.0f-%.0f)\n", median(at_lo), quantile(at_lo, .05), quantile(at_lo, .95)))
 be <- (median(c17$T1 / optT1) * median(optN1) - median(fr + bos$N1)) / (36 * 410)
 cat(sprintf("Qcells price at which N1 and Jinko T1 cost the same per first-year kWh: $%.2f/W ($%.0f per module)\n", be, be * 410))
+
+## ---- v18: extending the racking for three rows of 1,134 mm modules (January 1, 2027) ------------
+# Rails today: 132 in (3.36 m). Needed: 138 in minimum, 140 in target. 20 rails (10 columns x 2).
+# Rule: BOSS splice (12 in long) anywhere except the outside cantilever, so it must sit between the cross pipes.
+# R1: cut and re-join existing rails. Each set of 6 rails (two each cut 70/62, 78/54, 86/46) makes 5 rails:
+#     70+70, 2 x (78+62), 2 x (86+54); the two 46 in pieces are left over.
+# R2: 20 new 14 ft (168 in) XR1000 rails cut to 140 in.
+# ASSUMPTIONS: 28 existing rails (counted from the photo); BOSS $7.77-13.68 and 14 ft rail $68.94-123.52
+# (listings, January 1, 2027); blade and consumables $60-120; parcel $15-40; rail freight $150-300. Labor excluded.
+set.seed(27525)
+cat("\nv18. Extending the racking\n")
+kerf <- 0.125
+joins <- rbind(c(70, 70), c(78, 62), c(78, 62), c(86, 54), c(86, 54))
+rail_in <- rowSums(joins) - kerf                                     # worst case: whole kerf lost from one joint
+for (ps in c(90, 108)) {                                            # cross-pipe spacing 7.5 ft or 9 ft
+  ov <- (140 - ps) / 2
+  clr <- min(pmin(joins[, 1] - ov, 140 - joins[, 1] - ov)) - 6       # splice edge to the nearest pipe
+  cat(sprintf("Pipes %.1f ft apart: rail overhang %.0f in (%.2f m) today, %.0f in (%.2f m) at 140 in; splice edge at least %.0f in from a pipe\n",
+              ps / 12, (132 - ps) / 2, (132 - ps) / 2 * 0.0254, ov, ov * 0.0254, clr))
+}
+cat(sprintf("Re-joined rails: %.1f in or longer, against 138 in needed; 24 rails cut, 20 made, 20 splices, 4 of 28 left whole\n", min(rail_in)))
+r1 <- 20 * runif(N, 7.77, 13.68) + runif(N, 60, 120) + runif(N, 15, 40)
+r2 <- 20 * runif(N, 68.94, 123.52) + runif(N, 60, 120) + runif(N, 150, 300)
+print(round(rbind("R1 cut and re-join existing rails" = q90(r1), "R2 new 14 ft rails" = q90(r2), "R2 minus R1" = q90(r2 - r1)), -1))
+q3 <- data.frame(option = c("Jinko 590, 3 x 10", "LONGi 650, 3 x 10"), L = c(2278, 2382), kg = c(31.0, 33.5))
+q3$area_m2 <- 30 * q3$L * 1134 / 1e6; q3$area_pct <- 100 * (q3$area_m2 / 68.88 - 1)
+q3$mass_kg <- 30 * q3$kg; q3$mass_pct <- 100 * (q3$mass_kg / 705.6 - 1)
+q3$past_end_m <- ((10 * q3$L + 180) / 1000 - ew_now) / 2
+q3$rail_past_end_m <- q3$past_end_m - q3$L / 4000                     # outer rail with quarter-point clamps; negative = inside
+print(q3, digits = 3)
+t3c <- m15$T3 + rk$A + el$A + iv$A
+dif(optT3, optN1, "3 x 10 Jinko minus 36 Qcells on existing rails, kWh/yr"); dif(t3c, c17$N1, "3 x 10 Jinko minus 36 Qcells, $")
