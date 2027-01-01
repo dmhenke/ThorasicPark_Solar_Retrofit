@@ -275,3 +275,48 @@ $ per first-year kWh, base / high: A 0.66 / 0.53; B 0.72 / 0.57; E 0.63 / 0.51; 
 2   11      90.0   256.5
 3   12      89.3   254.5
 4   25      80.2   228.6
+
+v14. Module options by fit on the existing frame
+                       option  n kWdc ew_m  over_m stack_m rail_m rail_ok
+                  LG285 today 42 12.0 23.2  0.0000    3.04   3.09     yes
+              X10 650, 2 rows 20 13.0 24.0  0.3900    2.29   2.34     yes
+              X10 650, 3 rows 30 19.5 24.0  0.3900    3.44   3.49      no
+     HJT 480 (166 mm), 3 rows 33 15.8 23.2  0.0070    3.15   3.20 measure
+     HJT 400 (166 mm), 3 rows 39 15.6 23.1 -0.0825    3.15   3.20 measure
+ REC Alpha Pure 2 430, 3 rows 36 15.5 22.6 -0.3100    3.16   3.21 measure
+      Qcells G10+ 410, 3 rows 36 14.8 22.8 -0.2260    3.17   3.23 measure
+     HJT 730 (210 mm), 2 rows 20 14.6 24.0  0.4000    2.63   2.68     yes
+        LONGi S10 510, 3 rows 39 19.9 23.6  0.2100    3.44   3.49      no
+        Jinko 5.0 510, 3 rows 39 19.9 23.1 -0.0370    3.44   3.49      no
+ mass_kg area_m2
+     706    68.9
+     670    54.0
+    1005    81.0
+     891    71.7
+     916    71.0
+     781    69.8
+     792    70.7
+      NA    62.1
+     916    79.6
+     858    77.9
+                 voc_cold vmp_hot kWdc
+X10, 5 in series    292.2   193.1  3.2
+HJT, 9 in series    525.2   362.5  4.3
+HJT, 7 in series    408.5   281.9  3.4
+F1: DC/AC per SMA 1.30 (6.5 kW DC on 5 kW AC; usable DC 5.3 kW)
+HJT Imp with 3-9% rear gain: 10.7-11.4 A (SMA 15 A, Tesla 13 A per input: no jumpers)
+                                  median  lo90  hi90
+LG today, if healthy               13160 11840 14490
+F1: 20 X10, 2 rows, 2 SMA          15890 14270 17540
+F2: 33 HJT, 3 rows, 2 SMA + Tesla  19980 17940 22050
+A: 30 X10, 3 rows, new rails       24480 21990 26980
+    fob  mip median  lo90  hi90 ad_extra
+F1 1860 5430  12110 11410 12820     4440
+F2 2940 6570  15100 14100 16100     7020
+A  3040 8890  17600 16670 18540     7270
+  option                   modules median  lo90  hi90 usd_per_kwh
+1     F1 new import, before AD/CVD  15110 13840 16380        0.95
+2     F1    US stock, $0.40-0.60/W   9500  7850 11140        0.60
+3     F2 new import, before AD/CVD  22010 20260 23760        1.10
+4      A new import, before AD/CVD  26520 24460 28560        1.08
+5      A    US stock, $0.40-0.60/W  18670 16070 21270        0.76
