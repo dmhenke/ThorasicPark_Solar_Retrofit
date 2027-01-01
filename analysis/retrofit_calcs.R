@@ -585,12 +585,11 @@ print(data.frame(year = yr, floor_pct = fl, floor_W = round(285 * fl / 100, 1)))
 ## ---- v14: module options ranked by fit on the existing frame (January 2027) ----------------
 # Question: which module needs the least racking work? Rows run in landscape across N-S rails, so the
 # binding dimension is rows x module WIDTH. Required rail = module stack + 1 in (25.4 mm) at each end.
-# Existing rail length is NOT documented. A camera-pose fit to the manual's cover photo (reprojection
-# error about 3.5 px) puts the rail ends 5-7 cm below and 9-18 cm above the LG modules, so about
-# 3.18-3.30 m in total. This is a screening estimate; measure before ordering.
+# Existing rail length: 3.36 m, MEASURED by the owner on January 1, 2027 (close to a stock 11 ft, 132 in rail).
+# It replaces a 3.18-3.30 m estimate from the manual's cover photo. Repeat on two more rails before ordering.
 set.seed(27521)
 cat("\nv14. Module options by fit on the existing frame\n")
-ew_now <- 14 * 1.640 + 13 * gap; rail_photo <- c(3.18, 3.30)
+ew_now <- 14 * 1.640 + 13 * gap; rail_meas <- 3.36
 fx <- data.frame(
   option = c("LG285 today", "X10 650, 2 rows", "X10 650, 3 rows", "HJT 480 (166 mm), 3 rows",
              "HJT 400 (166 mm), 3 rows", "REC Alpha Pure 2 430, 3 rows", "Qcells G10+ 410, 3 rows",
@@ -608,7 +607,7 @@ fx$stack_m <- (fx$rows * fx$W + (fx$rows - 1) * 1000 * gap) / 1000
 fx$rail_m <- fx$stack_m + 2 * 0.0254
 fx$area_m2 <- fx$n * fx$L * fx$W / 1e6
 fx$mass_kg <- fx$n * fx$kg
-fx$rail_ok <- ifelse(fx$rail_m <= rail_photo[1], "yes", ifelse(fx$rail_m <= rail_photo[2], "measure", "no"))
+fx$rail_ok <- ifelse(fx$rail_m <= rail_meas, "yes", "no")
 print(format(fx[, c("option", "n", "kWdc", "ew_m", "over_m", "stack_m", "rail_m", "rail_ok", "mass_kg", "area_m2")],
              digits = 3), row.names = FALSE)
 
@@ -697,3 +696,78 @@ cat(sprintf("T1 as a new Alibaba import (22 modules): $%.0f (90%% %.0f-%.0f) bef
             median(i1$cost), quantile(i1$cost, .05), quantile(i1$cost, .95), i1$ad))
 d21 <- optF1 - optT1
 cat(sprintf("X10 minus Jinko 590: %+.0f kWh/yr (90%% %+.0f to %+.0f)\n", median(d21), quantile(d21, .05), quantile(d21, .95)))
+
+## ---- v16: removing the 42 existing LG modules from the site (January 1, 2027) -------------------
+# Datasheet: 1640 x 1000 x 35 mm, 16.8 +/- 0.5 kg each. Start point: ZIP 27514.
+# ASSUMPTIONS (no recycler has quoted; every price below must be replaced by a quote):
+#   recycling fee $15-45 per module (range in 2026 consumer guides); truck or trailer hire $60-150 per day;
+#   road distance = 1.2 x great circle; $0.30-0.70 per mile; pickup of two pallets $250-700;
+#   resale: 15-32 of 42 pass testing and sell locally at $20-60 each, the rest are recycled.
+set.seed(27523)
+cat("\nv16. Disposal of the 42 existing modules\n")
+n_old <- 42; kg_old <- 16.8
+cat(sprintf("Load: %.0f kg (%.0f lb, %.2f short tons); %.1f m3 (%.0f cubic feet); 2 pallets of 21, %.0f kg and %.2f m of modules each\n",
+            n_old * kg_old, n_old * kg_old * 2.20462, n_old * kg_old * 2.20462 / 2000,
+            n_old * 1.64 * 0.035, n_old * 1.64 * 0.035 * 35.3147, 21 * kg_old, 21 * 0.035))
+gc_mi <- function(la, lo, la0 = 35.97, lo0 = -79.03) { r <- pi / 180
+  3958.8 * acos(sin(la * r) * sin(la0 * r) + cos(la * r) * cos(la0 * r) * cos((lo - lo0) * r)) }
+# Approximate town coordinates, good to a few miles
+mi <- 1.2 * c(Creedmoor = gc_mi(36.12, -78.68), Salisbury = gc_mi(35.67, -80.50), Charlotte = gc_mi(35.31, -80.93))
+cat("Estimated one-way road miles:", paste(names(mi), round(mi, -1), collapse = ", "), "\n")
+fee <- runif(N, 15, 45); hire <- runif(N, 60, 150); permile <- runif(N, 0.30, 0.70)
+haul <- function(m) hire + 2 * m * permile
+n_ok <- round(runif(N, 15, 32)); price <- runif(N, 20, 60)
+disp <- list("Recycle, self-haul to Creedmoor" = n_old * fee + haul(mi[["Creedmoor"]]),
+             "Recycle, self-haul to Salisbury" = n_old * fee + haul(mi[["Salisbury"]]),
+             "Recycle, pickup of two pallets" = n_old * fee + runif(N, 250, 700),
+             "Sell the good ones, recycle the rest" = (n_old - n_ok) * fee + haul(mi[["Creedmoor"]]) - n_ok * price)
+t16 <- t(sapply(disp, function(x) round(q90(x), -1))); colnames(t16) <- c("median", "lo90", "hi90")
+cat("Net cost in $ (negative = income)\n"); print(t16)
+
+## ---- v17: three rows of narrow modules on the measured 3.36 m rails (January 1, 2027) -----------
+# The measurement confirms that 3 rows x 12 of 1,040-1,045 mm wide modules fit without new rails.
+#   N1: 36 Qcells Q.PEAK DUO BLK ML-G10+ 410 W (PERC, 1879 x 1045 mm, 22.0 kg), both SMAs, 4 strings of 9
+#   N2: the same 36 modules, SMAs 11 + 11 and a Tesla Solar Inverter 7.6 with 7 + 7 (no inverter cap)
+#   N3: 36 REC Alpha Pure 2 430 W (HJT, 1865 x 1040 mm, 21.7 kg), strings as N2
+# Prices, January 1, 2027: Qcells $167.28 (A1 SolarStore, clearance, $0.41/W) and 32 for $6,112 with shipping
+# (Tower Solar, $0.47/W); $0.79/W elsewhere. REC $308-355 ($0.72-0.83/W), out of stock at the dealers checked.
+# ASSUMPTIONS: Qcells $0.41-0.55/W; clipping N1 2-5 % (as v10, DC/AC 1.48), N2 and N3 0-1 %;
+# temperature gain vs LG: Qcells 1.0-1.7 % (-0.34 %/C), REC 2.2-3.8 % (-0.24 %/C); first-year loss 1.5 % and 1 %;
+# no rear-side gain (opaque backsheets); freight $300-700; racking, electrical and inverter items as v14.
+set.seed(27524)
+cat("\nv17. Three rows of narrow modules on the measured 3.36 m rails\n")
+cat(sprintf("Rail needed for 3 rows of 1134 mm modules: %.2f m, %.0f cm more than measured; widest module that fits 3 rows: %.0f mm\n",
+            3 * 1.134 + 2 * gap + 2 * 0.0254, 100 * (3 * 1.134 + 2 * gap + 2 * 0.0254 - rail_meas),
+            1000 * (rail_meas - 2 * 0.0254 - 2 * gap) / 3))
+qc <- list(p = 410, voc = 45.37, isc = 11.20, vmp = 37.64, imp = 10.89, b_voc = -0.27, g = -0.34, a = 0.04)
+rc <- list(p = 430, voc = 49.3,  isc = 10.81, vmp = 42.8,  imp = 10.05, b_voc = -0.24, g = -0.24, a = 0.04)
+print(round(rbind("Qcells, 9 in series" = hv(qc, 9), "Qcells, 11 in series" = hv(qc, 11), "Qcells, 7 in series" = hv(qc, 7),
+                  "REC, 11 in series" = hv(rc, 11), "REC, 7 in series" = hv(rc, 7)), 1))
+g3 <- data.frame(option = c("Qcells 410", "REC 430"), L = c(1879, 1865), W = c(1045, 1040), kg = c(22.0, 21.7))
+g3$ew_m <- (12 * g3$L + 220) / 1000; g3$past_end_m <- (g3$ew_m - ew_now) / 2
+g3$rail_m <- (3 * g3$W + 40 + 50.8) / 1000; g3$mass_kg <- 36 * g3$kg; g3$area_m2 <- 36 * g3$L * g3$W / 1e6
+print(g3, digits = 4)
+tg_q <- runif(N, 0.010, 0.017); tg_r <- runif(N, 0.022, 0.038)
+base_q <- sy * (1 + tg_q) * (1 - 0.015); base_r <- sy * (1 + tg_r) * (1 - 0.01)
+optN1 <- 36 * 0.41 * e_sma * (1 - runif(N, 0.02, 0.05)) * base_q
+optN2 <- (22 * 0.41 * e_sma + 14 * 0.41) * (1 - runif(N, 0, 0.01)) * base_q
+optN3 <- (22 * 0.43 * e_sma + 14 * 0.43) * (1 - runif(N, 0, 0.01)) * base_r
+mq <- 36 * 410 * runif(N, 0.41, 0.55) + fr; mr <- 36 * 430 * runif(N, 0.72, 0.83) + fr
+k17 <- list(N1 = optN1, N2 = optN2, N3 = optN3, T1 = optT1)
+bos <- list(N1 = rk$F1 + el$F1 + iv$F1, N2 = rk$F2 + el$F2 + iv$F2, N3 = rk$F2 + el$F2 + iv$F2,
+            T1 = rk$F1 + el$F1 + iv$F1)
+m17 <- list(N1 = mq, N2 = mq, N3 = mr, T1 = m15$T1)
+c17 <- Map(`+`, m17, bos)
+t17 <- do.call(rbind, lapply(names(k17), function(o) {
+  k <- round(q90(k17[[o]]), -1); m <- round(q90(m17[[o]]), -1); q <- round(q90(c17[[o]]), -1)
+  data.frame(option = o, kwh = k[[1]], kwh_lo = k[[2]], kwh_hi = k[[3]], mod = m[[1]], mod_lo = m[[2]], mod_hi = m[[3]],
+             total = q[[1]], tot_lo = q[[2]], tot_hi = q[[3]], usd_per_kwh = round(median(c17[[o]] / k17[[o]]), 2))
+}))
+print(t17)
+dif <- function(a, b, u) cat(sprintf("%s: %+.0f (90%% %+.0f to %+.0f)\n", u, median(a - b), quantile(a - b, .05), quantile(a - b, .95)))
+dif(optN1, optT1, "N1 minus Jinko T1, kWh/yr"); dif(c17$N1, c17$T1, "N1 minus Jinko T1, $")
+dif(optN2, optN1, "N2 minus N1 (third inverter), kWh/yr"); dif(c17$N2, c17$N1, "N2 minus N1 (third inverter), $")
+at_lo <- 36 * 167.28 + fr + bos$N1
+cat(sprintf("N1 at the $167.28 listing: $%.0f (90%% %.0f-%.0f)\n", median(at_lo), quantile(at_lo, .05), quantile(at_lo, .95)))
+be <- (median(c17$T1 / optT1) * median(optN1) - median(fr + bos$N1)) / (36 * 410)
+cat(sprintf("Qcells price at which N1 and Jinko T1 cost the same per first-year kWh: $%.2f/W ($%.0f per module)\n", be, be * 410))
