@@ -382,3 +382,20 @@ N2 minus N1 (third inverter), kWh/yr: +600 (90% +349 to +865)
 N2 minus N1 (third inverter), $: +3923 (90% +2130 to +5707)
 N1 at the $167.28 listing: $9517 (90% 8454-10589)
 Qcells price at which N1 and Jinko T1 cost the same per first-year kWh: $0.53/W ($216 per module)
+
+v18. Extending the racking
+Pipes 7.5 ft apart: rail overhang 21 in (0.53 m) today, 25 in (0.64 m) at 140 in; splice edge at least 23 in from a pipe
+Pipes 9.0 ft apart: rail overhang 12 in (0.30 m) today, 16 in (0.41 m) at 140 in; splice edge at least 32 in from a pipe
+Re-joined rails: 139.9 in or longer, against 138 in needed; 24 rails cut, 20 made, 20 splices, 4 of 28 left whole
+                                  median lo90 hi90
+R1 cut and re-join existing rails    330  270  400
+R2 new 14 ft rails                  2240 1750 2730
+R2 minus R1                         1910 1410 2410
+             option    L   kg area_m2 area_pct mass_kg mass_pct past_end_m
+1 Jinko 590, 3 x 10 2278 31.0    77.5     12.5     930     31.8      -0.13
+2 LONGi 650, 3 x 10 2382 33.5    81.0     17.6    1005     42.4       0.39
+  rail_past_end_m
+1          -0.699
+2          -0.205
+3 x 10 Jinko minus 36 Qcells on existing rails, kWh/yr: +5483 (90% +4715 to +6316)
+3 x 10 Jinko minus 36 Qcells, $: +8394 (90% +5988 to +10815)
