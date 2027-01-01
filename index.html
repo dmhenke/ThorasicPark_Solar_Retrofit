@@ -120,7 +120,7 @@
 <body>
 <div class="topbar"><div class="inner">
   <a class="brand" href="#top">ThorasicPark Solar Retrofit</a>
-  <nav><a href="#module-options">Module fit</a><a href="#himo-x10">Design</a><a href="#rails">Rails</a><a href="#costs">Costs</a><a href="#installer-vs-plan">Installer</a><a href="#module-sourcing">Modules</a><a href="#sources">Sources</a><a href="whole-home-backup.html">Whole-home backup</a></nav>
+  <nav><a href="#module-options">Modules to buy</a><a href="#himo-x10">Design</a><a href="#rails">Rails</a><a href="#costs">Costs</a><a href="#installer-vs-plan">Installer</a><a href="#module-sourcing">Modules</a><a href="#sources">Sources</a><a href="whole-home-backup.html">Whole-home backup</a></nav>
   <button class="toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle light/dark">&#9680;</button>
 </div></div>
 <header id="top">
@@ -133,7 +133,7 @@
     <h1>Re-panelling a 2016 PV array with LONGi 650&nbsp;W modules <span>around an existing Tesla Powerwall&nbsp;2</span></h1>
     <p class="dek">How many LONGi Hi-MO X10 modules fit on the existing racking, which string inverters (including the existing Sunny Boys) can run them, why Victron does not fit, and Monte Carlo energy estimates with 90% intervals.</p>
     <div class="meta">Chapel Hill, NC &middot; Duke Energy &middot; Analysis as of January 1, 2027 &middot; Planning document, not a stamped design</div>
-    <div class="cta"><a class="solid" href="#module-options">Module options</a><a href="#himo-x10">Design</a><a href="#installer-vs-plan">Installer vs plan</a><a href="#module-sourcing">Module sourcing</a><a href="#rails">Rails</a><a href="whole-home-backup.html">Whole-home backup</a></div>
+    <div class="cta"><a class="solid" href="#module-options">Recommended modules</a><a href="#himo-x10">Design</a><a href="#installer-vs-plan">Installer vs plan</a><a href="#module-sourcing">Module sourcing</a><a href="#rails">Rails</a><a href="whole-home-backup.html">Whole-home backup</a></div>
   </div>
 </header>
 
@@ -154,7 +154,7 @@
   <tr><td>Interconnection</td><td>Requested from Duke in December 2015 for a maximum export of 10&nbsp;kW AC. Passed final electrical and building inspections on February&nbsp;5, 2016; Duke approved energizing on February&nbsp;24, 2016</td></tr>
   <tr><td>Storage</td><td>1 &times; Tesla Powerwall&nbsp;2 (13.5&nbsp;kWh, 5&nbsp;kW continuous), Backup Gateway, added 2021</td></tr>
   <tr><td>How they connect</td><td>The two Sunny Boys are <em>AC-coupled</em>: their AC outputs land in panels that the Tesla Backup Gateway meters and switches. They do not connect into the Powerwall's own inverter, because a Powerwall&nbsp;2 has no solar (DC) input. The 2021 work order covers only the Powerwall, Gateway and monitoring, with no change to the solar inverters. In 2016 the PV feeder was tapped into the 200&nbsp;A service panel. Whether the 2021 work left those taps on the grid side or the backup side of the Gateway is not documented. Tesla's 7.68&nbsp;kW cap means both (10&nbsp;kW AC) should not be on the backup side. Quick check: if solar keeps producing during a grid outage, at least one is on the backup side. (Ignore the two Secure Power outlets at the inverters, which work in an outage either way.)</td></tr>
-  <tr><td>Goal</td><td>Replace all modules with LONGi Hi-MO X10 Scientist 650&nbsp;W on the existing racking, keep the Powerwall and, where possible, the Sunny Boys, and avoid inverter clipping</td></tr>
+  <tr><td>Goal</td><td>Replace all modules with higher-efficiency ones on the existing racking (see <a href="#module-options">Recommended modules</a>), keep the Powerwall and, where possible, the Sunny Boys, and avoid inverter clipping</td></tr>
 </table>
 
 <h2>Binding constraints</h2>
@@ -170,13 +170,47 @@
   <strong>Does a bigger system lose the rider?</strong> Duke's FAQ says <a href="https://www.duke-energy.com/business/products/renewables/generate-your-own/utility-scale-interconnection">increasing system size does not affect grandfathering under the legacy rider</a>. That page predates the January 2027 move and we found nothing in it about changes made afterward, when Rider NMB is closed to new applicants. Ask Duke in writing whether an upgrade filed in 2027 stays on Rider NMB. If Duke can't confirm before December 31, filing a complete request by then is the cautious choice.
 </div>
 
-<h2 id="module-options">Module options that fit the existing frame (January 2027)</h2>
-<p>This section compares modules by price, efficiency, cell technology and, above all, how much of the 2016 racking can stay. The current plan, 30 LONGi modules in three rows, still makes the most energy, but it needs new or spliced rails. Two alternatives avoid that work.</p>
+<h2 id="module-options">Recommended replacement modules (January 2027)</h2>
+<p>This section ranks modules by how much of the 2016 racking can stay, then by electrical fit with the Sunny Boys, US supply, price, efficiency and cell technology. TOPCon modules were excluded earlier and are now back in the comparison. That changes the first choice.</p>
 <div class="callout">
-  <strong>Recommendation.</strong> For the least work and cost, install <strong>20 LONGi Hi-MO X10 modules (LR7-72HVD, 650&ndash;665&nbsp;W) in two rows</strong>. They fit on the existing rails, use the four existing DC circuits, and need no third inverter. Expect about 15,890&nbsp;kWh/yr (90% interval 14,270&ndash;17,540) from 13&nbsp;kW.<br><br>
-  The <strong>closest physical match</strong> is a 480&nbsp;W heterojunction (HJT) module, 2,094&nbsp;&times;&nbsp;1,038&nbsp;mm: 33 of them cover 23.23&nbsp;m against today's 23.22&nbsp;m. Choose it only if the rails measure at least 3.21&nbsp;m and the seller proves a UL listing.<br><br>
-  <strong>Before ordering:</strong> measure three rails, and measure volts and amps at both inputs of each Sunny Boy. A failed string circuit would starve new modules just as it does the old ones.
+  <strong>First choice: 20 Jinko Eagle G6B 590&nbsp;W modules (JKM590N-72HL4-BDV) in two rows.</strong> They fit inside today's outline, use the existing rails, circuits and inverters, and have a UL&nbsp;61730 installation manual. Two US dealers list them as available, at $331&ndash;342 each. Expect about 14,540&nbsp;kWh/yr (90% interval 13,060&ndash;16,030) for about $9,870 ($8,700&ndash;11,030).<br><br>
+  <strong>For more output, use the same module in three rows:</strong> 30 modules make about 22,110&nbsp;kWh/yr, but need 3.49&nbsp;m rails and a third inverter, about $18,970 in all.<br><br>
+  <strong>Diagnose first.</strong> Twenty new modules would make only about 10% more than today's array would if healthy (13,160&nbsp;kWh/yr). If the present shortfall is a failed string circuit, repairing it could recover much of the output for far less, and new modules would suffer from the same fault.
 </div>
+
+<h3>Top three, in two rows on the existing rails</h3>
+<div style="overflow-x:auto">
+<table class="cmp">
+  <tr><th></th><th>1. Jinko Eagle G6B 590&nbsp;W</th><th>2. Canadian Solar TOPBiHiKu6 620&nbsp;W</th><th>3. LONGi Hi-MO X10 650&nbsp;W</th></tr>
+  <tr><td><strong>Part number</strong></td><td>JKM590N-72HL4-BDV</td><td>CS6.2-66TB-620HR</td><td>LR7-72HVD-650M</td></tr>
+  <tr><td><strong>Cell type / efficiency</strong></td><td>TOPCon / 22.8%</td><td>TOPCon / 23.0%</td><td>Back contact (HPBC&nbsp;2.0) / 24.1%</td></tr>
+  <tr><td><strong>Size</strong></td><td>2278 &times; 1134&nbsp;mm</td><td>2382 &times; 1134&nbsp;mm</td><td>2382 &times; 1134&nbsp;mm</td></tr>
+  <tr><td><strong>East&ndash;west fit, 10 columns</strong></td><td><strong>0.13&nbsp;m inside each end</strong></td><td>0.39&nbsp;m past each end</td><td>0.39&nbsp;m past each end</td></tr>
+  <tr><td><strong>Racking work</strong></td><td>Slide 20 rails; no new ones</td><td>Slide 20 rails; no new ones</td><td>Slide 20 rails; no new ones</td></tr>
+  <tr><td><strong>Weight, 20 modules</strong> (today 706&nbsp;kg)</td><td>620&nbsp;kg</td><td>668&nbsp;kg</td><td>670&nbsp;kg</td></tr>
+  <tr><td><strong>Operating current with rear-side gain</strong> (Sunny Boy limit 15&nbsp;A)</td><td><strong>13.8&ndash;14.4&nbsp;A: within limit</strong></td><td>14.9&ndash;15.6&nbsp;A: brief clipping</td><td>14.9&ndash;15.6&nbsp;A: brief clipping</td></tr>
+  <tr><td><strong>DC size</strong></td><td>11.8&nbsp;kW</td><td>12.4&nbsp;kW</td><td>13.0&nbsp;kW</td></tr>
+  <tr><td><strong>Energy, kWh/yr (90%)</strong></td><td>14,540 (13,060&ndash;16,030)</td><td>15,160 (13,620&ndash;16,720)</td><td>15,890 (14,270&ndash;17,540)</td></tr>
+  <tr><td><strong>US supply, January&nbsp;1, 2027</strong></td><td>Listed as available at two dealers; a third is out of stock</td><td>360 listed in stock at one dealer, assembled in the US</td><td><strong>None confirmed.</strong> Listings at a US dealer are out of stock</td></tr>
+  <tr><td><strong>US price</strong></td><td>$331&ndash;342 each ($0.56&ndash;0.58/W)</td><td>$370.50 each ($0.59/W)</td><td>$0.40&ndash;0.60/W, assumed</td></tr>
+  <tr><td><strong>Whole project, self-managed (90%)</strong></td><td>$9,870 (8,700&ndash;11,030)</td><td>$10,810 (9,720&ndash;11,910)</td><td>$9,990 (8,340&ndash;11,650), if US stock is found</td></tr>
+  <tr><td><strong>$ per first-year kWh</strong></td><td>0.68</td><td>0.71</td><td>0.63</td></tr>
+</table>
+</div>
+<p class="small">All three use strings of 5 on the four existing circuits, both Sunny Boys and no third inverter, so solar stops during an outage. The cost model prices the Jinko at $0.50&ndash;0.58/W, which includes an out-of-stock dealer's price. Totals include $300&ndash;700 freight but no spares; full pallets hold 27&ndash;36 modules. Model: <code>analysis/retrofit_calcs.R</code>, section v15.</p>
+
+<h3>Why this order</h3>
+<ul>
+  <li><strong>Jinko first:</strong> it is the only large module here that stays inside the present outline and under the Sunny Boys' current limit. Its US manual sets the clamps a quarter of the way in from each end (&plusmn;50&nbsp;mm), which puts the two rails of each module about 1.14&nbsp;m apart.</li>
+  <li><strong>Canadian Solar second:</strong> 4% more energy and the clearest stock listing, but a higher price and 0.39&nbsp;m of overhang at each end.</li>
+  <li><strong>LONGi X10 third, on supply alone:</strong> it would make about 1,350&nbsp;kWh/yr more than the Jinko (90% interval 1,035&ndash;1,686). Move it to first if a seller can prove UL-listed stock already in the US at $0.50/W or less.</li>
+</ul>
+
+<h3>TOPCon: what to weigh</h3>
+<ul>
+  <li><strong>Moisture and UV aging.</strong> In Fraunhofer ISE's accelerated tests of 20 TOPCon types, average damp-heat loss was higher than for older PERC modules. Lab tests do not give a yearly loss rate, and a three-year desert trial found TOPCon degraded least. For humid North Carolina, buy glass-glass modules, as both TOPCon picks are, and ask for damp-heat test results.</li>
+  <li><strong>Patent dispute.</strong> In September 2026 First Solar moved to withdraw the complaint that sought to block TOPCon imports. That termination was under Commission review in November. Its federal lawsuits against Jinko, Canadian Solar and Trina continue. The risk to a buyer is mainly future supply and warranty support.</li>
+</ul>
 
 <h3>Module width decides the racking work</h3>
 <p>The modules lie in landscape across north&ndash;south rails, so the rails must be as long as the combined <em>widths</em> of the rows, plus 1&nbsp;inch at each end. Nearly every current module is 1,134&nbsp;mm wide, against 1,000&nbsp;mm for the LG. Three rows of those need 3.49&nbsp;m rails.</p>
@@ -187,7 +221,7 @@
 <text x="252" y="59" font-size="12.5" text-anchor="end" fill="#1d2330">Today: LG 285 W, 3 rows</text>
 <rect x="262" y="47" width="426.4" height="16" rx="2" fill="#10b981" opacity="0.8"/>
 <text x="751.9" y="59" font-size="12.5" fill="#1d2330">3.09 m: fits</text>
-<text x="252" y="89" font-size="12.5" text-anchor="end" fill="#1d2330">LONGi X10 650 W, 2 rows</text>
+<text x="252" y="89" font-size="12.5" text-anchor="end" fill="#1d2330">Any 1,134 mm module, 2 rows</text>
 <rect x="262" y="77" width="322.9" height="16" rx="2" fill="#10b981" opacity="0.8"/>
 <text x="751.9" y="89" font-size="12.5" fill="#1d2330">2.34 m: fits</text>
 <text x="252" y="119" font-size="12.5" text-anchor="end" fill="#1d2330">HJT 730 W (1,303 mm wide), 2 rows</text>
@@ -214,54 +248,26 @@
   <figcaption>Rail length needed by each option, with 20&nbsp;mm between rows. The existing rails extend visibly past the modules at both edges in the 2016 photo. Fitting the camera position puts them at roughly 3.18&ndash;3.30&nbsp;m, but that is a screening estimate, not a measurement.</figcaption>
 </figure>
 
-<h3>Options compared</h3>
+<h3>Other modules considered</h3>
 <div style="overflow-x:auto">
 <table class="cmp">
-  <tr><th>Module and layout</th><th>Cell type</th><th class="num">Efficiency</th><th class="num">Modules / DC</th><th class="num">East&ndash;west fit</th><th>Racking work</th><th>Verdict</th></tr>
-  <tr><td><strong>1. LONGi Hi-MO X10 650&nbsp;W</strong><br>2382 &times; 1134&nbsp;mm, 2 rows &times; 10</td><td>Back contact (HPBC&nbsp;2.0)</td><td class="num">24.1%</td><td class="num">20 / 13.0&nbsp;kW</td><td class="num">+0.39&nbsp;m each end</td><td>Slide 20 rails to new positions. No cutting, no new rails</td><td><strong>Least work.</strong> 5% lighter than today's array, with 22% less wind area</td></tr>
-  <tr><td><strong>2. HJT 480&nbsp;W</strong> (166&nbsp;mm cells)<br>2094 &times; 1038&nbsp;mm, 3 rows &times; 11</td><td>Heterojunction</td><td class="num">22.1%</td><td class="num">33 / 15.8&nbsp;kW</td><td class="num">+0.01&nbsp;m each end</td><td>Slide 22 rails. No new rails <em>if</em> they measure 3.21&nbsp;m or more</td><td><strong>Best fit, weaker supply.</strong> Older format; Huasun has stopped making its version. 26% heavier than today</td></tr>
-  <tr><td><strong>3. LONGi Hi-MO X10 650&nbsp;W</strong><br>3 rows &times; 10 (current plan)</td><td>Back contact</td><td class="num">24.1%</td><td class="num">30 / 19.5&nbsp;kW</td><td class="num">+0.39&nbsp;m each end</td><td><a href="#rails">20 new or spliced rails</a>, plus a structural check</td><td><strong>Most energy.</strong> 42% heavier, 18% more wind area</td></tr>
-  <tr><td>4. REC Alpha Pure&nbsp;2 430&nbsp;W<br>1865 &times; 1040&nbsp;mm, 3 rows &times; 12</td><td>Heterojunction</td><td class="num">22.2%</td><td class="num">36 / 15.5&nbsp;kW</td><td class="num">0.31&nbsp;m inside</td><td>As option 2, if the rails measure 3.22&nbsp;m or more</td><td><strong>US-market backup for option&nbsp;2.</strong> UL&nbsp;61730, 20-year product warranty. Price not checked</td></tr>
-  <tr><td>5. Qcells Q.PEAK DUO ML-G10+ 410&nbsp;W<br>1879 &times; 1045&nbsp;mm, 3 rows &times; 12</td><td>PERC (older)</td><td class="num">20.9%</td><td class="num">36 / 14.8&nbsp;kW</td><td class="num">0.23&nbsp;m inside</td><td>As option 2, if the rails measure 3.23&nbsp;m or more</td><td>Easy to buy in the US at $0.79&ndash;1.04/W, but the least efficient</td></tr>
-  <tr><td>6. HJT 730&nbsp;W (210&nbsp;mm cells)<br>2384 &times; 1303&nbsp;mm, 2 rows &times; 10</td><td>Heterojunction</td><td class="num">23.5%</td><td class="num">20 / 14.6&nbsp;kW</td><td class="num">+0.40&nbsp;m each end</td><td>Slide the rails; no new ones</td><td><strong>Not with the Sunny Boys.</strong> Its 17.3&nbsp;A exceeds their 15&nbsp;A input limit</td></tr>
+  <tr><th>Module</th><th>Why it is not in the top three</th></tr>
+  <tr><td><strong>Jinko Tiger Neo 3.0 670&nbsp;W</strong> (TOPCon, 24.8%)</td><td>15.6&nbsp;A before any rear-side gain, above the Sunny Boys' 15&nbsp;A. Jinko does not market it in the US</td></tr>
+  <tr><td><strong>Trina Vertex N 600&ndash;625&nbsp;W</strong>, NEG19RC.20 (TOPCon)</td><td>A sound substitute for the Canadian Solar module, with UL&nbsp;61730 on its datasheet. The US pallet listing found gives conflicting stock and price information</td></tr>
+  <tr><td><strong>Trina Vertex N 760&nbsp;W</strong> and other 1,303&nbsp;mm wide modules</td><td>Two rows fit the rails (2.68&nbsp;m) and give 15.2&nbsp;kW, but at 17&nbsp;A or more the Sunny Boys would have to be replaced</td></tr>
+  <tr><td><strong>LONGi Hi-MO S10 690&nbsp;W</strong> (25.5%)</td><td>Same size as the X10. The Alibaba listing starts at 180 modules; no US stock found</td></tr>
+  <tr><td><strong>Jinko Tiger Neo 5.0, LONGi X12</strong></td><td>The highest ratings, but still ramping up or pre-production</td></tr>
+  <tr><td><strong>HJT 480&nbsp;W</strong>, 2094 &times; 1038&nbsp;mm</td><td>The closest match to today's outline: 33 in three rows, if the rails measure 3.21&nbsp;m. No proven UL listing, no US stock, and HJT shares TOPCon's damp-heat concerns</td></tr>
+  <tr><td><strong>REC Alpha Pure&nbsp;2 430&nbsp;W, Qcells G10+ 410&nbsp;W</strong></td><td>Three rows may fit the existing rails (3.21&ndash;3.23&nbsp;m), giving 15.5 or 14.8&nbsp;kW from 36 modules. Worth pricing if the rails measure long enough</td></tr>
 </table>
 </div>
-<p class="small">All options need the rails moved sideways, because no current module matches the LG's 1,640&nbsp;mm length. Fewer rails also means more load on each one, so run any layout through IronRidge's Design Assistant. Sizes, weights and fit are in <code>analysis/retrofit_calcs.R</code>, section v14.</p>
 
-<h3>Why the highest-efficiency modules do not win here</h3>
-<ul>
-  <li><strong>LONGi Hi-MO S10 (690&nbsp;W, 25.5%)</strong> has the same footprint as the X10 and would add about 6% more power. The Alibaba listing found starts at 180 modules ($84.87 each). It is a good substitute if a seller will supply a single pallet.</li>
-  <li><strong>LONGi Hi-MO X12</strong> has the same width, and its 72-cell version is still labeled pre-production.</li>
-  <li><strong>Jinko Tiger Neo 5.0 and 3.0, Trina Vertex S+ and Vertex N</strong> are TOPCon or TOPCon-based, which this project has ruled out. The 1,134&nbsp;mm versions also need longer rails for three rows.</li>
-  <li><strong>Residential sizes from LONGi (1,800&nbsp;&times;&nbsp;1,134&nbsp;mm)</strong> need the same new rails: 39 would give 19.9&nbsp;kW, about the same as 30 large modules, with more clamps and connections.</li>
-</ul>
-
-<h3>Output and cost of the three leading options</h3>
-<div style="overflow-x:auto">
-<table class="cmp">
-  <tr><th></th><th class="num">1. X10, 2 rows</th><th class="num">2. HJT 480&nbsp;W, 3 rows</th><th class="num">3. X10, 3 rows (plan A)</th></tr>
-  <tr><td><strong>Inverters</strong></td><td class="num">2 existing Sunny Boys</td><td class="num">2 Sunny Boys + Tesla 7.6</td><td class="num">2 Sunny Boys + Tesla 7.6</td></tr>
-  <tr><td><strong>Strings on the four existing circuits</strong></td><td class="num">5 + 5 + 5 + 5</td><td class="num">9 + 9 + 8 + 7</td><td class="num">8 + 8 + 7 + 7</td></tr>
-  <tr><td><strong>Energy, kWh/yr (90%)</strong></td><td class="num">15,890 (14,270&ndash;17,540)</td><td class="num">19,980 (17,940&ndash;22,050)</td><td class="num">24,480 (21,990&ndash;26,980)</td></tr>
-  <tr><td><strong>Modules, new Alibaba import (90%)</strong></td><td class="num">$12,110 (11,410&ndash;12,820)</td><td class="num">$15,100 (14,100&ndash;16,100)</td><td class="num">$17,600 (16,670&ndash;18,540)</td></tr>
-  <tr><td><strong>Possible antidumping duty on top</strong></td><td class="num">about $4,440</td><td class="num">about $7,020</td><td class="num">about $7,270</td></tr>
-  <tr><td><strong>Whole project, new import, before antidumping (90%)</strong></td><td class="num">$15,110 (13,840&ndash;16,380)</td><td class="num">$22,010 (20,260&ndash;23,760)</td><td class="num">$26,520 (24,460&ndash;28,560)</td></tr>
-  <tr><td><strong>Whole project, modules already in the US at $0.40&ndash;0.60/W (90%)</strong></td><td class="num"><strong>$9,500 (7,850&ndash;11,140)</strong></td><td class="num">No US stock found</td><td class="num">$18,670 (16,070&ndash;21,270)</td></tr>
-  <tr><td><strong>$ per first-year kWh</strong> (import / US stock)</td><td class="num">0.95 / <strong>0.60</strong></td><td class="num">1.10 / &mdash;</td><td class="num">1.08 / 0.76</td></tr>
-</table>
-</div>
-<p class="small">Self-managed cost. Import orders assume 22 modules for option 1 and 36 for options 2 and 3. For comparison, today's array would make about 13,160&nbsp;kWh/yr if healthy. The 90% intervals cover the model's assumed ranges, not a supplier's quote.</p>
-<ul>
-  <li><strong>Option 1 accepts slight clipping.</strong> Each Sunny Boy would carry 6.5&nbsp;kW of modules on a 5&nbsp;kW output, modeled as a 1&ndash;4% annual loss. It gives up the original goal of no inverter limit in exchange for the simplest build. Solar would also stop in an outage, because both Sunny Boys sit on the grid side.</li>
-  <li><strong>The third row is a separate decision.</strong> Going from option 1 to option 3 adds about 8,590&nbsp;kWh/yr for about $9,200 at US-stock prices.</li>
-  <li><strong>Option 2 is easy on the wiring.</strong> It runs at 10.4&nbsp;A, so neither inverter needs jumpers and the Sunny Boys do not hit their current limit.</li>
-</ul>
-
-<h3>Ordering through Alibaba</h3>
-<p>Listings show the X10 at $0.11&ndash;0.15/W and the 480&nbsp;W HJT at $0.14/W (36-piece minimum). Those prices exclude US duty. Since December&nbsp;4, 2026, an importer with no qualifying paperwork owes the full $0.38/W minimum price as duty, and the summary we checked lists no exemption for personal use or small orders. With paperwork showing a value below the minimum, the duty is the shortfall, still about $0.25/W. Section&nbsp;301 and other duties come on top (<a href="#module-sourcing">details</a>).</p>
-<p><strong>The workable route is an Alibaba seller with modules already in a US warehouse</strong>, cleared through customs and priced delivered to North Carolina. Before paying, get these in writing:</p>
+<h3>Ordering: US dealer or Alibaba</h3>
+<p><strong>For this job, a US dealer is the cheaper route.</strong> Twenty Jinko 590&nbsp;W modules from US stock come to about $6,870 with freight (90% interval $6,390&ndash;7,350). A new Alibaba import of 22 comes to about $10,880 ($10,200&ndash;11,550) after duty, before about $3,400 of possible antidumping duty.</p>
+<p>Alibaba listings show these modules at about $0.09&ndash;0.15/W, excluding US duty. Since December&nbsp;4, 2026, an importer with no qualifying paperwork owes the full $0.38/W minimum price as duty, and the summary we checked lists no exemption for personal use or small orders. With paperwork showing a value below the minimum, the duty is the shortfall, still about $0.25/W. Section&nbsp;301 and other duties come on top (<a href="#module-sourcing">details</a>).</p>
+<p><strong>If you still use Alibaba, choose a seller with modules already in a US warehouse</strong>, cleared through customs and priced delivered to North Carolina. Before paying, get these in writing:</p>
 <ol>
-  <li><strong>Exact part number and a photo of the rear label.</strong> For option 1 that is LR7-72HVD-650M to 665M. Check the weight: the double-glass HVD is 33.5&nbsp;kg, yet some listings show "HVD" at 28.5&nbsp;kg, the weight given for the single-glass HVH.</li>
+  <li><strong>Exact part number and a photo of the rear label.</strong> Use the part numbers in the table above. For the LONGi, check the weight: the double-glass HVD is 33.5&nbsp;kg, yet some listings show "HVD" at 28.5&nbsp;kg, the weight given for the single-glass HVH.</li>
   <li><strong>UL&nbsp;61730 listing number</strong>, which you look up in UL's own database. Most listings show only TUV and CE. An unlisted module can fail inspection.</li>
   <li><strong>Importer of record and customs entry summary.</strong> Be wary of "duty paid" offers well below $0.38/W. US customs can treat the buyer or owner as the importer, so unpaid duty could become yours.</li>
   <li><strong>Supply-chain records</strong> for the polysilicon. Customs can detain solar shipments under the forced-labor law.</li>
@@ -271,14 +277,15 @@
 
 <h3>What to measure first</h3>
 <ol>
-  <li><strong>Rail length, end to end, on three rails.</strong> Under 3.21&nbsp;m (126&frac12;&nbsp;in) rules out options 2, 4 and 5. At 3.23&nbsp;m (127&frac14;&nbsp;in) or more, all three fit.</li>
+  <li><strong>Volts and amps at inputs A and B of both Sunny Boys</strong>, near noon on a clear day. This shows whether a string circuit has failed.</li>
+  <li><strong>Rail length, end to end, on three rails.</strong> Under 3.21&nbsp;m (126&frac12;&nbsp;in) rules out three rows of the narrower HJT, REC and Qcells modules. The two-row picks need only 2.34&nbsp;m.</li>
   <li><strong>Cross-pipe spacing and the overhang</strong> past each pipe, for the Design Assistant.</li>
   <li><strong>Whether the Rail Connectors still loosen and slide</strong> after 11 years outdoors.</li>
   <li><strong>Insulation resistance and continuity of the four DC circuits</strong>, since every option reuses them.</li>
 </ol>
 
 <h2 id="himo-x10">Design: LONGi Hi-MO X10 Scientist 650&nbsp;W on string inverters</h2>
-<p>Every module will be replaced with the LONGi Hi-MO X10 Scientist LR7-72HVD-650M: 2382&nbsp;&times;&nbsp;1134&nbsp;mm, 33.5&nbsp;kg, bifacial glass-glass, Voc 54.22&nbsp;V, Imp 14.49&nbsp;A. At this module size, microinverters stop making sense. A DS3 carries two 650&nbsp;W modules on 880&nbsp;VA (DC/AC ratio 1.48), and an IQ8P carries one on 475&nbsp;VA (1.37), so both clip heavily. The configurations below use string inverters instead. An earlier plan using 435&nbsp;W TOPCon modules has been dropped.</p>
+<p><strong>This section details the three-row LONGi plan (plan A).</strong> The current first choice is a different module; see <a href="#module-options">Recommended modules</a>. Plan A uses the LONGi Hi-MO X10 Scientist LR7-72HVD-650M: 2382&nbsp;&times;&nbsp;1134&nbsp;mm, 33.5&nbsp;kg, bifacial glass-glass, Voc 54.22&nbsp;V, Imp 14.49&nbsp;A. At this module size, microinverters stop making sense. A DS3 carries two 650&nbsp;W modules on 880&nbsp;VA (DC/AC ratio 1.48), and an IQ8P carries one on 475&nbsp;VA (1.37), so both clip heavily. The configurations below use string inverters instead. An earlier plan using 435&nbsp;W TOPCon modules has been dropped.</p>
 
 <h3>Existing layout, traced from the owner's-manual photo</h3>
 <figure>
@@ -314,7 +321,7 @@
   <tr><td><strong>1. New rails cut to length</strong> (recommended)</td><td>Cut 20 new 14-ft XR1000 rails to 140&nbsp;in, re-space them to LONGi's clamp zones, and reuse the existing Rail Connectors. The old rails become spares.</td><td>20 &times; XR-1000-168A, 14&nbsp;ft (168&nbsp;in)</td><td class="num">$1,630&ndash;2,390<br><span class="small">+ $150&ndash;300 freight</span></td><td>Simplest and cleanest. No joints, and nothing outside IronRidge's standard design.</td></tr>
   <tr><td><strong>2. Splice in the span</strong> (cheaper)</td><td>Cut each existing rail between the two cross pipes. Keep one piece and join it to a new piece with one BOSS splice, so the rail totals 140&nbsp;in with the joint <em>between</em> the pipes. Then slide the Rail Connectors to re-center the rail. Each 14-ft rail yields two new pieces (up to 84&nbsp;in each).</td><td>10 &times; XR-1000-168A<br>20 &times; BOSS splice XR1000-BOSS-01-M1</td><td class="num">$990&ndash;1,475<br><span class="small">+ $150&ndash;300 freight</span></td><td>Allowed by IronRidge, because the splice sits in the span. Saves about $650&ndash;900, but adds 20 joints and more cutting and alignment.</td></tr>
   <tr><td>Not allowed: a short piece spliced onto the rail end</td><td>An 18-in stub joined to the end of each rail with a BOSS.</td><td>&mdash;</td><td class="num">&mdash;</td><td><strong>Don't.</strong> IronRidge allows the BOSS anywhere in the span <em>except the outside cantilever</em> (the overhang past the last pipe), which is exactly where this joint would be.</td></tr>
-  <tr><td>3. Keep the existing rails</td><td>2 rows &times; 10 modules on re-spaced existing rails.</td><td>None</td><td class="num">$0</td><td>Gives 20 modules (13.0&nbsp;kW) instead of 30. The third row adds 6.5&nbsp;kW (about 8,600&nbsp;kWh/yr) for about $9,200 once its modules, rails and third inverter are counted. See <a href="#module-options">Module options</a>.</td></tr>
+  <tr><td>3. Keep the existing rails</td><td>2 rows &times; 10 modules on re-spaced existing rails.</td><td>None</td><td class="num">$0</td><td>Gives 20 modules (13.0&nbsp;kW) instead of 30. The third row adds 6.5&nbsp;kW (about 8,600&nbsp;kWh/yr) for roughly $9,000 once its modules, rails and third inverter are counted. See <a href="#module-options">Recommended modules</a>.</td></tr>
 </table>
 </div>
 <p class="small">Both rail options fall inside the $1,500&ndash;4,000 racking and balance-of-system range already in every cost total, so no plan totals change. Rail prices (Dec 2026): $81.70&ndash;119.56 each; BOSS $8.68&ndash;13.68 each.</p>
@@ -1021,7 +1028,7 @@
   <li>The site design low temperature (&minus;14&nbsp;&deg;C is assumed; the installer used &minus;7.3&nbsp;&deg;C, so this check is the stricter one).</li>
   <li>The actual dimensions and rail spacing of the existing racking, which decide 16&ndash;20 versus 27&ndash;30 LONGi modules, and a structural check for the higher weight and wind area.</li>
   <li>The north&ndash;south rail length, cross-pipe spacing and overhang, and LONGi clamp-zone limits, which decide 30 versus 27 modules and the rail option (see <a href="#rails">Lengthening the rails</a>); the rail pitch from the photo (~0.8&nbsp;m) is an estimate.</li>
-  <li>The existing rail length: at least 3.21&nbsp;m keeps the 1,038&ndash;1,045&nbsp;mm wide modules possible without new rails (see <a href="#module-options">Module options</a>).</li>
+  <li>The existing rail length: at least 3.21&nbsp;m keeps the 1,038&ndash;1,045&nbsp;mm wide modules possible without new rails (see <a href="#module-options">Recommended modules</a>).</li>
   <li>That the Gateway is a Backup Gateway&nbsp;2.</li>
   <li>For pallet-sourced modules: the exact part number, UL&nbsp;61730 listing, and whether the 2025 import paid IEEPA duties that could be refunded.</li>
   <li>US availability and pricing of the LR7-72HVD-650M, and whether a Tesla Solar Inverter can be bought and commissioned without a Tesla-certified installer.</li>
@@ -1073,6 +1080,19 @@
   <li><a href="https://taxnews.ey.com/news/2026-1695-us-section-232-proclamation-establishes-minimum-import-prices-and-a-15-percent-tariff-on-polysilicon-and-derivative-products">EY: how the $0.38/W minimum import price is enforced</a></li>
   <li><a href="https://www.cbp.gov/sites/default/files/2026-06/260623_trled_determination_of_evasion_cons_8163_pv.pdf">US Customs, June 2026 evasion ruling: who counts as the importer</a></li>
   <li><a href="https://finance.yahoo.com/news/solar-dominates-import-seizures-us-212231825.html">Reuters: solar leads shipments stopped under the forced-labor law</a></li>
+  <li><a href="https://www.chargesolar.com/documents/Jinko_Solar/Jinko_Solar_JKM-620-66HL4M-BDV_Manual_2026-02-01.pdf">Jinko UL&nbsp;61730 installation manual, February 2026 (Eagle G6B electrical ratings, clamp positions and loads)</a></li>
+  <li><a href="https://www.solarpanelstore.com/collections/solar-panels-in-stock/products/jinko-jkm590n-72hl4-bdv-590w-clear-on-clear-144-half-cell-bifacial-solar-panel-n-type-topcon">Solar Panel Store: JKM590N-72HL4-BDV ($331.34, listed as available)</a></li>
+  <li><a href="https://www.portlandiaelectric.supply/pages/specs-jkm590n-72hl4-bdv">PES Supply: JKM590N-72HL4-BDV ($341.90, listed in stock)</a></li>
+  <li><a href="https://ussolarsupplier.com/products/jinko-590w-eagle-g6b-bifacial-n-type-topcon-solar-panel-jkm590n-72hl4-bdv">US Solar Supplier: JKM590N-72HL4-BDV ($0.50/W, out of stock)</a></li>
+  <li><a href="https://a1solarstore.com/jinko-590w-solar-panel-144-cells-bifacial-jkm590n-72hl4-bdv.html">A1 SolarStore: JKM590N-72HL4-BDV operating current, 13.36&nbsp;A</a></li>
+  <li><a href="https://ussolarsupplier.com/products/canadian-solar-620w-topbihiku6-black-bifacial-solar-module-cs6-2-66tb-620hr">US Solar Supplier: Canadian Solar CS6.2-66TB-620HR ($370.50, 360 in stock)</a></li>
+  <li><a href="https://www.portlandiaelectric.supply/products/longi-solar-lr7-72hvd-660m">PES Supply: LONGi LR7-72HVD-660M (out of stock)</a></li>
+  <li><a href="https://www.enfsolar.com/pv/panel-datasheet/crystalline/69165">ENF: Jinko Tiger Neo 3.0 66QL6-BDV ratings</a></li>
+  <li><a href="https://static.trinasolar.com/sites/default/files/Datasheet_NEG19RC.20.pdf">Trina Vertex N NEG19RC.20 datasheet (UL&nbsp;61730)</a></li>
+  <li><a href="https://www.pv-tech.org/critical-topcon-module-degradation-is-in-contrast-to-long-panel-warranties/">PV Tech: Fraunhofer ISE comparison of 20 TOPCon modules</a></li>
+  <li><a href="https://www.pv-magazine.com/2025/05/13/three-year-field-experiment-shows-topcon-heterojunction-solar-module-reliability-in-desert-areas/">pv magazine: three-year desert trial of PERC, TOPCon and HJT</a></li>
+  <li><a href="https://www.solarpowerworldonline.com/2026/09/first-solar-ends-sec-337-investigation-into-competitors-allegedly-infringing-on-topcon-patent/">Solar Power World: First Solar withdraws its TOPCon import complaint</a></li>
+  <li><a href="https://www.usitc.gov/sites/default/files/secretary/fed_reg_notices/337/337_1494_notice11202026sgl.pdf">USITC notice, November&nbsp;20, 2026: review of the termination</a></li>
   <li><a href="https://cdn.shopify.com/s/files/1/0013/6478/7271/files/SMA_Sunny-Boy-TL-US-datasheet.pdf">SMA Sunny Boy TL-US datasheet</a></li>
 </ul>
 
