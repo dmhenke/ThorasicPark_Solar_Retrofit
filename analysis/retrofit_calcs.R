@@ -656,3 +656,44 @@ t14 <- do.call(rbind, lapply(names(kw), function(o) {
   r
 }))
 print(t14)
+
+## ---- v15: selection revisited with TOPCon allowed (January 1, 2027) ---------------------------
+# Two-row options on the existing rails, both SMAs, strings of 5 on the four existing circuits.
+#   T1: 20 Jinko Eagle G6B JKM590N-72HL4-BDV (TOPCon, 2278 x 1134 mm, 31.0 kg); US dealers $0.50-0.58/W
+#   T2: 20 Canadian Solar CS6.2-66TB-620 (TOPCon, 2382 x 1134 mm, 33.4 kg); US dealer $0.59/W
+#   F1: 20 LONGi X10 650 W (v14); no US stock confirmed, $0.40-0.60/W is an ASSUMPTION
+#   T3: 30 Jinko Eagle G6B in 3 rows, new rails, third inverter as in plan A
+# ASSUMPTIONS: clipping T1 0.5-2 %, T2 1-3 %; temperature gain vs LG 1.5-3 % (-0.29 %/C); freight $300-700.
+set.seed(27522)
+cat("\nv15. Selection with TOPCon allowed\n")
+je <- list(p = 590, voc = 52.9, isc = 14.07, vmp = 44.16, imp = 13.36, b_voc = -0.25, g = -0.29, a = 0.045)
+cs <- list(p = 620, voc = 49.7, isc = 15.56, vmp = 43.0, imp = 14.42, b_voc = -0.25, g = -0.29, a = 0.05)
+print(round(rbind("Jinko 590, 5 in series" = hv(je, 5), "Canadian 620, 5 in series" = hv(cs, 5),
+                  "LONGi X10 650, 5 in series" = hv(lx, 5), "Jinko 590, 8 in series" = hv(je, 8)), 1))
+cat(sprintf("Imp with 3-8%% rear gain, limit 15 A: Jinko 590 %.1f-%.1f, Canadian 620 %.1f-%.1f, X10 650 %.1f-%.1f A\n",
+            je$imp * 1.03, je$imp * 1.08, cs$imp * 1.03, cs$imp * 1.08, lx$imp * 1.03, lx$imp * 1.08))
+g2 <- data.frame(option = c("T1 Jinko 590", "T2 Canadian 620", "F1 X10 650"), L = c(2278, 2382, 2382), kg = c(31.0, 33.4, 33.5))
+g2$ew_m <- (10 * g2$L + 180) / 1000; g2$past_end_m <- (g2$ew_m - ew_now) / 2
+g2$mass_kg <- 20 * g2$kg; g2$area_m2 <- 20 * g2$L * 1134 / 1e6; print(g2, digits = 4)
+tg_tc <- runif(N, 0.015, 0.030)
+base_tc <- sy * (1 + tg_tc) * (1 + bif) * (1 - 0.01)
+optT1 <- 20 * 0.59 * e_sma * (1 - runif(N, 0.005, 0.02)) * base_tc
+optT2 <- 20 * 0.62 * e_sma * (1 - runif(N, 0.01, 0.03)) * base_tc
+optT3 <- (16 * 0.59 * e_sma + 14 * 0.59) * (1 - runif(N, 0, 0.01)) * base_tc
+fr <- runif(N, 300, 700)
+m15 <- list(T1 = 20 * 590 * runif(N, 0.50, 0.58) + fr, T2 = 20 * 620 * runif(N, 0.57, 0.61) + fr,
+            F1 = 20 * 650 * runif(N, 0.40, 0.60) + fr, T3 = 30 * 590 * runif(N, 0.50, 0.58) + fr)
+k15 <- list(T1 = optT1, T2 = optT2, F1 = optF1, T3 = optT3)
+t15 <- do.call(rbind, lapply(names(m15), function(o) {
+  s <- if (o == "T3") "A" else "F1"
+  tot <- m15[[o]] + rk[[s]] + el[[s]] + iv[[s]]
+  k <- round(q90(k15[[o]]), -1); m <- round(q90(m15[[o]]), -1); q <- round(q90(tot), -1)
+  data.frame(option = o, kwh = k[[1]], kwh_lo = k[[2]], kwh_hi = k[[3]], mod = m[[1]], mod_lo = m[[2]], mod_hi = m[[3]],
+             total = q[[1]], tot_lo = q[[2]], tot_hi = q[[3]], usd_per_kwh = round(median(tot / k15[[o]]), 2))
+}))
+print(t15)
+i1 <- land(22, 590, 0.09, 0.13)
+cat(sprintf("T1 as a new Alibaba import (22 modules): $%.0f (90%% %.0f-%.0f) before AD/CVD of about $%.0f\n",
+            median(i1$cost), quantile(i1$cost, .05), quantile(i1$cost, .95), i1$ad))
+d21 <- optF1 - optT1
+cat(sprintf("X10 minus Jinko 590: %+.0f kWh/yr (90%% %+.0f to %+.0f)\n", median(d21), quantile(d21, .05), quantile(d21, .95)))
