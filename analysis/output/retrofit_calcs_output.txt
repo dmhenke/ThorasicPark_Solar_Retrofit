@@ -428,3 +428,34 @@ Without buying modules, $:
 L20          3000 1950  4050
 L30_extend   7500 6070  8940
 L30_new      9410 7880 10950
+
+v20. Maximum generation
+                        voc_cold vmp_hot kWdc
+Trina 630, 8 in series     427.8   277.1  5.0
+Trina 630, 7 in series     374.3   242.5  4.4
+Trina 630, 10 in series    534.8   346.4  6.3
+Jinko 635, 8 in series     436.2   279.6  5.1
+Trina Imp with 3-8% rear gain: 16.0-16.7 A (SMA 15 A); #10 DC wire: 1.25 x Isc x 1.08 = 22.1 A vs 25.5 A derated; 1.56 x = 27.6 A vs 35 A
+  option                                    kwh   kwh_lo kwh_hi total tot_lo
+1 X30 Trina 630, extended rails             23450 21070  25850  16370 14650 
+2 X30 Trina 630, new rails                  23450 21070  25850  18280 16480 
+3 J30 Jinko 635, extended rails             23640 21240  26060  17850 16340 
+4 X36 Trina 630, 4 rows (footings excluded) 27730 24910  30580  21130 18840 
+  tot_hi usd_per_kwh
+1 18090  0.70       
+2 20070  0.78       
+3 19370  0.76       
+4 23420  0.76       
+X30 minus 36 Qcells, kWh/yr: +6823 (90% +5935 to +7780)
+X30 (extended rails) minus 36 Qcells, $: +5792 (90% +3531 to +8043)
+X30 minus 30 Jinko 590, kWh/yr: +1338 (90% +1114 to +1582)
+30 LONGi 650 minus X30, kWh/yr: +1023 (90% +717 to +1348)
+X36 minus X30, kWh/yr: +4274 (90% +3794 to +4778)
+X36 minus X30, $ (footings excluded): +4764 (90% +2262 to +7230)
+X30 against a healthy 2016 array: +78%
+  option rows cols  n kWdc rail_in ew_m area_m2 mass_kg area_pct mass_pct
+1    X30    3   10 30 18.9     138 24.0    81.0     990     17.6     40.3
+2    X36    4    9 36 22.7     183 21.6    97.2    1188     41.2     68.4
+X36: front edge drops 0.33 m at 30 degrees; rail overhang past pipes 7.5 ft apart: 47 in
+Trina clamps 420-520 mm in (manual UM-M-0002 Ver. M, +5400/-2400 Pa): outer rail 0.03-0.13 m inside today's edge (10 columns)
+Duke size test, yearly use needed (kWh) for 10.0, 17.6 and 20.0 kW AC: 11388 20043 22776 
