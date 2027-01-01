@@ -1,6 +1,6 @@
 # Powerwall 2 retrofit: design options (LONGi Hi-MO X10 650 W)
 
-As of January 1, 2027. TOPCon modules are back in the comparison. The current first choice is the Jinko Eagle G6B 590 W; the three-row LONGi Hi-MO X10 design below is plan A. The site (`index.html`) presents the same content with a chart.
+As of January 1, 2027. TOPCon modules are back in the comparison. The existing rails measure 3.36 m, so three rows of Qcells 410 W fit and are the first choice at $0.53/W or less; otherwise 20 Jinko Eagle G6B 590 W; the three-row LONGi Hi-MO X10 design below is plan A. The site (`index.html`) presents the same content with a chart.
 
 ## Constraints
 
@@ -44,6 +44,22 @@ One-line schematic with conductor schedule: [`figures/schematic_existing.svg`](.
 
 ## Recommended replacement modules (January 2027)
 
+### Three rows on the measured rails
+
+The owner measured the rails at **3.36 m** on January 1, 2027, replacing a 3.18–3.30 m photo estimate. Three rows of modules up to about 1,090 mm wide fit without new rails; three rows of 1,134 mm modules need 3.49 m and do not. Model: section v17. Medians with 90% intervals, self-managed.
+
+| Option (36 modules, 3 × 12) | Inverters | kWh/yr (90%) | Project (90%) | $ per first-year kWh |
+|---|---|---:|---:|---:|
+| **Qcells Q.PEAK DUO BLK ML-G10+ 410 W, 14.8 kW** | 2 existing SMA, 4 strings of 9; 2–5% clipping assumed | 16,620 (14,960–18,280) | $10,580 (9,110–12,060) | 0.64 |
+| The same modules | 2 SMA (11 each) + Tesla 7.6 (7 + 7) | 17,220 (15,520–18,930) | $14,500 (12,760–16,240) | 0.84 |
+| REC Alpha Pure 2 430 W, 15.5 kW | 2 SMA (11 each) + Tesla 7.6 (7 + 7) | 18,450 (16,620–20,280) | $19,410 (17,750–21,070) | 1.05 |
+
+- **First choice: Qcells on the existing inverters, if 36 can be bought at $0.53/W ($216 each) or less.** Otherwise the Jinko below. Qcells makes about 2,070 kWh/yr more (1,600–2,570) for about $720 more (−350 to 1,780).
+- **Prices on January 1, 2027:** Qcells $167.28 each on clearance ($0.41/W) and 32 for $6,112 ($0.47/W); $0.79/W elsewhere. REC was out of stock at the dealers checked.
+- **Confirm first:** 36 in stock, the warranty on clearance stock, clamp positions, SMA's view of 7.4 kW DC per inverter, and a structural check (792 kg against 706 kg today).
+
+### Large modules in two rows
+
 Model: `analysis/retrofit_calcs.R`, sections v14 and v15. Medians with 90% intervals; self-managed cost with US-stock modules. The two-row options reuse the existing rails, four DC circuits and both Sunny Boys.
 
 | Rank | Module | Layout / DC | East–west fit | kWh/yr (90%) | Project (90%) | US supply on January 1, 2027 |
@@ -54,7 +70,7 @@ Model: `analysis/retrofit_calcs.R`, sections v14 and v15. Medians with 90% inter
 | More output | Jinko Eagle G6B 590 W | 3 × 10 / 17.7 kW | 0.13 m inside each end | 22,110 (19,870–24,370) | $18,970 (17,030–20,920) | As rank 1; needs 3.49 m rails and a third inverter |
 
 - **Diagnose first.** Rank 1 makes only about 10% more than today's array would if healthy (13,160 kWh/yr). A failed string circuit would limit new modules too.
-- **Why Jinko leads:** it stays inside the present outline, and its 13.8–14.4 A with rear-side gain is under the Sunny Boys' 15 A limit. The other two reach 14.9–15.6 A.
+- **Why Jinko leads among the two-row modules:** it stays inside the present outline, and its 13.8–14.4 A with rear-side gain is under the Sunny Boys' 15 A limit. The other two reach 14.9–15.6 A.
 - **LONGi moves to first** if UL-listed stock already in the US turns up at $0.50/W or less.
 - **Buy from a US dealer.** A new Alibaba import of 22 Jinko modules comes to about $10,880 after duty, against about $6,870 for 20 from US stock with freight.
 - **TOPCon caveats:** weaker damp-heat results in lab tests (choose glass-glass), and First Solar's patent suits continue in federal court, although it moved to withdraw its import complaint in September 2026.
@@ -63,7 +79,7 @@ Model: `analysis/retrofit_calcs.R`, sections v14 and v15. Medians with 90% inter
 
 Module: LR7-72HVD-650M, 2382 × 1134 mm, 33.5 kg, Voc 54.22 V, Imp 14.49 A. Microinverters clip heavily at this module size (DS3 DC/AC 1.48; IQ8P 1.37), so the options below use string inverters.
 
-**Fit on the existing racking.** The LG layout is unconfirmed. If it is 3 × 14 landscape, 30 modules fit (3 × 10 landscape, with up to 0.4 m of overhang per side). If it is 2 × 21 portrait, 27 fit (3 × 9). Without three landscape rows, the range is 16–20 modules. Check the clamp zones, the higher weight (1,005 kg against 706 kg) and the larger wind area (81 m² against 69 m²).
+**Fit on the existing racking.** The LG layout is 3 × 14 landscape on 3.36 m rails. Up to 30 modules fit (3 × 10 landscape, with up to 0.4 m of overhang per side), but three rows need rails of about 3.5 m. On the existing rails, the limit is 20 modules in two rows. Check the clamp zones, the higher weight (1,005 kg against 706 kg) and the larger wind area (81 m² against 69 m²).
 
 **Stringing.** At −14 °C, Voc is 58.45 V per module, so a 600 V string takes at most 10. The SMA SB5000TL-US-22 (15 A per MPPT) takes one string of 8. The Tesla Solar Inverter needs two MPPTs jumpered (26 A) per string. The SMA US-41 series (10 A) and Fronius GEN24 MPPT2 (12 A) are current-limited.
 
@@ -172,7 +188,7 @@ Questions for the installer:
 1. How much would the 1.48 DC/AC ratio on the existing SMAs clip each year?
 2. Is the 5.7 kW Tesla setting there to reuse the existing 60 A feeder? Two inverters at 24 A need exactly 60 A; two at 7.6 kW need 80 A. Tesla offers [the setting to avoid electrical upgrades](https://energylibrary.tesla.com/docs/Public/Solar/Inverter/InstallManual/en-us/GUID-F4AE4F3D-4786-4692-B32C-78805363ACDD.html).
 3. The Tesla inverters are quoted at $2,758 each against $1,437–2,300 retail. Is that their best price?
-4. Which exact Q.CELLS model is quoted? If it is the 1,045 mm wide Q.PEAK DUO ML-G10+, 3 × 12 = 36 modules need 3.23 m rails, which the existing ones may already be.
+4. Which exact Q.CELLS model is quoted? If it is the 1,045 mm wide Q.PEAK DUO ML-G10+, 3 × 12 = 36 modules need 3.23 m rails; the existing ones measure 3.36 m, so they fit.
 5. Can the $125 LG claim admin fee be waived, as offered for the testing visit?
 6. Is the 7.5% tax applied to labor as well as materials?
 
@@ -182,7 +198,7 @@ Questions for the installer:
 - SMA inverters: expired in 2026.
 - Installer workmanship: 5 years; the 2021 Powerwall work's coverage ends around the end of 2026.
 
-**Before paying for per-panel testing:** check the Tesla production history and the SMA per-input readings, rule out shading and soiling, and run string-level I-V traces.
+**Before paying for per-panel testing:** check the Tesla production history and the SMA per-input readings, check for soiling, and run string-level I-V traces. On December 31, 2026 at 2:59 PM the inverters showed 1,633 and 1,597 W, about 60% of a clear-sky expectation. The owner reports almost no shade. The leading suspect is one lost string per inverter, to be confirmed with per-input volts and amps.
 
 ## Module sourcing: direct-import pallet vs buying in the US
 
@@ -212,6 +228,29 @@ The Section 201 safeguard expired on Feb 6, 2026, and the IEEPA tariffs were str
 
 **What this shows:** the 2025 pallet price takes about $1,700 off each plan. It is only realistic for modules already inside the US before Dec 4, 2026. A new import costs more than the installer's entire quote.
 
+## Recycling and disposal of the 42 existing panels
+
+Start point: ZIP 27514. Model: `analysis/retrofit_calcs.R`, section v16. The site has the full contact details, rules and removal checklist.
+
+**Recommendation:** test the panels, sell or donate the ones that pass, and recycle the rest. Call Metech Recycling in Creedmoor first. Keep every panel until the array is diagnosed, the LG output-warranty claim is settled in writing, and the new array has permission to operate.
+
+**Load:** 706 kg (1,556 lb), 85 cubic feet, two pallets of 21.
+
+| Option | Road miles, one way (est.) | Net cost for 42 (90%) | Status |
+|---|---:|---:|---|
+| Sell the good ones, recycle the rest | 30 | −$230 (−1,090 to 500) | Assumes 15–32 pass and sell at $20–60 |
+| Metech Recycling, Creedmoor, 919-528-6000 | 30 | $1,390 (820–1,960) | Recycles panels; homeowner terms to confirm |
+| SolarPanelRecycling.com, Salisbury, 888-737-2635 | 100 | $1,470 (900–2,030) | Recycles panels; homeowner terms to confirm |
+| Recycler pickup, two pallets | – | $1,730 (1,120–2,350) | Minimum load to confirm |
+| Mecklenburg County drop-off, Charlotte | 140 | not estimated | Up to 10 panels; email first for more; began as a 2025 pilot |
+| Donate working panels | varies | hauling only | Acceptance to confirm |
+| Lined landfill | none confirmed | not estimated | Last resort |
+
+- No recycler has quoted. The $15–45 per panel fee is a range from 2026 consumer guides. These costs are not in the project totals.
+- **Landfill ban:** since December 1, 2026, [G.S. 130A-309.10(n)](https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.10.html) bars solar panels from unlined landfills, including construction-and-demolition landfills. The Orange County landfill is a construction-and-demolition landfill.
+- **Lead solder** can make older panels hazardous waste. Confirm household treatment with the state Hazardous Waste Section, 919-707-8200.
+- **Quote Q2** lists labor to remove 42 panels but no disposal line. Ask who takes them, where, and at what price.
+
 ## Lengthening the north–south rails
 
 The racking is IronRidge Ground Mount: XR1000 rails on horizontal cross pipes, held by bolted Rail Connectors that can slide along the rail. Three landscape rows of LONGi modules stack to 3.44 m, and modules must sit at least 1 inch from the rail ends, so cut rails to **140 in (3.56 m)**. Twenty rails are needed, two under each module column.
@@ -232,7 +271,7 @@ Both rail options fit within the $1,500–4,000 racking and balance-of-system ra
 - **Design check:** [IronRidge Design Assistant](http://ironridge.com/design) · [certification letters and manual](https://base.ironridge.com/ground-based-mounting/resources)
 
 **Check before cutting:**
-- Measure the rail length, cross-pipe spacing, overhang and pipe size. IronRidge's standard north–south pier spacing is 7.5 or 9 ft, which would give about a 0.64 or 0.41 m overhang with 140-in rails.
+- The rails measure 3.36 m; repeat on two more. Measure the cross-pipe spacing, overhang and pipe size. IronRidge's standard north–south pier spacing is 7.5 or 9 ft, which would give about a 0.64 or 0.41 m overhang with 140-in rails.
 - Run the Design Assistant for the overhang and the heavier array, and use its certification letter for the permit.
 - Set the rail spacing from LONGi's clamp zones.
 - Cut with an aluminum (non-ferrous) blade.
