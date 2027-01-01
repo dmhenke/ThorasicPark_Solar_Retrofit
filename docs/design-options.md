@@ -1,6 +1,6 @@
 # Powerwall 2 retrofit: design options (LONGi Hi-MO X10 650 W)
 
-As of January 1, 2027. TOPCon modules are back in the comparison. The existing rails measure 3.36 m, so three rows of Qcells 410 W fit and are the first choice at $0.53/W or less; otherwise 20 Jinko Eagle G6B 590 W; the three-row LONGi Hi-MO X10 design below is plan A. The site (`index.html`) presents the same content with a chart.
+As of January 1, 2027. The goal is maximum output with all-new modules; household use does not set the size. The current plan is 30 Trina Vertex N 630 W in three rows on extended rails; the three-row LONGi Hi-MO X10 design below is plan A. The site (`index.html`) presents the same content with a chart.
 
 ## Constraints
 
@@ -42,7 +42,24 @@ One-line schematic with conductor schedule: [`figures/schematic_existing.svg`](.
 
 **Two production estimates.** The state filing says 14,171 kWh/yr (used in this model); the Duke application says 17,698. With the higher one, every energy figure rises 25%: option A gives 30,570 kWh/yr (90%: 27,470–33,690) and today's array 16,430. The ranking does not change, and $ per first-year kWh falls about 20%.
 
-## Recommended replacement modules (January 2027)
+## Maximum output: the current plan
+
+Model: `analysis/retrofit_calcs.R`, section v20. The site (`index.html#max-output`) has the parts list and links. Medians with 90% intervals, self-managed, extended rails.
+
+| Option | DC | kWh/yr (90%) | Project (90%) | Status |
+|---|---:|---:|---:|---|
+| 36 Trina 630 W, 4 × 9 | 22.7 kW | 27,730 (24,910–30,580) | $21,130 (18,840–23,420) plus any footing work | Screening only; engineer must approve |
+| 30 LONGi 650 W, 3 × 10 | 19.5 kW | 24,480 (21,990–26,980) | $17,760 (15,400–20,120) | Blocked: UL status, racking list, US stock |
+| 30 Jinko 635 W, 3 × 10 | 19.1 kW | 23,640 (21,240–26,060) | $17,850 (16,340–19,370) | Backup; listed in stock |
+| **30 Trina 630 W, 3 × 10** | **18.9 kW** | **23,450 (21,070–25,850)** | **$16,370 (14,650–18,090)** | **Lead choice; confirm stock** |
+| 36 Qcells 410 W, 3 × 12 | 14.8 kW | 16,620 (14,960–18,280) | $10,580 (9,110–12,060) | Lowest cost |
+
+- **Strings:** 8 + 8 on the Sunny Boys, 7 + 7 on a Tesla Solar Inverter 7.6 with jumpered inputs, on the four existing circuits.
+- **Current:** 15.5 A, or 16.0–16.7 A with rear-side gain, against the Sunny Boys' 15 A; 0.5–3% loss assumed on those strings.
+- **Clamps:** 420–520 mm from each module end.
+- **Duke's size rule:** net metering is capped at 20 kW AC or the home's estimated maximum demand. By that formula, 17.6 kW needs 20,040 kWh of use a year and 20 kW needs 22,780.
+
+## Lower-cost alternatives on the existing rails
 
 ### Three rows on the measured rails
 
@@ -202,7 +219,7 @@ Questions for the installer:
 
 ## Module sourcing: direct-import pallet vs buying in the US
 
-The owner's September 2025 Alibaba purchase was 36 LONGi Hi-MO X10 bifacial modules (640–670 W) at $72 each plus about $2,500 shipping: $5,092, or $141 per module ($0.22/W). Only 30 fit the racking, which leaves 6 spares and works out to $0.26 per installed watt. Model: `analysis/retrofit_calcs.R`, section v11.
+No modules are in hand for this project; all will be bought new. For reference, the owner's September 2025 Alibaba purchase was 36 LONGi Hi-MO X10 bifacial modules (640–670 W) at $72 each plus about $2,500 shipping: $5,092, or $141 per module ($0.22/W). Only 30 fit the racking, which leaves 6 spares and works out to $0.26 per installed watt. Model: `analysis/retrofit_calcs.R`, section v11.
 
 | Module source | 30 modules | $/installed W | Plan A self / turnkey | Plan B | Plan E |
 |---|---:|---:|---:|---:|---:|
@@ -280,7 +297,6 @@ Model: `analysis/retrofit_calcs.R`, section v19. The site (`index.html#needs-650
 | Weight (today 706 kg) | 670 kg | 1,005 kg |
 | kWh/yr (90%) | 15,890 (14,270–17,540) | 24,480 (21,990–26,980) |
 | Project (90%) | $10,000 (8,350–11,660) | $17,760 (15,400–20,120) extended rails; $19,670 (17,250–22,070) new rails |
-| If modules are already in hand (90%) | $3,000 (1,950–4,050) | $7,500 (6,070–8,940) extended; $9,410 (7,880–10,950) new |
 
 - **Count:** about 795 kWh/yr per module (713–877). Matching a healthy 2016 array takes 17 (16–18); 20,000 kWh/yr takes 26 (23–28).
 - **Clamps:** 500–600 mm from each module end, so the outer rail stays 0.11–0.21 m inside today's edge and the pipes need no extension.
