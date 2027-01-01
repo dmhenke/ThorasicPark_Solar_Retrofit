@@ -281,10 +281,10 @@ v14. Module options by fit on the existing frame
                   LG285 today 42 12.0 23.2  0.0000    3.04   3.09     yes
               X10 650, 2 rows 20 13.0 24.0  0.3900    2.29   2.34     yes
               X10 650, 3 rows 30 19.5 24.0  0.3900    3.44   3.49      no
-     HJT 480 (166 mm), 3 rows 33 15.8 23.2  0.0070    3.15   3.20 measure
-     HJT 400 (166 mm), 3 rows 39 15.6 23.1 -0.0825    3.15   3.20 measure
- REC Alpha Pure 2 430, 3 rows 36 15.5 22.6 -0.3100    3.16   3.21 measure
-      Qcells G10+ 410, 3 rows 36 14.8 22.8 -0.2260    3.17   3.23 measure
+     HJT 480 (166 mm), 3 rows 33 15.8 23.2  0.0070    3.15   3.20     yes
+     HJT 400 (166 mm), 3 rows 39 15.6 23.1 -0.0825    3.15   3.20     yes
+ REC Alpha Pure 2 430, 3 rows 36 15.5 22.6 -0.3100    3.16   3.21     yes
+      Qcells G10+ 410, 3 rows 36 14.8 22.8 -0.2260    3.17   3.23     yes
      HJT 730 (210 mm), 2 rows 20 14.6 24.0  0.4000    2.63   2.68     yes
         LONGi S10 510, 3 rows 39 19.9 23.6  0.2100    3.44   3.49      no
         Jinko 5.0 510, 3 rows 39 19.9 23.1 -0.0370    3.44   3.49      no
@@ -344,3 +344,41 @@ Imp with 3-8% rear gain, limit 15 A: Jinko 590 13.8-14.4, Canadian 620 14.9-15.6
 4        0.86
 T1 as a new Alibaba import (22 modules): $10875 (90% 10202-11553) before AD/CVD of about $3411
 X10 minus Jinko 590: +1349 kWh/yr (90% +1035 to +1686)
+
+v16. Disposal of the 42 existing modules
+Load: 706 kg (1556 lb, 0.78 short tons); 2.4 m3 (85 cubic feet); 2 pallets of 21, 353 kg and 0.74 m of modules each
+Estimated one-way road miles: Creedmoor 30, Salisbury 100, Charlotte 140 
+Net cost in $ (negative = income)
+                                     median  lo90 hi90
+Recycle, self-haul to Creedmoor        1390   820 1960
+Recycle, self-haul to Salisbury        1470   900 2030
+Recycle, pickup of two pallets         1730  1120 2350
+Sell the good ones, recycle the rest   -230 -1090  500
+
+v17. Three rows of narrow modules on the measured 3.36 m rails
+Rail needed for 3 rows of 1134 mm modules: 3.49 m, 13 cm more than measured; widest module that fits 3 rows: 1090 mm
+                     voc_cold vmp_hot kWdc
+Qcells, 9 in series     451.3   280.8  3.7
+Qcells, 11 in series    551.6   343.2  4.5
+Qcells, 7 in series     351.0   218.4  2.9
+REC, 11 in series       593.1   411.5  4.7
+REC, 7 in series        377.4   261.9  3.0
+      option    L    W   kg  ew_m past_end_m rail_m mass_kg area_m2
+1 Qcells 410 1879 1045 22.0 22.77     -0.226  3.226   792.0   70.69
+2    REC 430 1865 1040 21.7 22.60     -0.310  3.211   781.2   69.83
+  option   kwh kwh_lo kwh_hi   mod mod_lo mod_hi total tot_lo tot_hi
+1     N1 16620  14960  18280  7590   6640   8530 10580   9110  12060
+2     N2 17220  15520  18930  7590   6640   8530 14500  12760  16240
+3     N3 18450  16620  20280 12500  11710  13290 19410  17750  21070
+4     T1 14540  13060  16030  6870   6390   7350  9870   8700  11030
+  usd_per_kwh
+1        0.64
+2        0.84
+3        1.05
+4        0.68
+N1 minus Jinko T1, kWh/yr: +2069 (90% +1601 to +2569)
+N1 minus Jinko T1, $: +717 (90% -351 to +1778)
+N2 minus N1 (third inverter), kWh/yr: +600 (90% +349 to +865)
+N2 minus N1 (third inverter), $: +3923 (90% +2130 to +5707)
+N1 at the $167.28 listing: $9517 (90% 8454-10589)
+Qcells price at which N1 and Jinko T1 cost the same per first-year kWh: $0.53/W ($216 per module)
