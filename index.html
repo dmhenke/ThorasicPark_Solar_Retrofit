@@ -120,7 +120,7 @@
 <body>
 <div class="topbar"><div class="inner">
   <a class="brand" href="#top">ThorasicPark Solar Retrofit</a>
-  <nav><a href="#module-options">Modules to buy</a><a href="#himo-x10">Design</a><a href="#rails">Rails</a><a href="#costs">Costs</a><a href="#installer-vs-plan">Installer</a><a href="#module-sourcing">Modules</a><a href="#sources">Sources</a><a href="whole-home-backup.html">Whole-home backup</a></nav>
+  <nav><a href="#module-options">Modules to buy</a><a href="#himo-x10">Design</a><a href="#rails">Rails</a><a href="#costs">Costs</a><a href="#installer-vs-plan">Installer</a><a href="#module-sourcing">Modules</a><a href="#disposal">Disposal</a><a href="#sources">Sources</a><a href="whole-home-backup.html">Whole-home backup</a></nav>
   <button class="toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle light/dark">&#9680;</button>
 </div></div>
 <header id="top">
@@ -171,14 +171,45 @@
 </div>
 
 <h2 id="module-options">Recommended replacement modules (January 2027)</h2>
-<p>This section ranks modules by how much of the 2016 racking can stay, then by electrical fit with the Sunny Boys, US supply, price, efficiency and cell technology. TOPCon modules were excluded earlier and are now back in the comparison. That changes the first choice.</p>
+<p>This section ranks modules by how much of the 2016 racking can stay, then by electrical fit with the Sunny Boys, US supply, price, efficiency and cell technology. TOPCon modules were excluded earlier and are now back in the comparison.</p>
 <div class="callout">
-  <strong>First choice: 20 Jinko Eagle G6B 590&nbsp;W modules (JKM590N-72HL4-BDV) in two rows.</strong> They fit inside today's outline, use the existing rails, circuits and inverters, and have a UL&nbsp;61730 installation manual. Two US dealers list them as available, at $331&ndash;342 each. Expect about 14,540&nbsp;kWh/yr (90% interval 13,060&ndash;16,030) for about $9,870 ($8,700&ndash;11,030).<br><br>
-  <strong>For more output, use the same module in three rows:</strong> 30 modules make about 22,110&nbsp;kWh/yr, but need 3.49&nbsp;m rails and a third inverter, about $18,970 in all.<br><br>
-  <strong>Diagnose first.</strong> Twenty new modules would make only about 10% more than today's array would if healthy (13,160&nbsp;kWh/yr). If the present shortfall is a failed string circuit, repairing it could recover much of the output for far less, and new modules would suffer from the same fault.
+  <strong>The rails measure 3.36&nbsp;m (January&nbsp;1, 2027), and that changes the first choice.</strong> Three rows of 1,040&ndash;1,045&nbsp;mm wide modules now fit without new rails.<br><br>
+  <strong>First choice, if 36 can be bought at $0.53/W ($216 each) or less: Qcells Q.PEAK DUO BLK ML-G10+ 410&nbsp;W, three rows of 12.</strong> With the two existing Sunny Boys they should make about 16,620&nbsp;kWh/yr (90% interval 14,960&ndash;18,280) for about $10,580 ($9,110&ndash;12,060). The inverters would clip an assumed 2&ndash;5% of the yearly output.<br><br>
+  <strong>Otherwise: 20 Jinko Eagle G6B 590&nbsp;W modules (JKM590N-72HL4-BDV) in two rows.</strong> Expect about 14,540&nbsp;kWh/yr (13,060&ndash;16,030) for about $9,870 ($8,700&ndash;11,030).<br><br>
+  <strong>Diagnose first.</strong> A healthy 2016 array would make about 13,160&nbsp;kWh/yr, so the two choices add only about 26% and 10% to that. If the present shortfall is a failed string circuit, repairing it could recover much of the output for far less, and new modules would suffer from the same fault.
 </div>
 
-<h3>Top three, in two rows on the existing rails</h3>
+<h3 id="three-row-fit">Three rows that fit the measured rails</h3>
+<div style="overflow-x:auto">
+<table class="cmp">
+  <tr><th></th><th>Qcells 410&nbsp;W, existing inverters</th><th>Qcells 410&nbsp;W, plus a third inverter</th><th>REC Alpha Pure&nbsp;2 430&nbsp;W, plus a third inverter</th></tr>
+  <tr><td><strong>Cell type / efficiency</strong></td><td>PERC / 20.9%</td><td>PERC / 20.9%</td><td>HJT / 22.2%</td></tr>
+  <tr><td><strong>Size</strong></td><td>1879 &times; 1045&nbsp;mm</td><td>1879 &times; 1045&nbsp;mm</td><td>1865 &times; 1040&nbsp;mm</td></tr>
+  <tr><td><strong>Layout / DC size</strong></td><td>3 &times; 12 / 14.8&nbsp;kW</td><td>3 &times; 12 / 14.8&nbsp;kW</td><td>3 &times; 12 / 15.5&nbsp;kW</td></tr>
+  <tr><td><strong>Rail needed</strong> (have 3.36&nbsp;m)</td><td>3.23&nbsp;m: fits</td><td>3.23&nbsp;m: fits</td><td>3.21&nbsp;m: fits</td></tr>
+  <tr><td><strong>East&ndash;west fit</strong></td><td>0.23&nbsp;m inside each end</td><td>0.23&nbsp;m inside each end</td><td>0.31&nbsp;m inside each end</td></tr>
+  <tr><td><strong>Weight</strong> (today 706&nbsp;kg)</td><td>792&nbsp;kg</td><td>792&nbsp;kg</td><td>781&nbsp;kg</td></tr>
+  <tr><td><strong>Inverters and strings</strong></td><td>2 Sunny Boys, 4 strings of 9</td><td>2 Sunny Boys with 11 each, Tesla 7.6&nbsp;kW with 7 + 7</td><td>As the Qcells with a third inverter</td></tr>
+  <tr><td><strong>Inverter clipping</strong> (assumed)</td><td>2&ndash;5%</td><td>0&ndash;1%</td><td>0&ndash;1%</td></tr>
+  <tr><td><strong>Energy, kWh/yr (90%)</strong></td><td><strong>16,620 (14,960&ndash;18,280)</strong></td><td>17,220 (15,520&ndash;18,930)</td><td>18,450 (16,620&ndash;20,280)</td></tr>
+  <tr><td><strong>US price, January&nbsp;1, 2027</strong></td><td colspan="2">$167.28 each on clearance at one dealer ($0.41/W), 32 for $6,112 at another ($0.47/W), $0.79/W elsewhere. Modeled at $0.41&ndash;0.55/W</td><td>$308&ndash;355 each, out of stock at the dealers checked. Modeled at $0.72&ndash;0.83/W</td></tr>
+  <tr><td><strong>Whole project, self-managed (90%)</strong></td><td><strong>$10,580 (9,110&ndash;12,060)</strong></td><td>$14,500 (12,760&ndash;16,240)</td><td>$19,410 (17,750&ndash;21,070)</td></tr>
+  <tr><td><strong>$ per first-year kWh</strong></td><td><strong>0.64</strong></td><td>0.84</td><td>1.05</td></tr>
+</table>
+</div>
+<ul>
+  <li><strong>Qcells against Jinko:</strong> about 2,070&nbsp;kWh/yr more (90% interval 1,600&ndash;2,570), for about $720 more (from $350 less to $1,780 more). At the $167.28 listing the Qcells project comes to about $9,520 ($8,450&ndash;10,590), below the Jinko's.</li>
+  <li><strong>A third inverter is hard to justify here.</strong> It removes the clipping, but adds only about 600&nbsp;kWh/yr (350&ndash;870) for about $3,920 ($2,130&ndash;5,710).</li>
+  <li><strong>Before buying Qcells:</strong> confirm 36 in stock from one batch, the full 25-year warranty on clearance stock, and the clamp positions in the Qcells manual. These are older PERC cells. The array would weigh 12% more than today's, so include it in the structural check.</li>
+  <li><strong>Ask SMA about the DC size.</strong> Each Sunny Boy would carry 7.4&nbsp;kW of modules against 5.3&nbsp;kW of usable DC input. Voltage (451&nbsp;V at &minus;14&nbsp;&deg;C) and current (10.9&nbsp;A) are within limits.</li>
+</ul>
+<p class="small">Model: <code>analysis/retrofit_calcs.R</code>, section v17. Totals include $300&ndash;700 freight but no spares. Listings:
+<a href="https://a1solarstore.com/q-cells-410w-solar-panel-132-cell-q.peak-duo-blk-ml-g10-plus-assembled-in-the-usa.html">A1 SolarStore</a>,
+<a href="https://towersolar.net/wholesale-solar-panels">Tower Solar</a>,
+<a href="https://solartown.com/solar-panels/rec-pure-2-rec430aa-pure-2-430w-black-on-black-132-half-cell-heterojunction-solar-panel/">SolarTown (REC)</a>,
+<a href="https://store.solarcellzusa.com/products/rec-pure-2-rec430aa-pure-2-430w-black-on-black-132-half-cell-heterojunction-solar-pa">Solar Cellz USA (REC)</a>.</p>
+
+<h3>Large modules, in two rows on the existing rails</h3>
 <div style="overflow-x:auto">
 <table class="cmp">
   <tr><th></th><th>1. Jinko Eagle G6B 590&nbsp;W</th><th>2. Canadian Solar TOPBiHiKu6 620&nbsp;W</th><th>3. LONGi Hi-MO X10 650&nbsp;W</th></tr>
@@ -199,7 +230,7 @@
 </div>
 <p class="small">All three use strings of 5 on the four existing circuits, both Sunny Boys and no third inverter, so solar stops during an outage. The cost model prices the Jinko at $0.50&ndash;0.58/W, which includes an out-of-stock dealer's price. Totals include $300&ndash;700 freight but no spares; full pallets hold 27&ndash;36 modules. Model: <code>analysis/retrofit_calcs.R</code>, section v15.</p>
 
-<h3>Why this order</h3>
+<h3>Why this order, among the two-row modules</h3>
 <ul>
   <li><strong>Jinko first:</strong> it is the only large module here that stays inside the present outline and under the Sunny Boys' current limit. Its US manual sets the clamps a quarter of the way in from each end (&plusmn;50&nbsp;mm), which puts the two rails of each module about 1.14&nbsp;m apart.</li>
   <li><strong>Canadian Solar second:</strong> 4% more energy and the clearest stock listing, but a higher price and 0.39&nbsp;m of overhang at each end.</li>
@@ -215,9 +246,9 @@
 <h3>Module width decides the racking work</h3>
 <p>The modules lie in landscape across north&ndash;south rails, so the rails must be as long as the combined <em>widths</em> of the rows, plus 1&nbsp;inch at each end. Nearly every current module is 1,134&nbsp;mm wide, against 1,000&nbsp;mm for the LG. Three rows of those need 3.49&nbsp;m rails.</p>
 <figure style="overflow-x:auto">
-<svg viewBox="0 0 880 300" role="img" aria-label="Rail length each module option needs, compared with the existing rails estimated at 3.18 to 3.30 metres" style="width:100%;min-width:640px;height:auto;display:block">
-<rect x="700.8" y="30" width="16.6" height="228" fill="#5b6472" opacity="0.35"/>
-<text x="709.1" y="20" font-size="12" text-anchor="middle" fill="#1d2330">Existing rails: 3.18–3.30 m (photo estimate)</text>
+<svg viewBox="0 0 880 300" role="img" aria-label="Rail length each module option needs, compared with the existing rails measured at 3.36 metres" style="width:100%;min-width:640px;height:auto;display:block">
+<rect x="724.2" y="30" width="3" height="228" fill="#5b6472"/>
+<text x="725.7" y="20" font-size="12" text-anchor="middle" fill="#1d2330">Existing rails: 3.36 m (measured)</text>
 <text x="252" y="59" font-size="12.5" text-anchor="end" fill="#1d2330">Today: LG 285 W, 3 rows</text>
 <rect x="262" y="47" width="426.4" height="16" rx="2" fill="#10b981" opacity="0.8"/>
 <text x="751.9" y="59" font-size="12.5" fill="#1d2330">3.09 m: fits</text>
@@ -228,14 +259,14 @@
 <rect x="262" y="107" width="369.8" height="16" rx="2" fill="#10b981" opacity="0.8"/>
 <text x="751.9" y="119" font-size="12.5" fill="#1d2330">2.68 m: fits</text>
 <text x="252" y="149" font-size="12.5" text-anchor="end" fill="#1d2330">HJT 480 W (1,038 mm wide), 3 rows</text>
-<rect x="262" y="137" width="441.6" height="16" rx="2" fill="#f59e0b" opacity="0.8"/>
-<text x="751.9" y="149" font-size="12.5" fill="#1d2330">3.20 m: measure</text>
+<rect x="262" y="137" width="441.6" height="16" rx="2" fill="#10b981" opacity="0.8"/>
+<text x="751.9" y="149" font-size="12.5" fill="#1d2330">3.20 m: fits</text>
 <text x="252" y="179" font-size="12.5" text-anchor="end" fill="#1d2330">REC Alpha Pure 2 430 W, 3 rows</text>
-<rect x="262" y="167" width="443.0" height="16" rx="2" fill="#f59e0b" opacity="0.8"/>
-<text x="751.9" y="179" font-size="12.5" fill="#1d2330">3.21 m: measure</text>
+<rect x="262" y="167" width="443.0" height="16" rx="2" fill="#10b981" opacity="0.8"/>
+<text x="751.9" y="179" font-size="12.5" fill="#1d2330">3.21 m: fits</text>
 <text x="252" y="209" font-size="12.5" text-anchor="end" fill="#1d2330">Qcells G10+ 410 W, 3 rows</text>
-<rect x="262" y="197" width="445.7" height="16" rx="2" fill="#f59e0b" opacity="0.8"/>
-<text x="751.9" y="209" font-size="12.5" fill="#1d2330">3.23 m: measure</text>
+<rect x="262" y="197" width="445.7" height="16" rx="2" fill="#10b981" opacity="0.8"/>
+<text x="751.9" y="209" font-size="12.5" fill="#1d2330">3.23 m: fits</text>
 <text x="252" y="239" font-size="12.5" text-anchor="end" fill="#1d2330">Any 1,134 mm module, 3 rows</text>
 <rect x="262" y="227" width="481.6" height="16" rx="2" fill="#dc2626" opacity="0.8"/>
 <text x="751.9" y="239" font-size="12.5" fill="#1d2330">3.49 m: new rails</text>
@@ -245,7 +276,7 @@
 <text x="538.0" y="276" font-size="11.5" text-anchor="middle" fill="#5b6472">2 m</text>
 <text x="676.0" y="276" font-size="11.5" text-anchor="middle" fill="#5b6472">3 m</text>
 </svg>
-  <figcaption>Rail length needed by each option, with 20&nbsp;mm between rows. The existing rails extend visibly past the modules at both edges in the 2016 photo. Fitting the camera position puts them at roughly 3.18&ndash;3.30&nbsp;m, but that is a screening estimate, not a measurement.</figcaption>
+  <figcaption>Rail length needed by each option, with 20&nbsp;mm between rows. The line marks the existing rail, measured by the owner at 3.36&nbsp;m on January&nbsp;1, 2027. It replaces an earlier photo estimate of 3.18&ndash;3.30&nbsp;m. The widest module that fits three rows is about 1,090&nbsp;mm.</figcaption>
 </figure>
 
 <h3>Other modules considered</h3>
@@ -257,8 +288,8 @@
   <tr><td><strong>Trina Vertex N 760&nbsp;W</strong> and other 1,303&nbsp;mm wide modules</td><td>Two rows fit the rails (2.68&nbsp;m) and give 15.2&nbsp;kW, but at 17&nbsp;A or more the Sunny Boys would have to be replaced</td></tr>
   <tr><td><strong>LONGi Hi-MO S10 690&nbsp;W</strong> (25.5%)</td><td>Same size as the X10. The Alibaba listing starts at 180 modules; no US stock found</td></tr>
   <tr><td><strong>Jinko Tiger Neo 5.0, LONGi X12</strong></td><td>The highest ratings, but still ramping up or pre-production</td></tr>
-  <tr><td><strong>HJT 480&nbsp;W</strong>, 2094 &times; 1038&nbsp;mm</td><td>The closest match to today's outline: 33 in three rows, if the rails measure 3.21&nbsp;m. No proven UL listing, no US stock, and HJT shares TOPCon's damp-heat concerns</td></tr>
-  <tr><td><strong>REC Alpha Pure&nbsp;2 430&nbsp;W, Qcells G10+ 410&nbsp;W</strong></td><td>Three rows may fit the existing rails (3.21&ndash;3.23&nbsp;m), giving 15.5 or 14.8&nbsp;kW from 36 modules. Worth pricing if the rails measure long enough</td></tr>
+  <tr><td><strong>HJT 480&nbsp;W</strong>, 2094 &times; 1038&nbsp;mm</td><td>The closest match to today's outline: 33 in three rows, and the 3.36&nbsp;m rails are long enough. No proven UL listing, no US stock, and HJT shares TOPCon's damp-heat concerns</td></tr>
+  <tr><td><strong>REC Alpha Pure&nbsp;2 430&nbsp;W, Qcells G10+ 410&nbsp;W</strong></td><td>Now in the comparison: three rows fit the measured rails. See <a href="#three-row-fit">Three rows that fit</a></td></tr>
 </table>
 </div>
 
@@ -278,14 +309,14 @@
 <h3>What to measure first</h3>
 <ol>
   <li><strong>Volts and amps at inputs A and B of both Sunny Boys</strong>, near noon on a clear day. This shows whether a string circuit has failed.</li>
-  <li><strong>Rail length, end to end, on three rails.</strong> Under 3.21&nbsp;m (126&frac12;&nbsp;in) rules out three rows of the narrower HJT, REC and Qcells modules. The two-row picks need only 2.34&nbsp;m.</li>
+  <li><strong>Rail length on two more rails.</strong> One measures 3.36&nbsp;m (January&nbsp;1, 2027). Three rows of Qcells modules need 3.23&nbsp;m (127&nbsp;in); the two-row picks need 2.34&nbsp;m.</li>
   <li><strong>Cross-pipe spacing and the overhang</strong> past each pipe, for the Design Assistant.</li>
   <li><strong>Whether the Rail Connectors still loosen and slide</strong> after 11 years outdoors.</li>
   <li><strong>Insulation resistance and continuity of the four DC circuits</strong>, since every option reuses them.</li>
 </ol>
 
 <h2 id="himo-x10">Design: LONGi Hi-MO X10 Scientist 650&nbsp;W on string inverters</h2>
-<p><strong>This section details the three-row LONGi plan (plan A).</strong> The current first choice is a different module; see <a href="#module-options">Recommended modules</a>. Plan A uses the LONGi Hi-MO X10 Scientist LR7-72HVD-650M: 2382&nbsp;&times;&nbsp;1134&nbsp;mm, 33.5&nbsp;kg, bifacial glass-glass, Voc 54.22&nbsp;V, Imp 14.49&nbsp;A. At this module size, microinverters stop making sense. A DS3 carries two 650&nbsp;W modules on 880&nbsp;VA (DC/AC ratio 1.48), and an IQ8P carries one on 475&nbsp;VA (1.37), so both clip heavily. The configurations below use string inverters instead. An earlier plan using 435&nbsp;W TOPCon modules has been dropped.</p>
+<p><strong>This section details the three-row LONGi plan (plan A).</strong> The current choices are different modules; see <a href="#module-options">Recommended modules</a>. Plan A uses the LONGi Hi-MO X10 Scientist LR7-72HVD-650M: 2382&nbsp;&times;&nbsp;1134&nbsp;mm, 33.5&nbsp;kg, bifacial glass-glass, Voc 54.22&nbsp;V, Imp 14.49&nbsp;A. At this module size, microinverters stop making sense. A DS3 carries two 650&nbsp;W modules on 880&nbsp;VA (DC/AC ratio 1.48), and an IQ8P carries one on 475&nbsp;VA (1.37), so both clip heavily. The configurations below use string inverters instead. An earlier plan using 435&nbsp;W TOPCon modules has been dropped.</p>
 
 <h3>Existing layout, traced from the owner's-manual photo</h3>
 <figure>
@@ -314,7 +345,7 @@
 
 <h3 id="rails">Lengthening the north&ndash;south rails</h3>
 <p>The racking is IronRidge's Ground Mount system: XR1000 aluminum rails running north&ndash;south, clamped to horizontal steel cross pipes on concrete piers. The photo is consistent with that, and the installer's parts list names IronRidge clamps (UFO) and Stopper Sleeves. The rails are held to the pipes by bolted Rail Connectors that can slide along the rail, so rails can be replaced or lengthened without touching the piers, pipes or footings.</p>
-<p><strong>Length needed.</strong> Three landscape rows of 1,134&nbsp;mm modules stack to about 3.44&nbsp;m. IronRidge wants modules at least 1&nbsp;inch from the rail ends, so the minimum rail is about 3.50&nbsp;m (138&nbsp;in). Cut to <strong>140&nbsp;in (3.56&nbsp;m)</strong>. Twenty rails are needed: two under each of the 10 module columns, placed in LONGi's clamp zones.</p>
+<p><strong>Length needed.</strong> The existing rails measure 3.36&nbsp;m (132&nbsp;in). Three landscape rows of 1,134&nbsp;mm modules stack to about 3.44&nbsp;m. IronRidge wants modules at least 1&nbsp;inch from the rail ends, so the minimum rail is about 3.50&nbsp;m (138&nbsp;in). Cut to <strong>140&nbsp;in (3.56&nbsp;m)</strong>. Twenty rails are needed: two under each of the 10 module columns, placed in LONGi's clamp zones.</p>
 <div style="overflow-x:auto">
 <table class="cmp">
   <tr><th>Option</th><th>What you do</th><th>Parts</th><th class="num">Parts cost</th><th>Verdict</th></tr>
@@ -672,7 +703,7 @@
 <div style="overflow-x:auto">
 <table class="cmp">
   <tr><th>Item</th><th>Today</th><th>After the retrofit (option A)</th><th>Work</th></tr>
-  <tr><td>Modules</td><td>42 &times; LG285, 11.97&nbsp;kW DC</td><td>30 &times; LONGi Hi-MO X10 650&nbsp;W, 19.5&nbsp;kW DC</td><td>Remove and replace. Keep the LG labels and serial numbers for the warranty claim.</td></tr>
+  <tr><td>Modules</td><td>42 &times; LG285, 11.97&nbsp;kW DC</td><td>30 &times; LONGi Hi-MO X10 650&nbsp;W, 19.5&nbsp;kW DC</td><td>Remove and replace. Keep the LG labels and serial numbers for the warranty claim. See <a href="#disposal">Recycling and disposal</a>.</td></tr>
   <tr><td>Rails</td><td>About 3.04&nbsp;m module stack</td><td>3.44&nbsp;m module stack</td><td>New 140-in rails, re-spaced to LONGi's clamp zones (<a href="#rails">Rails</a>).</td></tr>
   <tr><td>Strings</td><td>4 strings (11, 10, 11, 10), one per SMA input</td><td>4 strings: S1 and S2 (8 each) on input A of each SMA; S3 and S4 (7 each) on the Tesla Solar Inverter's jumpered MPPT pairs</td><td>Re-terminate. SMA input B is left unused. Option B: all four strings go to two Tesla Solar Inverters.</td></tr>
   <tr><td>DC home runs</td><td>4 circuits of 10&nbsp;AWG: PV wire to a junction box at the array, then one 3/4&nbsp;in conduit to the inverters</td><td>Same 4 circuits: 2 to the SMAs, 2 to the Tesla Solar Inverter</td><td>Reuse. Test insulation resistance first, and check that the junction box terminal block is rated for the higher current (Isc 15.14&nbsp;A against 9.68&nbsp;A). Extend the two Tesla circuits if that inverter is mounted elsewhere.</td></tr>
@@ -943,7 +974,7 @@
   <tr><td><strong>DC/AC ratio</strong></td><td class="num">1.48 per SMA</td><td class="num">1.29</td><td class="num">1.04 (SMA), 1.20 (Tesla)</td><td class="num">1.37 / 1.20</td><td class="num">1.04 / 1.20</td></tr>
   <tr><td><strong>Clipping, modeled</strong></td><td>2&ndash;5% of annual output (SMA input limit 5.3&nbsp;kW each)</td><td>0&ndash;1%</td><td>0&ndash;1%</td><td>1&ndash;3% on one inverter</td><td>1&ndash;4% (14&nbsp;A inputs)</td></tr>
   <tr><td><strong>Solar during an outage</strong></td><td>Depends on current wiring (undocumented)</td><td class="num">11.4&nbsp;kW</td><td class="num">7.6&nbsp;kW</td><td class="num"><strong>15.2&nbsp;kW</strong></td><td class="num">7.6&nbsp;kW</td></tr>
-  <tr><td><strong>Racking</strong></td><td colspan="2">No rails are listed. If the modules are the 1,045&nbsp;mm wide Q.PEAK DUO ML-G10+, 3 rows &times; 12 gives exactly 36 and needs 3.23&nbsp;m rails, which the existing ones may already be. Ask for the model number.</td><td colspan="3">Longer north&ndash;south rails and re-spacing, included in the balance-of-system range</td></tr>
+  <tr><td><strong>Racking</strong></td><td colspan="2">No rails are listed. If the modules are the 1,045&nbsp;mm wide Q.PEAK DUO ML-G10+, 3 rows &times; 12 gives exactly 36 and needs 3.23&nbsp;m rails; the existing ones measure 3.36&nbsp;m, so they fit. Ask for the model number.</td><td colspan="3">Longer north&ndash;south rails and re-spacing, included in the balance-of-system range</td></tr>
   <tr><td><strong>Energy, kWh/yr</strong></td><td class="num">16,640 (14,990&ndash;18,300)</td><td class="num">17,380 (15,670&ndash;19,100)</td><td class="num">24,480 (21,990&ndash;26,980)</td><td class="num">24,450 (21,970&ndash;26,950)</td><td class="num">24,190 (21,730&ndash;26,670)</td></tr>
   <tr><td><strong>Change vs today</strong> (13,160)</td><td class="num">+26%</td><td class="num">+32%</td><td class="num">+86%</td><td class="num">+86%</td><td class="num">+84%</td></tr>
   <tr><td><strong>Price, self-managed</strong></td><td rowspan="2" class="num">&asymp;$25,080<br><span class="small">derived from Q2, not quoted</span></td><td rowspan="2" class="num"><strong>$31,007</strong><br><span class="small">including tax</span></td><td class="num">$16,240 (13,310&ndash;19,150)</td><td class="num">$17,560 (14,560&ndash;20,540)</td><td class="num">$15,280 (12,420&ndash;18,130)</td></tr>
@@ -989,7 +1020,7 @@
 <h3>Line items in installer quote Q2</h3>
 <table>
   <tr><th>Item</th><th class="num">Quoted</th><th>Reference</th><th>Note</th></tr>
-  <tr><td>36 Q.CELLS 410&nbsp;W modules</td><td class="num">$13,569</td><td>US-made Q.CELLS retail roughly $0.66&ndash;0.98/W</td><td>$377 each ($0.92/W): top of the range</td></tr>
+  <tr><td>36 Q.CELLS 410&nbsp;W modules</td><td class="num">$13,569</td><td>Q.PEAK DUO BLK ML-G10+ 410&nbsp;W listed at $0.41&ndash;0.79/W on January&nbsp;1, 2027</td><td>$377 each ($0.92/W): more than twice the lowest listing, if this is the quoted model</td></tr>
   <tr><td>2 Tesla Solar Inverters 7.6&nbsp;kW</td><td class="num">$5,516</td><td>Retail listings $1,437&ndash;2,300 each</td><td>$2,758 each, 20&ndash;92% above retail. The likely reason for the 5.7&nbsp;kW setting: two inverters at 24&nbsp;A need exactly the existing 60&nbsp;A feeder, while two at 7.6&nbsp;kW need 80&nbsp;A. Tesla offers <a href="https://energylibrary.tesla.com/docs/Public/Solar/Inverter/InstallManual/en-us/GUID-F4AE4F3D-4786-4692-B32C-78805363ACDD.html">this setting to avoid electrical upgrades</a>. Ask the installer to confirm</td></tr>
   <tr><td>Labor (remove 42, install 36, inverters, testing)</td><td class="num">$8,309</td><td>&mdash;</td><td>Includes inverter installation</td></tr>
   <tr><td>96 module clamps, 24 end sleeves</td><td class="num">$475</td><td>About $4.80 per clamp</td><td>IronRidge-type parts, which confirms the racking family</td></tr>
@@ -1011,10 +1042,58 @@
 <h2 id="diagnose">Diagnose before replacing</h2>
 <ul>
   <li><strong>Use the data you already have.</strong> The Tesla app shows yearly solar production since 2021; compare it with the two 2015 projections, 14,171 and 17,698&nbsp;kWh/yr. Allowing for age, a healthy array should make about 13,160 or 16,430. Each SMA display shows daily yield and DC voltage and current for each input. One low inverter or input means a string or home-run problem; uniformly low output means the modules or the irradiance.</li>
-  <li><strong>Rule out shading and soiling.</strong> Low current with normal voltage is exactly what they produce, and the trees around the array have grown for 10 years.</li>
+  <li><strong>Latest readings, December&nbsp;31, 2026, 2:59&nbsp;PM:</strong> the two inverters showed 1,633 and 1,597&nbsp;W, about 60% of the 2.71&nbsp;kW each that a clear-sky model expects from a healthy, due-south array. Lifetime output is 73.8 and 72.3&nbsp;MWh, or about 13,460&nbsp;kWh/yr on average.</li>
+  <li><strong>Leading suspect: one of the two strings lost on each inverter.</strong> This is an inference, not a finding. Volts and amps for inputs A and B on both inverters, near noon, would settle it. The owner reports almost no shade on any panel, so shading is unlikely; soiling has not been checked.</li>
   <li><strong>Check the wiring.</strong> A damaged underground run usually shows as a voltage drop under load, or as a ground-fault or insulation alarm on the SMA, rather than as low current.</li>
   <li><strong>Test strings first.</strong> An I-V curve trace of each string finds the weak strings in an hour or two. Per-panel current testing can then focus on those panels, and the LG claim only needs documentation for the modules that fail.</li>
 </ul>
+
+<h2 id="disposal">Recycling and disposal of the 42 existing panels</h2>
+<p><strong>Recommendation:</strong> test the panels, sell or donate the ones that pass, and send the rest to a recycler that accepts solar panels. Metech Recycling in Creedmoor, about 30 miles from ZIP 27514, is the first call. Do not plan on the county landfill: since December&nbsp;1, 2026, North Carolina bars solar panels from <a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.10.html">unlined landfills</a>, including construction-and-demolition landfills.</p>
+<div class="callout"><strong>Keep every panel until three things are done:</strong> the array has been diagnosed (<a href="#diagnose">Diagnose before replacing</a>), the LG output-warranty claim is settled in writing, and the new array has permission to operate. LG may want to inspect or collect failed panels.</div>
+
+<h3>The load</h3>
+<p>42 panels at 1640 &times; 1000 &times; 35&nbsp;mm and 16.8&nbsp;kg each come to about 706&nbsp;kg (1,556&nbsp;lb) and 85 cubic feet, before pallets. That is two pallets of 21, or one trip with a trailer rated for at least 2,000&nbsp;lb of cargo.</p>
+
+<h3>Options from ZIP 27514</h3>
+<table>
+  <tr><th>Option</th><th>Where (estimated road miles, one way)</th><th class="num">Net cost for 42 (90%)</th><th>What is confirmed</th><th>What to ask</th></tr>
+  <tr><td><strong>1. Sell the good ones, recycle the rest</strong></td><td>Local pickup by the buyer; the rest to Creedmoor (30)</td><td class="num">&minus;$230 (&minus;1,090 to 500)</td><td>One used LG 285&nbsp;W panel is <a href="https://www.facebook.com/marketplace/item/641405275142436/">listed at $100</a> in Florida. That is an asking price, not a sale.</td><td>Needs a test result for each panel. The estimate assumes 15&ndash;32 pass and sell at $20&ndash;60.</td></tr>
+  <tr><td><strong>2. Metech Recycling</strong></td><td>2150 NC Hwy 56 East, Creedmoor (30)<br>919-528-6000</td><td class="num">$1,390 (820&ndash;1,960)</td><td>The company <a href="https://www.metechrecycling.com/solar-panel-recycling/">recycles solar panels</a>, sorts them for reuse, and offers pickup or drop-off.</td><td>Does Creedmoor take 42 panels from a homeowner? Price per panel, and how to pack them?</td></tr>
+  <tr><td><strong>3. SolarPanelRecycling.com</strong></td><td>1325 Litton Drive, Salisbury (100)<br>888-737-2635</td><td class="num">$1,470 (900&ndash;2,030)</td><td><a href="https://solarpanelrecycling.com/">Dedicated solar recycler</a>; also removes, palletizes and transports.</td><td>Homeowner price, and whether the residential program covers Orange County.</td></tr>
+  <tr><td><strong>4. Recycler pickup</strong></td><td>Two pallets collected at the house</td><td class="num">$1,730 (1,120&ndash;2,350)</td><td>Both recyclers above offer transport.</td><td>Minimum load, liftgate, and who loads.</td></tr>
+  <tr><td><strong>5. Mecklenburg County drop-off</strong></td><td>Compost Central, 140 Valleydale Road, Charlotte (140)</td><td class="num">Not estimated</td><td>Takes <a href="https://news.mecknc.gov/mecklenburg-county-accepting-solar-panels-recycling">up to 10 panels</a>; larger loads must email first. Announced as free to county residents.</td><td>Is it still running (it began in 2025 as a six-month pilot), and is it open to other counties? Do not split the load to get under the limit.</td></tr>
+  <tr><td><strong>6. Donate working panels</strong></td><td><a href="https://www.orangecountync.gov/2459/List-of-Non-Profits-and-Charitable-Organ">Habitat ReStore</a>, 5501 Durham-Chapel Hill Blvd, 919-403-8668; <a href="https://www.canarymedia.com/articles/clean-energy/climatetech-free-store-opens-to-support-hurricane-hit-north-carolina">Footprint Project</a>, Mars Hill</td><td class="num">Hauling only</td><td>Footprint Project collects solar panels for disaster relief. Nothing found says this ReStore takes them.</td><td>Call first with the model, age and test results.</td></tr>
+  <tr><td><strong>7. Lined landfill (last resort)</strong></td><td>None confirmed near 27514</td><td class="num">Not estimated</td><td>State law allows panels that cannot be reused or recycled, and are not hazardous, in a municipal or industrial landfill.</td><td>Written acceptance from the landfill before loading.</td></tr>
+</table>
+<p class="small">Costs come from section v16 of the R model. No recycler has quoted. The model assumes $15&ndash;45 per panel, the range in <a href="https://www.solartap.com/blogs/solar-101/solar-panel-recycling">2026 consumer guides</a>, plus trailer hire and mileage. Distances are estimates. These costs are <strong>not</strong> in the project totals elsewhere on this page.</p>
+
+<h3>Local facilities that are not an answer</h3>
+<ul>
+  <li><strong>Orange County landfill, Eubanks Road.</strong> It is the county's <a href="https://orangecountync.gov/957/Landfill">construction-and-demolition landfill</a>, and its page does not mention solar panels. Ask Solid Waste (919-968-2788) whether any county site takes them. It does accept clean, separated scrap metal free, which suits old rails, clamps and bare copper.</li>
+  <li><strong>Durham's disposal center.</strong> It serves Durham residents, and it lists solar panels among items that <a href="https://www.durhamnc.gov/898/Disposal-and-Drop-Off-Facilities">cannot lawfully be landfilled</a>; loads containing them can be charged double.</li>
+  <li><strong>Curbside carts, a rented dumpster or a general junk hauler.</strong> Avoid these unless the hauler names the receiving facility in writing.</li>
+</ul>
+
+<h3>Notes on the rules</h3>
+<ul>
+  <li><strong>The state recycling mandate does not reach this array.</strong> It covers <a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.240.html">utility-scale projects of 2&nbsp;MW and up</a>. The unlined-landfill ban has no homeowner exemption in its text.</li>
+  <li><strong>Lead solder.</strong> Older silicon panels can contain enough lead to <a href="https://www.epa.gov/node/285828">count as hazardous waste</a>, and the LG datasheet does not settle it. Household waste is often exempt from the hazardous-waste rules, but North Carolina's solar guidance is being rewritten. Confirm with the state Hazardous Waste Section, 919-707-8200, especially if a contractor removes the panels.</li>
+  <li><strong>Panels sold or given away for reuse as panels are not waste</strong> under <a href="https://19january2025snapshot.epa.gov/hw/solar-panel-frequent-questions">EPA's guidance</a>. Keep them apart from broken ones.</li>
+  <li><strong>More recyclers:</strong> search "Solar Panels" in the state's <a href="https://recyclingmarkets.deq.nc.gov/">Recycling Markets Directory</a>.</li>
+</ul>
+
+<h3>Removal and handover checklist</h3>
+<ol>
+  <li>Photograph each rear label and record the serial number, grid position and test result.</li>
+  <li>Have the array shut down and isolated first. Panels stay live in daylight, and these strings reach about 470&nbsp;V when cold. Never unplug a connector under load.</li>
+  <li>Keep frames, glass and junction boxes intact. Stripping frames for scrap breaks the glass and may cause a recycler to refuse the panel.</li>
+  <li>Sort into three groups: working, failed but intact, and broken. Wrap broken panels and keep them dry; wear cut-resistant gloves and eye protection.</li>
+  <li>Stack on two pallets with cardboard between panels, strap them, and cover them. Follow the recycler's packing instructions if they differ.</li>
+  <li>Keep two to four good panels only if part of the old array stays in service. They do not match the new modules.</li>
+  <li>Get a receipt or certificate of recycling that shows the count and the final destination.</li>
+  <li>If an installer does the work, have the quote state who takes the panels, where they go and the price. Quote Q2 lists labor to remove 42 panels but no disposal line.</li>
+</ol>
 
 <h2>Open items to verify</h2>
 <ol>
@@ -1026,10 +1105,11 @@
   <li>Whether the Tesla app needs a separate solar meter to report production correctly with solar on both sides of the Gateway.</li>
   <li>That the local inspector treats the freestanding ground mount as exempt from rapid shutdown (NEC 690.12).</li>
   <li>The site design low temperature (&minus;14&nbsp;&deg;C is assumed; the installer used &minus;7.3&nbsp;&deg;C, so this check is the stricter one).</li>
-  <li>The actual dimensions and rail spacing of the existing racking, which decide 16&ndash;20 versus 27&ndash;30 LONGi modules, and a structural check for the higher weight and wind area.</li>
-  <li>The north&ndash;south rail length, cross-pipe spacing and overhang, and LONGi clamp-zone limits, which decide 30 versus 27 modules and the rail option (see <a href="#rails">Lengthening the rails</a>); the rail pitch from the photo (~0.8&nbsp;m) is an estimate.</li>
-  <li>The existing rail length: at least 3.21&nbsp;m keeps the 1,038&ndash;1,045&nbsp;mm wide modules possible without new rails (see <a href="#module-options">Recommended modules</a>).</li>
+  <li>The rail spacing and cross-pipe positions of the existing racking, and a structural check for the higher weight and wind area.</li>
+  <li>The cross-pipe spacing and overhang, and LONGi clamp-zone limits, which decide 30 versus 27 modules and the rail option (see <a href="#rails">Lengthening the rails</a>); the rail pitch from the photo (~0.8&nbsp;m) is an estimate.</li>
+  <li>The rail length on two more rails; one measures 3.36&nbsp;m, enough for three rows of 1,038&ndash;1,045&nbsp;mm wide modules (see <a href="#three-row-fit">Three rows that fit</a>).</li>
   <li>That the Gateway is a Backup Gateway&nbsp;2.</li>
+  <li>A written recycling quote for 42 panels, and whether the Creedmoor site takes them from a homeowner (see <a href="#disposal">Recycling and disposal</a>).</li>
   <li>For pallet-sourced modules: the exact part number, UL&nbsp;61730 listing, and whether the 2025 import paid IEEPA duties that could be refunded.</li>
   <li>US availability and pricing of the LR7-72HVD-650M, and whether a Tesla Solar Inverter can be bought and commissioned without a Tesla-certified installer.</li>
 </ol>
@@ -1094,6 +1174,15 @@
   <li><a href="https://www.solarpowerworldonline.com/2026/09/first-solar-ends-sec-337-investigation-into-competitors-allegedly-infringing-on-topcon-patent/">Solar Power World: First Solar withdraws its TOPCon import complaint</a></li>
   <li><a href="https://www.usitc.gov/sites/default/files/secretary/fed_reg_notices/337/337_1494_notice11202026sgl.pdf">USITC notice, November&nbsp;20, 2026: review of the termination</a></li>
   <li><a href="https://cdn.shopify.com/s/files/1/0013/6478/7271/files/SMA_Sunny-Boy-TL-US-datasheet.pdf">SMA Sunny Boy TL-US datasheet</a></li>
+  <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.10.html">N.C. G.S. 130A-309.10(n): solar panels barred from unlined landfills, effective December&nbsp;1, 2026</a></li>
+  <li><a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-309.240.html">N.C. G.S. 130A-309.240: utility-scale decommissioning and recycling</a></li>
+  <li><a href="https://www.metechrecycling.com/solar-panel-recycling/">Metech Recycling: solar panel recycling</a></li>
+  <li><a href="https://solarpanelrecycling.com/">SolarPanelRecycling.com, Salisbury</a></li>
+  <li><a href="https://news.mecknc.gov/mecklenburg-county-accepting-solar-panels-recycling">Mecklenburg County: solar panel drop-off</a></li>
+  <li><a href="https://orangecountync.gov/957/Landfill">Orange County Landfill: fees and accepted materials</a></li>
+  <li><a href="https://www.durhamnc.gov/898/Disposal-and-Drop-Off-Facilities">City of Durham: disposal and drop-off facilities</a></li>
+  <li><a href="https://www.epa.gov/node/285828">EPA: planned universal-waste rule for solar panels</a></li>
+  <li><a href="https://recyclingmarkets.deq.nc.gov/">NC DEQ Recycling Markets Directory</a></li>
 </ul>
 
 </main>
