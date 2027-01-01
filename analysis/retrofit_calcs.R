@@ -581,3 +581,78 @@ cat(sprintf("$ per first-year kWh, base / high: A %.2f / %.2f; B %.2f / %.2f; E 
 # (e) LG output warranty floor from the datasheet: 97% in year 1, then 0.7 points a year (80.2% at year 25)
 yr <- c(1, 11, 12, 25); fl <- 97 - 0.7 * (yr - 1)
 print(data.frame(year = yr, floor_pct = fl, floor_W = round(285 * fl / 100, 1)))
+
+## ---- v14: module options ranked by fit on the existing frame (January 2027) ----------------
+# Question: which module needs the least racking work? Rows run in landscape across N-S rails, so the
+# binding dimension is rows x module WIDTH. Required rail = module stack + 1 in (25.4 mm) at each end.
+# Existing rail length is NOT documented. A camera-pose fit to the manual's cover photo (reprojection
+# error about 3.5 px) puts the rail ends 5-7 cm below and 9-18 cm above the LG modules, so about
+# 3.18-3.30 m in total. This is a screening estimate; measure before ordering.
+set.seed(27521)
+cat("\nv14. Module options by fit on the existing frame\n")
+ew_now <- 14 * 1.640 + 13 * gap; rail_photo <- c(3.18, 3.30)
+fx <- data.frame(
+  option = c("LG285 today", "X10 650, 2 rows", "X10 650, 3 rows", "HJT 480 (166 mm), 3 rows",
+             "HJT 400 (166 mm), 3 rows", "REC Alpha Pure 2 430, 3 rows", "Qcells G10+ 410, 3 rows",
+             "HJT 730 (210 mm), 2 rows", "LONGi S10 510, 3 rows", "Jinko 5.0 510, 3 rows"),
+  P  = c(285, 650, 650, 480, 400, 430, 410, 730, 510, 510),
+  L  = c(1640, 2382, 2382, 2094, 1755, 1865, 1879, 2384, 1800, 1762),
+  W  = c(1000, 1134, 1134, 1038, 1038, 1040, 1045, 1303, 1134, 1134),
+  kg = c(16.8, 33.5, 33.5, 27.0, 23.5, 21.7, 22.0, NA, 23.5, 22.0),
+  rows = c(3, 2, 3, 3, 3, 3, 3, 2, 3, 3), cols = c(14, 10, 10, 11, 13, 12, 12, 10, 13, 13))
+fx$n      <- fx$rows * fx$cols
+fx$kWdc   <- fx$n * fx$P / 1000
+fx$ew_m   <- (fx$cols * fx$L + (fx$cols - 1) * 1000 * gap) / 1000
+fx$over_m <- (fx$ew_m - ew_now) / 2                                  # past each end; negative = inside
+fx$stack_m <- (fx$rows * fx$W + (fx$rows - 1) * 1000 * gap) / 1000
+fx$rail_m <- fx$stack_m + 2 * 0.0254
+fx$area_m2 <- fx$n * fx$L * fx$W / 1e6
+fx$mass_kg <- fx$n * fx$kg
+fx$rail_ok <- ifelse(fx$rail_m <= rail_photo[1], "yes", ifelse(fx$rail_m <= rail_photo[2], "measure", "no"))
+print(format(fx[, c("option", "n", "kWdc", "ew_m", "over_m", "stack_m", "rail_m", "rail_ok", "mass_kg", "area_m2")],
+             digits = 3), row.names = FALSE)
+
+# Stringing. F1: 20 X10, four strings of 5 on the four existing circuits, both SMAs, no third inverter.
+#            F2: 33 HJT 480 W, strings 9 + 9 (SMAs) and 8 + 7 (Tesla SI 7.6), also four circuits.
+hj <- list(p = 480, voc = 53.74, isc = 10.82, vmp = 46.08, imp = 10.43, b_voc = -0.22, g = -0.24, a = 0.04)
+hv <- function(m, n) c(voc_cold = n * m$voc * (1 + m$b_voc / 100 * (t_min_c - 25)),
+                       vmp_hot = n * m$vmp * (1 + (m$g - m$a) / 100 * (t_cell_hot - 25)), kWdc = n * m$p / 1000)
+print(round(rbind("X10, 5 in series" = hv(lx, 5), "HJT, 9 in series" = hv(hj, 9), "HJT, 7 in series" = hv(hj, 7)), 1))
+cat(sprintf("F1: DC/AC per SMA %.2f (6.5 kW DC on 5 kW AC; usable DC 5.3 kW)\n", 6.5 / 5))
+cat(sprintf("HJT Imp with 3-9%% rear gain: %.1f-%.1f A (SMA 15 A, Tesla 13 A per input: no jumpers)\n",
+            hj$imp * 1.03, hj$imp * 1.09))
+
+# Energy. Same yield model as v5. ASSUMPTIONS: F1 clipping 1-4 % (DC/AC 1.30 on 5.3 kW usable DC);
+# HJT rear gain 3-9 % (85 % bifacial).
+optF1 <- 20 * 0.65 * e_sma * (1 - runif(N, 0.01, 0.04)) * base_lx
+optF2 <- (18 * 0.48 * e_sma + 15 * 0.48) * (1 - runif(N, 0, 0.01)) *
+         sy * (1 + tg_lx) * (1 + runif(N, 0.03, 0.09)) * (1 - 0.01)
+e14 <- list("LG today, if healthy" = lg_kwh, "F1: 20 X10, 2 rows, 2 SMA" = optF1,
+            "F2: 33 HJT, 3 rows, 2 SMA + Tesla" = optF2, "A: 30 X10, 3 rows, new rails" = optA)
+print(round(t(sapply(e14, q90)), -1))
+
+# Landed cost of a new China-origin import (same duty stack as M2, v11); AD/CVD reported separately.
+land <- function(n, p, fob_lo, fob_hi) {
+  fob <- n * p * runif(N, fob_lo, fob_hi)                            # $/W FOB from Alibaba listings
+  c_all <- fob * (1 + 0.15 + 0.50 + runif(N, 0, 0.125)) + 0.38 * n * p + runif(N, 2500, 3500) + runif(N, 300, 700)
+  list(cost = c_all, ad = 2.3895 * median(fob), fob = median(fob), mip = 0.38 * n * p)
+}
+im <- list(F1 = land(22, 650, 0.11, 0.15), F2 = land(36, 480, 0.14, 0.20), A = land(36, 650, 0.11, 0.15))
+print(round(t(sapply(im, function(x) c(fob = x$fob, mip = x$mip, q90(x$cost), ad_extra = x$ad))), -1))
+
+# Total project, self-managed. F1/F2 reuse the rails ($300-1,200 for clamps, sleeves, wire); A needs new ones.
+# F1 has no new inverter, so electrician and permit use option K's $1,000-3,000.
+rk <- list(F1 = runif(N, 300, 1200), F2 = runif(N, 300, 1200), A = runif(N, 1500, 4000))
+el <- list(F1 = runif(N, 1000, 3000), F2 = runif(N, 1500, 4000), A = runif(N, 1500, 4000))
+iv <- list(F1 = runif(N, 0, 500), F2 = draw(cost_items$A), A = draw(cost_items$A))
+kw <- list(F1 = optF1, F2 = optF2, A = optA)
+us <- list(F1 = 20 * 650 * runif(N, 0.40, 0.60), A = 30 * 650 * runif(N, 0.40, 0.60))
+t14 <- do.call(rbind, lapply(names(kw), function(o) {
+  one <- function(m, s) { tot <- m + rk[[o]] + el[[o]] + iv[[o]]; q <- round(q90(tot), -1)
+    data.frame(option = o, modules = s, median = q[[1]], lo90 = q[[2]], hi90 = q[[3]],
+               usd_per_kwh = round(median(tot / kw[[o]]), 2)) }
+  r <- one(im[[o]]$cost, "new import, before AD/CVD")
+  if (!is.null(us[[o]])) r <- rbind(r, one(us[[o]], "US stock, $0.40-0.60/W"))
+  r
+}))
+print(t14)
