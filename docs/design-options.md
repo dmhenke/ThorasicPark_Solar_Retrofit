@@ -269,6 +269,24 @@ Only needed for three rows of 1,134 mm modules; the 36 Qcells fit the rails as t
 - **East–west:** pipes probably do not need to grow. If they do, the overhang limit is 40% of the maximum pier spacing, with limits on where pipe may be joined.
 - **If the check fails:** keep the rails and use the 36 Qcells or two rows of large modules.
 
+## Needs for a 650 W class module (LONGi LR7-72HVD-650M or equivalent)
+
+Model: `analysis/retrofit_calcs.R`, section v19. The site (`index.html#needs-650`) has the full list. Self-managed costs; modules assumed at $0.40–0.60/W.
+
+| | 20 modules, two rows | 30 modules, three rows |
+|---|---|---|
+| Rails | 20 existing, moved sideways | 20 at 140 in, extended or new |
+| Inverters and strings | 2 Sunny Boys, 4 strings of 5 | 2 Sunny Boys (8 + 8) + Tesla 7.6 (7 + 7) |
+| Weight (today 706 kg) | 670 kg | 1,005 kg |
+| kWh/yr (90%) | 15,890 (14,270–17,540) | 24,480 (21,990–26,980) |
+| Project (90%) | $10,000 (8,350–11,660) | $17,760 (15,400–20,120) extended rails; $19,670 (17,250–22,070) new rails |
+| If modules are already in hand (90%) | $3,000 (1,950–4,050) | $7,500 (6,070–8,940) extended; $9,410 (7,880–10,950) new |
+
+- **Count:** about 795 kWh/yr per module (713–877). Matching a healthy 2016 array takes 17 (16–18); 20,000 kWh/yr takes 26 (23–28).
+- **Clamps:** 500–600 mm from each module end, so the outer rail stays 0.11–0.21 m inside today's edge and the pipes need no extension.
+- **Against 36 Qcells:** 30 modules make about 7,850 kWh/yr more (6,880–8,890) for about $7,180 more (4,400–9,950); 20 modules make about 720 kWh/yr less (210–1,240) for a similar price.
+- **Blocking issues:** the datasheet lists UL 61730 but LONGi's manual lists IEC only; the module was not found in the IronRidge list; no US stock was confirmed.
+
 ## Whole-home backup: option P (Powerwall 2 + Powerwall 3)
 
 Requirement: a 200 A whole-house connection, no generator, and a 10 kW load held for at least 1 hour on batteries alone. Today's Powerwall 2 is limited to 5 kW. Since September 2026 (software 26.26 or later) Tesla supports one Powerwall 3 alongside up to four Powerwall 2 units. Model: `analysis/retrofit_calcs.R`, section v12; medians with 90% intervals. Schematic: `whole-home-backup.html#thorasicpark`.
