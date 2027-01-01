@@ -836,3 +836,47 @@ cat(sprintf("Mass: %.0f kg for 20, %.0f kg for 30 (today 706); module %.2f psf; 
             20 * 33.5, 30 * 33.5, 33.5 * 2.20462 / (2.382 * 1.134 * 10.7639), (140 * 25.4 - 50.8 - 40) / 3))
 own <- lapply(items, function(x) Reduce(`+`, x[-1]))                 # the September 2025 pallet of 36, if unused and accepted
 cat("Without buying modules, $:\n"); print(round(t(sapply(own, q90)), -1))
+
+## ---- v20: maximum generation, all modules bought new (January 1, 2027) --------------------------
+# Owner's goal: as much generation as possible; household use is not a sizing input; no modules in hand.
+#   X30: 30 Trina Vertex N TSM-630NEG19RC.20 (TOPCon, 2382 x 1134 mm, 33 kg), 3 rows x 10 on 140 in rails;
+#        SMAs 8 + 8, Tesla Solar Inverter 7.6 with 7 + 7. Sold as a pallet of 36, so 6 spares.
+#   J30: the same with Jinko JKM635N-66HL4M-BDV, pallet of 36.
+#   X36: 36 Trina, 4 rows x 9 on rails of 184 in cut from 17 ft; SMAs 8 + 8 and a new 10 kW inverter with 10 + 10
+#        (20 kW AC in all). SCREENING ONLY: needs an engineer's approval of piers and footings, which are NOT priced.
+# ASSUMPTIONS: Trina $0.32-0.40/W (two dealers, $7,346-7,519 a pallet), Jinko 635 $8,801-9,700 a pallet; freight and
+# unloading $400-1,000 (Trina) or $899-1,300 (Jinko, from Nevada); SMA current limit costs 0.5-3 % on its strings;
+# X36: 10 kW inverter $2,000-3,500, clipping 1-4 %, 17 ft rails $95-160 each, engineering $800-2,500, electrical $2,500-6,000.
+set.seed(27527)
+cat("\nv20. Maximum generation\n")
+tr <- list(p = 630, voc = 48.9, isc = 16.38, vmp = 40.68, imp = 15.49, b_voc = -0.24, g = -0.29, a = 0.04)
+jb <- list(p = 635, voc = 49.68, isc = 16.26, vmp = 41.16, imp = 15.43, b_voc = -0.25, g = -0.29, a = 0.045)
+print(round(rbind("Trina 630, 8 in series" = hv(tr, 8), "Trina 630, 7 in series" = hv(tr, 7), "Trina 630, 10 in series" = hv(tr, 10),
+                  "Jinko 635, 8 in series" = hv(jb, 8)), 1))
+cat(sprintf("Trina Imp with 3-8%% rear gain: %.1f-%.1f A (SMA 15 A); #10 DC wire: 1.25 x Isc x 1.08 = %.1f A vs %.1f A derated; 1.56 x = %.1f A vs 35 A\n",
+            tr$imp * 1.03, tr$imp * 1.08, 1.25 * 1.08 * tr$isc, amp90, 1.5625 * 1.08 * tr$isc))
+cl <- 1 - runif(N, 0.005, 0.03); ct <- 1 - runif(N, 0, 0.01)
+optX30 <- (16 * 0.630 * e_sma * cl + 14 * 0.630 * ct) * base_tc
+optJ30 <- (16 * 0.635 * e_sma * cl + 14 * 0.635 * ct) * base_tc
+optX36 <- (16 * 0.630 * e_sma * cl + 20 * 0.630 * eff(0.97) * (1 - runif(N, 0.01, 0.04))) * base_tc
+pal_t <- 36 * 630 * runif(N, 0.32, 0.40) + runif(N, 400, 1000); pal_j <- runif(N, 8801, 9700) + runif(N, 899, 1300)
+rest <- b30 + iv$A + el$A
+c20 <- list("X30 Trina 630, extended rails" = pal_t + r1 + rest, "X30 Trina 630, new rails" = pal_t + r2 + rest,
+            "J30 Jinko 635, extended rails" = pal_j + r1 + rest,
+            "X36 Trina 630, 4 rows (footings excluded)" = pal_t + 18 * runif(N, 95, 160) + runif(N, 210, 420) + b30 +
+              runif(N, 2000, 3500) + runif(N, 800, 2500) + runif(N, 2500, 6000))
+k20 <- list(optX30, optX30, optJ30, optX36)
+print(do.call(rbind, lapply(seq_along(c20), function(i) { q <- round(q90(c20[[i]]), -1); k <- round(q90(k20[[i]]), -1)
+  data.frame(option = names(c20)[i], kwh = k[[1]], kwh_lo = k[[2]], kwh_hi = k[[3]], total = q[[1]], tot_lo = q[[2]], tot_hi = q[[3]],
+             usd_per_kwh = round(median(c20[[i]] / k20[[i]]), 2)) })), right = FALSE)
+dif(optX30, optN1, "X30 minus 36 Qcells, kWh/yr"); dif(c20[[1]], c17$N1, "X30 (extended rails) minus 36 Qcells, $")
+dif(optX30, optT3, "X30 minus 30 Jinko 590, kWh/yr"); dif(optA, optX30, "30 LONGi 650 minus X30, kWh/yr")
+dif(optX36, optX30, "X36 minus X30, kWh/yr"); dif(c20[[4]], c20[[1]], "X36 minus X30, $ (footings excluded)")
+cat(sprintf("X30 against a healthy 2016 array: %+.0f%%\n", 100 * (median(optX30 / lg_kwh) - 1)))
+g20 <- data.frame(option = c("X30", "X36"), rows = c(3, 4), cols = c(10, 9)); g20$n <- g20$rows * g20$cols
+g20$kWdc <- g20$n * 0.63; g20$rail_in <- (g20$rows * 1134 + (g20$rows - 1) * 20 + 50.8) / 25.4
+g20$ew_m <- (g20$cols * 2382 + (g20$cols - 1) * 20) / 1000; g20$area_m2 <- g20$n * 2.382 * 1.134; g20$mass_kg <- g20$n * 33
+g20$area_pct <- 100 * (g20$area_m2 / 68.88 - 1); g20$mass_pct <- 100 * (g20$mass_kg / 705.6 - 1); print(g20, digits = 3)
+cat(sprintf("X36: front edge drops %.2f m at 30 degrees; rail overhang past pipes 7.5 ft apart: %.0f in\n", (184 - 132) / 2 * 0.0254 * sin(pi / 6), (184 - 90) / 2))
+cat(sprintf("Trina clamps 420-520 mm in (manual UM-M-0002 Ver. M, +5400/-2400 Pa): outer rail %.2f-%.2f m inside today's edge (10 columns)\n", 0.42 - pe, 0.52 - pe))
+cat("Duke size test, yearly use needed (kWh) for 10.0, 17.6 and 20.0 kW AC:", round(c(10, 17.6, 20) * 0.13 * 8760), "\n")
